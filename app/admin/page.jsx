@@ -1401,6 +1401,10 @@ STELLARA`;
     const shippingCharge = (deliveryInput.trim() === '' || isNaN(Number(deliveryInput))) ? 0 : Math.max(0, Number(deliveryInput));
     const totalAmount = discountedSubtotal + shippingCharge;
 
+    const orderDateStr = order.created_at
+      ? new Date(order.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      : new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
     const itemsListHtml = parsedItems.map((item) => {
       return `
         <div class="item-row">
@@ -1408,7 +1412,7 @@ STELLARA`;
             <span class="item-name">${item.name}</span>
             <span class="item-qty">× ${item.qty}</span>
           </div>
-          <span style="font-weight: 500;">Rs. ${item.lineTotal.toLocaleString()}</span>
+          <span class="item-price">Rs. ${item.lineTotal.toLocaleString()}</span>
         </div>
       `;
     }).join('');
@@ -1422,198 +1426,308 @@ STELLARA`;
         <style>
           @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
           * { margin: 0; padding: 0; box-sizing: border-box; }
-          body { font-family: 'Outfit', sans-serif; color: #1a1a1a; padding: 20px; background: #fff; }
+          body {
+            font-family: 'Outfit', sans-serif;
+            color: #1a1a1a;
+            padding: 24px 12px;
+            background: #f4f4f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+          }
           .receipt-container {
-            max-width: 800px;
+            width: 100%;
+            max-width: 420px;
             margin: 0 auto;
             border: 2px dashed #8B1A1A;
             border-radius: 12px;
-            padding: 30px;
-            display: flex;
-            gap: 30px;
+            padding: 22px 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             position: relative;
-            background: #fafafc;
           }
-          .left-column {
-            flex: 1;
-            border-right: 2px dashed #e5e7eb;
-            padding-right: 30px;
-          }
-          .right-column {
-            flex: 1.2;
+          .brand-header {
+            text-align: center;
+            margin-bottom: 12px;
           }
           .brand-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
+            font-size: 1.85rem;
             color: #8B1A1A;
             letter-spacing: 4px;
             font-weight: 700;
-            margin-bottom: 20px;
+            line-height: 1.1;
+          }
+          .brand-subtitle {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #71717a;
+            margin-top: 3px;
+            font-weight: 500;
+          }
+          .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fdf8f8;
+            border: 1px solid #fae6e6;
+            border-radius: 6px;
+            padding: 6px 12px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+          }
+          .meta-order-id {
+            font-weight: 700;
+            color: #8B1A1A;
+          }
+          .meta-date {
+            color: #555;
+            font-size: 0.78rem;
+          }
+          .section-box {
+            border: 1px solid #ebecef;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            background: #fafafa;
+          }
+          .section-box.recipient {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
           }
           .section-title {
-            font-size: 0.85rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: #888;
+            color: #8B1A1A;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 5px;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 4px;
           }
-          .info-group {
-            margin-bottom: 18px;
-          }
-          .info-label {
-            font-size: 0.78rem;
-            color: #666;
-            text-transform: uppercase;
-            font-weight: 600;
+          .recipient-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #111;
             margin-bottom: 3px;
           }
-          .info-value {
+          .recipient-phone {
             font-size: 0.95rem;
-            font-weight: 500;
-            color: #1a1a1a;
-            line-height: 1.5;
+            font-weight: 700;
+            color: #8B1A1A;
+            margin-bottom: 4px;
+          }
+          .recipient-address {
+            font-size: 0.85rem;
+            color: #262626;
+            line-height: 1.4;
+          }
+          .sender-details {
+            font-size: 0.8rem;
+            color: #4b5563;
+            line-height: 1.35;
+          }
+          .items-container {
+            margin-bottom: 12px;
           }
           .item-row {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 0.9rem;
+            align-items: flex-start;
+            padding: 6px 0;
+            border-bottom: 1px solid #f2f2f2;
+            font-size: 0.84rem;
+            gap: 10px;
           }
           .item-name {
             font-weight: 500;
             text-transform: uppercase;
+            color: #222;
+            line-height: 1.3;
           }
           .item-qty {
             color: #666;
-            margin-left: 6px;
+            font-weight: 600;
+            margin-left: 4px;
+          }
+          .item-price {
+            font-weight: 600;
+            white-space: nowrap;
+            color: #111;
           }
           .pricing-table {
-            margin-top: 20px;
-            background: #fff;
-            padding: 15px;
+            margin-top: 8px;
+            background: #fdfdfd;
+            padding: 10px 12px;
             border-radius: 8px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #ebecef;
           }
           .price-row {
             display: flex;
             justify-content: space-between;
-            padding: 6px 0;
-            font-size: 0.9rem;
+            padding: 3px 0;
+            font-size: 0.84rem;
+            color: #4b5563;
           }
           .price-row.total {
             border-top: 1.5px solid #8B1A1A;
-            padding-top: 10px;
+            padding-top: 8px;
             margin-top: 6px;
             font-weight: 700;
             color: #8B1A1A;
             font-size: 1.05rem;
           }
           .formula-box {
-            margin-top: 15px;
-            background: #fbf6f6;
-            border: 1px solid #f3e6e6;
-            padding: 12px;
+            margin-top: 10px;
+            background: #fbf4f4;
+            border: 1px dashed #e8c8c8;
+            padding: 10px;
             border-radius: 6px;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             color: #8B1A1A;
             font-weight: 600;
+            line-height: 1.3;
+          }
+          .cut-guide {
+            text-align: center;
+            font-size: 0.68rem;
+            color: #9ca3af;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
           }
           .no-print-btn {
             display: block;
             margin: 20px auto 0;
-            padding: 10px 30px;
+            padding: 12px 36px;
             background: #8B1A1A;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.95rem;
             font-family: inherit;
+            box-shadow: 0 4px 12px rgba(139, 26, 26, 0.25);
+            transition: all 0.2s;
+          }
+          .no-print-btn:hover {
+            background: #701414;
           }
           @media print {
-            body { padding: 0; }
-            .receipt-container {
-              border: 2px dashed #000;
-              background: #fff;
+            @page {
+              size: portrait;
+              margin: 6mm;
             }
-            .no-print-btn { display: none !important; }
+            body {
+              padding: 0;
+              background: #fff;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            .receipt-container {
+              border: 2px dashed #000 !important;
+              box-shadow: none !important;
+              max-width: 105mm !important;
+              width: 105mm !important;
+              margin: 0 auto !important;
+              padding: 14px !important;
+              background: #fff !important;
+            }
+            .meta-bar {
+              background: #f8f8f8 !important;
+              border: 1px solid #ddd !important;
+            }
+            .section-box {
+              background: #fff !important;
+              border: 1px solid #ddd !important;
+            }
+            .formula-box {
+              background: #f8f8f8 !important;
+              border: 1px dashed #999 !important;
+            }
+            .no-print-btn, .cut-guide {
+              display: none !important;
+            }
           }
         </style>
       </head>
       <body>
         <div class="receipt-container">
-          <div class="left-column">
+          <div class="brand-header">
             <div class="brand-title">STELLARA</div>
-            <div class="section-title">Sender Details (From)</div>
-            <div class="info-group">
-              <div class="info-label">Brand Name</div>
-              <div class="info-value">STELLARA</div>
+            <div class="brand-subtitle">Parcel Dispatch Receipt</div>
+          </div>
+
+          <div class="meta-bar">
+            <div>ORDER ID: <span class="meta-order-id">${orderId}</span></div>
+            <div class="meta-date">${orderDateStr}</div>
+          </div>
+
+          <div class="section-box recipient">
+            <div class="section-title">
+              <span>Recipient Details (To)</span>
+              <span style="font-size: 0.65rem; color: #16a34a; font-weight: 600;">DELIVER TO</span>
             </div>
-            <div class="info-group">
-              <div class="info-label">Sender Name</div>
-              <div class="info-value">Muhammad Ahmad Anees</div>
+            <div class="recipient-name">${order.name}</div>
+            <div class="recipient-phone">${order.phone || 'N/A'}</div>
+            <div class="recipient-address">${order.address || 'N/A'}${order.city ? ', ' + order.city : ''}</div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title">
+              <span>Sender Details (From)</span>
+              <span style="font-size: 0.65rem; color: #6b7280; font-weight: 600;">SHIP FROM</span>
             </div>
-            <div class="info-group">
-              <div class="info-label">Address</div>
-              <div class="info-value">107 A NFC MAIN BOULEVARD LAHORE PAHSE1</div>
+            <div class="sender-details">
+              <div><strong style="color: #111;">STELLARA</strong> &bull; Muhammad Ahmad Anees</div>
+              <div>107 A NFC MAIN BOULEVARD LAHORE PAHSE1</div>
             </div>
           </div>
-          <div class="right-column">
-            <div class="section-title">Recipient Details (To)</div>
-            <div class="info-group">
-              <div class="info-label">Order ID</div>
-              <div class="info-value" style="font-weight: 700; color: #8B1A1A;">${orderId}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Customer Name</div>
-              <div class="info-value" style="font-weight: 700;">${order.name}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Phone Number</div>
-              <div class="info-value">${order.phone || 'N/A'}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Delivery Address</div>
-              <div class="info-value">${order.address || 'N/A'}, ${order.city || ''}</div>
-            </div>
-            
-            <div class="section-title" style="margin-top: 25px;">Order Details</div>
+
+          <div class="section-title" style="margin-top: 10px; margin-bottom: 6px;">Order Details</div>
+          <div class="items-container">
             ${itemsListHtml}
-            
-            <div class="pricing-table">
-              <div class="price-row">
-                <span>Subtotal</span>
-                <span>Rs. ${subtotal.toLocaleString()}</span>
-              </div>
-              ${additionalDiscount > 0 ? `
-              <div class="price-row" style="color: #dc2626;">
-                <span>Discount</span>
-                <span>- Rs. ${additionalDiscount.toLocaleString()}</span>
-              </div>
-              ` : ''}
-              <div class="price-row">
-                <span>Delivery Charge</span>
-                <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
-              </div>
-              <div class="price-row total">
-                <span>Total Amount</span>
-                <span>Rs. ${totalAmount.toLocaleString()}</span>
-              </div>
+          </div>
+
+          <div class="pricing-table">
+            <div class="price-row">
+              <span>Subtotal</span>
+              <span>Rs. ${subtotal.toLocaleString()}</span>
             </div>
-            
-            <div class="formula-box">
-              ${shippingCharge > 0 
-                ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
-                : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
-              }
+            ${additionalDiscount > 0 ? `
+            <div class="price-row" style="color: #dc2626;">
+              <span>Discount</span>
+              <span>- Rs. ${additionalDiscount.toLocaleString()}</span>
             </div>
+            ` : ''}
+            <div class="price-row">
+              <span>Delivery Charge</span>
+              <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount</span>
+              <span>Rs. ${totalAmount.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            ${shippingCharge > 0 
+              ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
+              : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
+            }
+          </div>
+
+          <div class="cut-guide">
+            &#9986; Fits standard courier flyer pocket (100mm &times; 150mm / 4" &times; 6")
           </div>
         </div>
+
         <button class="no-print-btn" onclick="window.print()">Print Parcel Receipt</button>
       </body>
       </html>
@@ -1634,7 +1748,10 @@ STELLARA`;
     const discountedSubtotal = Math.max(0, subtotal - discount);
     const totalAmount = discountedSubtotal + shippingCharge;
 
-    const itemsListHtml = billItems.map((item, idx) => {
+    const billDateStr = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    const billNum = generateBillNumber();
+
+    const itemsListHtml = billItems.map((item) => {
       const lineTotal = item.unitPrice * item.qty;
       const variantParts = [];
       if (item.color) variantParts.push(item.color);
@@ -1645,10 +1762,10 @@ STELLARA`;
         <div class="item-row">
           <div>
             <span class="item-name">${item.product.name}</span>
-            ${variantStr ? `<span style="color:#888;font-size:0.8rem;"> (${variantStr})</span>` : ''}
+            ${variantStr ? `<span style="color:#777;font-size:0.75rem;"> (${variantStr})</span>` : ''}
             <span class="item-qty">× ${item.qty}</span>
           </div>
-          <span style="font-weight: 500;">Rs. ${lineTotal.toLocaleString()}</span>
+          <span class="item-price">Rs. ${lineTotal.toLocaleString()}</span>
         </div>
       `;
     }).join('');
@@ -1662,202 +1779,309 @@ STELLARA`;
         <style>
           @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
           * { margin: 0; padding: 0; box-sizing: border-box; }
-          body { font-family: 'Outfit', sans-serif; color: #1a1a1a; padding: 20px; background: #fff; }
+          body {
+            font-family: 'Outfit', sans-serif;
+            color: #1a1a1a;
+            padding: 24px 12px;
+            background: #f4f4f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+          }
           .receipt-container {
-            max-width: 800px;
+            width: 100%;
+            max-width: 420px;
             margin: 0 auto;
             border: 2px dashed #8B1A1A;
             border-radius: 12px;
-            padding: 30px;
-            display: flex;
-            gap: 30px;
+            padding: 22px 20px;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
             position: relative;
-            background: #fafafc;
           }
-          .left-column {
-            flex: 1;
-            border-right: 2px dashed #e5e7eb;
-            padding-right: 30px;
-          }
-          .right-column {
-            flex: 1.2;
+          .brand-header {
+            text-align: center;
+            margin-bottom: 12px;
           }
           .brand-title {
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
+            font-size: 1.85rem;
             color: #8B1A1A;
             letter-spacing: 4px;
             font-weight: 700;
-            margin-bottom: 20px;
+            line-height: 1.1;
+          }
+          .brand-subtitle {
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #71717a;
+            margin-top: 3px;
+            font-weight: 500;
+          }
+          .meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fdf8f8;
+            border: 1px solid #fae6e6;
+            border-radius: 6px;
+            padding: 6px 12px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+          }
+          .meta-order-id {
+            font-weight: 700;
+            color: #8B1A1A;
+          }
+          .meta-date {
+            color: #555;
+            font-size: 0.78rem;
+          }
+          .section-box {
+            border: 1px solid #ebecef;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            background: #fafafa;
+          }
+          .section-box.recipient {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
           }
           .section-title {
-            font-size: 0.85rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: #888;
+            color: #8B1A1A;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 5px;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 4px;
           }
-          .info-group {
-            margin-bottom: 18px;
-          }
-          .info-label {
-            font-size: 0.78rem;
-            color: #666;
-            text-transform: uppercase;
-            font-weight: 600;
+          .recipient-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #111;
             margin-bottom: 3px;
           }
-          .info-value {
+          .recipient-phone {
             font-size: 0.95rem;
-            font-weight: 500;
-            color: #1a1a1a;
-            line-height: 1.5;
+            font-weight: 700;
+            color: #8B1A1A;
+            margin-bottom: 4px;
+          }
+          .recipient-address {
+            font-size: 0.85rem;
+            color: #262626;
+            line-height: 1.4;
+          }
+          .sender-details {
+            font-size: 0.8rem;
+            color: #4b5563;
+            line-height: 1.35;
+          }
+          .items-container {
+            margin-bottom: 12px;
           }
           .item-row {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 0.9rem;
+            align-items: flex-start;
+            padding: 6px 0;
+            border-bottom: 1px solid #f2f2f2;
+            font-size: 0.84rem;
+            gap: 10px;
           }
           .item-name {
             font-weight: 500;
             text-transform: uppercase;
+            color: #222;
+            line-height: 1.3;
           }
           .item-qty {
             color: #666;
-            margin-left: 6px;
+            font-weight: 600;
+            margin-left: 4px;
+          }
+          .item-price {
+            font-weight: 600;
+            white-space: nowrap;
+            color: #111;
           }
           .pricing-table {
-            margin-top: 20px;
-            background: #fff;
-            padding: 15px;
+            margin-top: 8px;
+            background: #fdfdfd;
+            padding: 10px 12px;
             border-radius: 8px;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #ebecef;
           }
           .price-row {
             display: flex;
             justify-content: space-between;
-            padding: 6px 0;
-            font-size: 0.9rem;
+            padding: 3px 0;
+            font-size: 0.84rem;
+            color: #4b5563;
           }
           .price-row.total {
             border-top: 1.5px solid #8B1A1A;
-            padding-top: 10px;
+            padding-top: 8px;
             margin-top: 6px;
             font-weight: 700;
             color: #8B1A1A;
             font-size: 1.05rem;
           }
           .formula-box {
-            margin-top: 15px;
-            background: #fbf6f6;
-            border: 1px solid #f3e6e6;
-            padding: 12px;
+            margin-top: 10px;
+            background: #fbf4f4;
+            border: 1px dashed #e8c8c8;
+            padding: 10px;
             border-radius: 6px;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.82rem;
             color: #8B1A1A;
             font-weight: 600;
+            line-height: 1.3;
+          }
+          .cut-guide {
+            text-align: center;
+            font-size: 0.68rem;
+            color: #9ca3af;
+            margin-top: 12px;
+            letter-spacing: 0.5px;
           }
           .no-print-btn {
             display: block;
             margin: 20px auto 0;
-            padding: 10px 30px;
+            padding: 12px 36px;
             background: #8B1A1A;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
+            font-size: 0.95rem;
             font-family: inherit;
+            box-shadow: 0 4px 12px rgba(139, 26, 26, 0.25);
+            transition: all 0.2s;
+          }
+          .no-print-btn:hover {
+            background: #701414;
           }
           @media print {
-            body { padding: 0; }
-            .receipt-container {
-              border: 2px dashed #000;
-              background: #fff;
+            @page {
+              size: portrait;
+              margin: 6mm;
             }
-            .no-print-btn { display: none !important; }
+            body {
+              padding: 0;
+              background: #fff;
+              -webkit-print-color-adjust: exact;
+              print-color-adjust: exact;
+            }
+            .receipt-container {
+              border: 2px dashed #000 !important;
+              box-shadow: none !important;
+              max-width: 105mm !important;
+              width: 105mm !important;
+              margin: 0 auto !important;
+              padding: 14px !important;
+              background: #fff !important;
+            }
+            .meta-bar {
+              background: #f8f8f8 !important;
+              border: 1px solid #ddd !important;
+            }
+            .section-box {
+              background: #fff !important;
+              border: 1px solid #ddd !important;
+            }
+            .formula-box {
+              background: #f8f8f8 !important;
+              border: 1px dashed #999 !important;
+            }
+            .no-print-btn, .cut-guide {
+              display: none !important;
+            }
           }
         </style>
       </head>
       <body>
         <div class="receipt-container">
-          <div class="left-column">
+          <div class="brand-header">
             <div class="brand-title">STELLARA</div>
-            <div class="section-title">Sender Details (From)</div>
-            <div class="info-group">
-              <div class="info-label">Brand Name</div>
-              <div class="info-value">STELLARA</div>
+            <div class="brand-subtitle">Parcel Dispatch Receipt</div>
+          </div>
+
+          <div class="meta-bar">
+            <div>ORDER ID: <span class="meta-order-id">${billNum}</span></div>
+            <div class="meta-date">${billDateStr}</div>
+          </div>
+
+          <div class="section-box recipient">
+            <div class="section-title">
+              <span>Recipient Details (To)</span>
+              <span style="font-size: 0.65rem; color: #16a34a; font-weight: 600;">DELIVER TO</span>
             </div>
-            <div class="info-group">
-              <div class="info-label">Sender Name</div>
-              <div class="info-value">Muhammad Ahmad Anees</div>
+            <div class="recipient-name">${billCustomer.name}</div>
+            <div class="recipient-phone">${billCustomer.phone || 'N/A'}</div>
+            ${billCustomer.email ? `<div style="font-size:0.8rem; color:#555; margin-bottom:3px;">${billCustomer.email}</div>` : ''}
+            <div class="recipient-address">${billCustomer.address || 'N/A'}</div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-title">
+              <span>Sender Details (From)</span>
+              <span style="font-size: 0.65rem; color: #6b7280; font-weight: 600;">SHIP FROM</span>
             </div>
-            <div class="info-group">
-              <div class="info-label">Address</div>
-              <div class="info-value">107 A NFC MAIN BOULEVARD LAHORE PAHSE1</div>
+            <div class="sender-details">
+              <div><strong style="color: #111;">STELLARA</strong> &bull; Muhammad Ahmad Anees</div>
+              <div>107 A NFC MAIN BOULEVARD LAHORE PAHSE1</div>
             </div>
           </div>
-          <div class="right-column">
-            <div class="section-title">Recipient Details (To)</div>
-            <div class="info-group">
-              <div class="info-label">Order ID</div>
-              <div class="info-value" style="font-weight: 700; color: #8B1A1A;">${generateBillNumber()}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Customer Name</div>
-              <div class="info-value" style="font-weight: 700;">${billCustomer.name}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Phone Number</div>
-              <div class="info-value">${billCustomer.phone || 'N/A'}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Email Address</div>
-              <div class="info-value">${billCustomer.email || 'N/A'}</div>
-            </div>
-            <div class="info-group">
-              <div class="info-label">Delivery Address</div>
-              <div class="info-value">${billCustomer.address || 'N/A'}</div>
-            </div>
-            
-            <div class="section-title" style="margin-top: 25px;">Order Details</div>
+
+          <div class="section-title" style="margin-top: 10px; margin-bottom: 6px;">Order Details</div>
+          <div class="items-container">
             ${itemsListHtml}
-            
-            <div class="pricing-table">
-              <div class="price-row">
-                <span>Subtotal</span>
-                <span>Rs. ${subtotal.toLocaleString()}</span>
-              </div>
-              ${discount > 0 ? `
-              <div class="price-row" style="color: #dc2626;">
-                <span>Discount</span>
-                <span>- Rs. ${discount.toLocaleString()}</span>
-              </div>
-              ` : ''}
-              <div class="price-row">
-                <span>Delivery Charge</span>
-                <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
-              </div>
-              <div class="price-row total">
-                <span>Total Amount</span>
-                <span>Rs. ${totalAmount.toLocaleString()}</span>
-              </div>
+          </div>
+
+          <div class="pricing-table">
+            <div class="price-row">
+              <span>Subtotal</span>
+              <span>Rs. ${subtotal.toLocaleString()}</span>
             </div>
-            
-            <div class="formula-box">
-              ${shippingCharge > 0 
-                ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
-                : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
-              }
+            ${discount > 0 ? `
+            <div class="price-row" style="color: #dc2626;">
+              <span>Discount</span>
+              <span>- Rs. ${discount.toLocaleString()}</span>
             </div>
+            ` : ''}
+            <div class="price-row">
+              <span>Delivery Charge</span>
+              <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount</span>
+              <span>Rs. ${totalAmount.toLocaleString()}</span>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            ${shippingCharge > 0 
+              ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
+              : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
+            }
+          </div>
+
+          <div class="cut-guide">
+            &#9986; Fits standard courier flyer pocket (100mm &times; 150mm / 4" &times; 6")
           </div>
         </div>
+
         <button class="no-print-btn" onclick="window.print()">Print Parcel Receipt</button>
       </body>
       </html>
