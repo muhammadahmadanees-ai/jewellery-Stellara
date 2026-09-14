@@ -1437,24 +1437,35 @@ STELLARA`;
             min-height: 100vh;
           }
           .receipt-container {
-            width: 100mm;
-            min-height: 150mm;
-            max-width: 100mm;
+            width: 150mm;
+            height: 100mm;
+            max-width: 150mm;
+            max-height: 100mm;
             margin: 0 auto;
             border: 2px dashed #8B1A1A;
             border-radius: 8px;
-            padding: 5mm 5mm;
+            padding: 4.5mm 5.5mm;
             background: #ffffff;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             position: relative;
             display: flex;
+            gap: 4.5mm;
+            box-sizing: border-box;
+            overflow: hidden;
+          }
+          .col-left {
+            flex: 1.1;
+            display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-sizing: border-box;
+            border-right: 1px dashed #e2e8f0;
+            padding-right: 4mm;
           }
-          .brand-header {
-            text-align: center;
-            margin-bottom: 4px;
+          .col-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
           }
           .brand-title {
             font-family: 'Playfair Display', serif;
@@ -1465,12 +1476,59 @@ STELLARA`;
             line-height: 1;
           }
           .brand-subtitle {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #71717a;
-            margin-top: 2px;
+            margin-top: 1px;
             font-weight: 500;
+            margin-bottom: 3px;
+          }
+          .section-box {
+            border: 1px solid #ebecef;
+            border-radius: 5px;
+            padding: 4px 6px;
+            margin-bottom: 3px;
+            background: #fafafa;
+          }
+          .section-box.recipient {
+            background: #ffffff;
+            border: 1.2px solid #cbd5e1;
+          }
+          .section-title {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #8B1A1A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 1px;
+          }
+          .recipient-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.1;
+          }
+          .recipient-phone {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #8B1A1A;
+            margin: 1px 0;
+          }
+          .recipient-address {
+            font-size: 0.68rem;
+            color: #262626;
+            line-height: 1.2;
+          }
+          .sender-details {
+            font-size: 0.65rem;
+            color: #4b5563;
+            line-height: 1.2;
           }
           .meta-bar {
             display: flex;
@@ -1479,9 +1537,9 @@ STELLARA`;
             background: #fdf8f8;
             border: 1px solid #fae6e6;
             border-radius: 4px;
-            padding: 3px 6px;
-            margin-bottom: 5px;
-            font-size: 0.7rem;
+            padding: 2px 6px;
+            margin-bottom: 4px;
+            font-size: 0.68rem;
           }
           .meta-order-id {
             font-weight: 700;
@@ -1489,63 +1547,17 @@ STELLARA`;
           }
           .meta-date {
             color: #555;
-            font-size: 0.68rem;
-          }
-          .section-box {
-            border: 1px solid #ebecef;
-            border-radius: 6px;
-            padding: 5px 7px;
-            margin-bottom: 5px;
-            background: #fafafa;
-          }
-          .section-box.recipient {
-            background: #ffffff;
-            border: 1.2px solid #cbd5e1;
-          }
-          .section-title {
-            font-size: 0.64rem;
-            font-weight: 700;
-            color: #8B1A1A;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-bottom: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 2px;
-          }
-          .recipient-name {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #111;
-            line-height: 1.15;
-          }
-          .recipient-phone {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #8B1A1A;
-            margin: 1px 0;
-          }
-          .recipient-address {
-            font-size: 0.72rem;
-            color: #262626;
-            line-height: 1.25;
-          }
-          .sender-details {
-            font-size: 0.68rem;
-            color: #4b5563;
-            line-height: 1.25;
+            font-size: 0.65rem;
           }
           .order-title {
-            font-size: 0.64rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: #8B1A1A;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 2px;
-            margin-bottom: 3px;
+            padding-bottom: 1px;
+            margin-bottom: 2px;
           }
           .item-row {
             display: flex;
@@ -1553,19 +1565,19 @@ STELLARA`;
             align-items: flex-start;
             padding: 2px 0;
             border-bottom: 1px solid #f2f2f2;
-            font-size: 0.7rem;
-            gap: 6px;
+            font-size: 0.67rem;
+            gap: 4px;
           }
           .item-name {
             font-weight: 500;
             text-transform: uppercase;
             color: #222;
-            line-height: 1.2;
+            line-height: 1.15;
           }
           .item-qty {
             color: #666;
             font-weight: 600;
-            margin-left: 3px;
+            margin-left: 2px;
           }
           .item-price {
             font-weight: 600;
@@ -1573,9 +1585,9 @@ STELLARA`;
             color: #111;
           }
           .pricing-table {
-            margin-top: 4px;
+            margin-top: 3px;
             background: #fdfdfd;
-            padding: 4px 6px;
+            padding: 3px 5px;
             border-radius: 4px;
             border: 1px solid #ebecef;
           }
@@ -1583,28 +1595,28 @@ STELLARA`;
             display: flex;
             justify-content: space-between;
             padding: 1px 0;
-            font-size: 0.7rem;
+            font-size: 0.67rem;
             color: #4b5563;
           }
           .price-row.total {
             border-top: 1px solid #8B1A1A;
-            padding-top: 3px;
+            padding-top: 2px;
             margin-top: 2px;
             font-weight: 700;
             color: #8B1A1A;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
           }
           .formula-box {
-            margin-top: 4px;
+            margin-top: 3px;
             background: #fbf4f4;
             border: 1px dashed #e8c8c8;
-            padding: 4px 6px;
+            padding: 3px;
             border-radius: 4px;
             text-align: center;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: #8B1A1A;
             font-weight: 600;
-            line-height: 1.2;
+            line-height: 1.15;
           }
           .no-print-btn {
             display: block;
@@ -1626,7 +1638,7 @@ STELLARA`;
           }
           @media print {
             @page {
-              size: 100mm 150mm;
+              size: 150mm 100mm;
               margin: 0;
             }
             body {
@@ -1637,11 +1649,12 @@ STELLARA`;
               print-color-adjust: exact;
             }
             .receipt-container {
-              width: 100mm !important;
-              max-width: 100mm !important;
-              min-height: 148mm !important;
+              width: 150mm !important;
+              height: 100mm !important;
+              max-width: 150mm !important;
+              max-height: 100mm !important;
               margin: 0 auto !important;
-              padding: 5mm 5mm !important;
+              padding: 4.5mm 5.5mm !important;
               border: 1.5px dashed #000 !important;
               box-shadow: none !important;
               background: #fff !important;
@@ -1667,21 +1680,16 @@ STELLARA`;
       </head>
       <body>
         <div class="receipt-container">
-          <div>
-            <div class="brand-header">
+          <div class="col-left">
+            <div>
               <div class="brand-title">STELLARA</div>
               <div class="brand-subtitle">Parcel Dispatch Receipt</div>
-            </div>
-
-            <div class="meta-bar">
-              <div>ORDER ID: <span class="meta-order-id">${orderId}</span></div>
-              <div class="meta-date">${orderDateStr}</div>
             </div>
 
             <div class="section-box recipient">
               <div class="section-title">
                 <span>Recipient Details (To)</span>
-                <span style="font-size: 0.58rem; color: #16a34a; font-weight: 600;">DELIVER TO</span>
+                <span style="font-size: 0.55rem; color: #16a34a; font-weight: 600;">DELIVER TO</span>
               </div>
               <div class="recipient-name">${order.name}</div>
               <div class="recipient-phone">${order.phone || 'N/A'}</div>
@@ -1691,47 +1699,56 @@ STELLARA`;
             <div class="section-box">
               <div class="section-title">
                 <span>Sender Details (From)</span>
-                <span style="font-size: 0.58rem; color: #6b7280; font-weight: 600;">SHIP FROM</span>
+                <span style="font-size: 0.55rem; color: #6b7280; font-weight: 600;">SHIP FROM</span>
               </div>
               <div class="sender-details">
                 <div><strong style="color: #111;">STELLARA</strong> &bull; Muhammad Ahmad Anees</div>
                 <div>107 A NFC MAIN BOULEVARD LAHORE PAHSE1</div>
               </div>
             </div>
-
-            <div class="order-title">Order Details</div>
-            <div class="items-container">
-              ${itemsListHtml}
-            </div>
           </div>
 
-          <div>
-            <div class="pricing-table">
-              <div class="price-row">
-                <span>Subtotal</span>
-                <span>Rs. ${subtotal.toLocaleString()}</span>
+          <div class="col-right">
+            <div>
+              <div class="meta-bar">
+                <div>ORDER ID: <span class="meta-order-id">${orderId}</span></div>
+                <div class="meta-date">${orderDateStr}</div>
               </div>
-              ${additionalDiscount > 0 ? `
-              <div class="price-row" style="color: #dc2626;">
-                <span>Discount</span>
-                <span>- Rs. ${additionalDiscount.toLocaleString()}</span>
-              </div>
-              ` : ''}
-              <div class="price-row">
-                <span>Delivery Charge</span>
-                <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
-              </div>
-              <div class="price-row total">
-                <span>Total Amount</span>
-                <span>Rs. ${totalAmount.toLocaleString()}</span>
+
+              <div class="order-title">Order Details</div>
+              <div class="items-container">
+                ${itemsListHtml}
               </div>
             </div>
 
-            <div class="formula-box">
-              ${shippingCharge > 0 
-                ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
-                : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
-              }
+            <div>
+              <div class="pricing-table">
+                <div class="price-row">
+                  <span>Subtotal</span>
+                  <span>Rs. ${subtotal.toLocaleString()}</span>
+                </div>
+                ${additionalDiscount > 0 ? `
+                <div class="price-row" style="color: #dc2626;">
+                  <span>Discount</span>
+                  <span>- Rs. ${additionalDiscount.toLocaleString()}</span>
+                </div>
+                ` : ''}
+                <div class="price-row">
+                  <span>Delivery Charge</span>
+                  <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
+                </div>
+                <div class="price-row total">
+                  <span>Total Amount</span>
+                  <span>Rs. ${totalAmount.toLocaleString()}</span>
+                </div>
+              </div>
+
+              <div class="formula-box">
+                ${shippingCharge > 0 
+                  ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
+                  : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
+                }
+              </div>
             </div>
           </div>
         </div>
@@ -1798,24 +1815,35 @@ STELLARA`;
             min-height: 100vh;
           }
           .receipt-container {
-            width: 100mm;
-            min-height: 150mm;
-            max-width: 100mm;
+            width: 150mm;
+            height: 100mm;
+            max-width: 150mm;
+            max-height: 100mm;
             margin: 0 auto;
             border: 2px dashed #8B1A1A;
             border-radius: 8px;
-            padding: 5mm 5mm;
+            padding: 4.5mm 5.5mm;
             background: #ffffff;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             position: relative;
             display: flex;
+            gap: 4.5mm;
+            box-sizing: border-box;
+            overflow: hidden;
+          }
+          .col-left {
+            flex: 1.1;
+            display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-sizing: border-box;
+            border-right: 1px dashed #e2e8f0;
+            padding-right: 4mm;
           }
-          .brand-header {
-            text-align: center;
-            margin-bottom: 4px;
+          .col-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
           }
           .brand-title {
             font-family: 'Playfair Display', serif;
@@ -1826,12 +1854,59 @@ STELLARA`;
             line-height: 1;
           }
           .brand-subtitle {
-            font-size: 0.6rem;
+            font-size: 0.58rem;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             color: #71717a;
-            margin-top: 2px;
+            margin-top: 1px;
             font-weight: 500;
+            margin-bottom: 3px;
+          }
+          .section-box {
+            border: 1px solid #ebecef;
+            border-radius: 5px;
+            padding: 4px 6px;
+            margin-bottom: 3px;
+            background: #fafafa;
+          }
+          .section-box.recipient {
+            background: #ffffff;
+            border: 1.2px solid #cbd5e1;
+          }
+          .section-title {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: #8B1A1A;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 1px;
+          }
+          .recipient-name {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.1;
+          }
+          .recipient-phone {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #8B1A1A;
+            margin: 1px 0;
+          }
+          .recipient-address {
+            font-size: 0.68rem;
+            color: #262626;
+            line-height: 1.2;
+          }
+          .sender-details {
+            font-size: 0.65rem;
+            color: #4b5563;
+            line-height: 1.2;
           }
           .meta-bar {
             display: flex;
@@ -1840,9 +1915,9 @@ STELLARA`;
             background: #fdf8f8;
             border: 1px solid #fae6e6;
             border-radius: 4px;
-            padding: 3px 6px;
-            margin-bottom: 5px;
-            font-size: 0.7rem;
+            padding: 2px 6px;
+            margin-bottom: 4px;
+            font-size: 0.68rem;
           }
           .meta-order-id {
             font-weight: 700;
@@ -1850,63 +1925,17 @@ STELLARA`;
           }
           .meta-date {
             color: #555;
-            font-size: 0.68rem;
-          }
-          .section-box {
-            border: 1px solid #ebecef;
-            border-radius: 6px;
-            padding: 5px 7px;
-            margin-bottom: 5px;
-            background: #fafafa;
-          }
-          .section-box.recipient {
-            background: #ffffff;
-            border: 1.2px solid #cbd5e1;
-          }
-          .section-title {
-            font-size: 0.64rem;
-            font-weight: 700;
-            color: #8B1A1A;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-bottom: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 2px;
-          }
-          .recipient-name {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #111;
-            line-height: 1.15;
-          }
-          .recipient-phone {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #8B1A1A;
-            margin: 1px 0;
-          }
-          .recipient-address {
-            font-size: 0.72rem;
-            color: #262626;
-            line-height: 1.25;
-          }
-          .sender-details {
-            font-size: 0.68rem;
-            color: #4b5563;
-            line-height: 1.25;
+            font-size: 0.65rem;
           }
           .order-title {
-            font-size: 0.64rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: #8B1A1A;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.5px;
             border-bottom: 1px solid #f0f0f0;
-            padding-bottom: 2px;
-            margin-bottom: 3px;
+            padding-bottom: 1px;
+            margin-bottom: 2px;
           }
           .item-row {
             display: flex;
@@ -1914,19 +1943,19 @@ STELLARA`;
             align-items: flex-start;
             padding: 2px 0;
             border-bottom: 1px solid #f2f2f2;
-            font-size: 0.7rem;
-            gap: 6px;
+            font-size: 0.67rem;
+            gap: 4px;
           }
           .item-name {
             font-weight: 500;
             text-transform: uppercase;
             color: #222;
-            line-height: 1.2;
+            line-height: 1.15;
           }
           .item-qty {
             color: #666;
             font-weight: 600;
-            margin-left: 3px;
+            margin-left: 2px;
           }
           .item-price {
             font-weight: 600;
@@ -1934,9 +1963,9 @@ STELLARA`;
             color: #111;
           }
           .pricing-table {
-            margin-top: 4px;
+            margin-top: 3px;
             background: #fdfdfd;
-            padding: 4px 6px;
+            padding: 3px 5px;
             border-radius: 4px;
             border: 1px solid #ebecef;
           }
@@ -1944,28 +1973,28 @@ STELLARA`;
             display: flex;
             justify-content: space-between;
             padding: 1px 0;
-            font-size: 0.7rem;
+            font-size: 0.67rem;
             color: #4b5563;
           }
           .price-row.total {
             border-top: 1px solid #8B1A1A;
-            padding-top: 3px;
+            padding-top: 2px;
             margin-top: 2px;
             font-weight: 700;
             color: #8B1A1A;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
           }
           .formula-box {
-            margin-top: 4px;
+            margin-top: 3px;
             background: #fbf4f4;
             border: 1px dashed #e8c8c8;
-            padding: 4px 6px;
+            padding: 3px;
             border-radius: 4px;
             text-align: center;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: #8B1A1A;
             font-weight: 600;
-            line-height: 1.2;
+            line-height: 1.15;
           }
           .no-print-btn {
             display: block;
@@ -1987,7 +2016,7 @@ STELLARA`;
           }
           @media print {
             @page {
-              size: 100mm 150mm;
+              size: 150mm 100mm;
               margin: 0;
             }
             body {
@@ -1998,11 +2027,12 @@ STELLARA`;
               print-color-adjust: exact;
             }
             .receipt-container {
-              width: 100mm !important;
-              max-width: 100mm !important;
-              min-height: 148mm !important;
+              width: 150mm !important;
+              height: 100mm !important;
+              max-width: 150mm !important;
+              max-height: 100mm !important;
               margin: 0 auto !important;
-              padding: 5mm 5mm !important;
+              padding: 4.5mm 5.5mm !important;
               border: 1.5px dashed #000 !important;
               box-shadow: none !important;
               background: #fff !important;
@@ -2028,72 +2058,76 @@ STELLARA`;
       </head>
       <body>
         <div class="receipt-container">
-          <div>
-            <div class="brand-header">
+          <div class="col-left">
+            <div>
               <div class="brand-title">STELLARA</div>
               <div class="brand-subtitle">Parcel Dispatch Receipt</div>
-            </div>
-
-            <div class="meta-bar">
-              <div>ORDER ID: <span class="meta-order-id">${billNum}</span></div>
-              <div class="meta-date">${billDateStr}</div>
             </div>
 
             <div class="section-box recipient">
               <div class="section-title">
                 <span>Recipient Details (To)</span>
-                <span style="font-size: 0.58rem; color: #16a34a; font-weight: 600;">DELIVER TO</span>
+                <span style="font-size: 0.55rem; color: #16a34a; font-weight: 600;">DELIVER TO</span>
               </div>
               <div class="recipient-name">${billCustomer.name}</div>
               <div class="recipient-phone">${billCustomer.phone || 'N/A'}</div>
-              ${billCustomer.email ? `<div style="font-size:0.7rem; color:#555; margin-bottom:2px;">${billCustomer.email}</div>` : ''}
+              ${billCustomer.email ? `<div style="font-size:0.65rem; color:#555; margin-bottom:1px;">${billCustomer.email}</div>` : ''}
               <div class="recipient-address">${billCustomer.address || 'N/A'}</div>
             </div>
 
             <div class="section-box">
               <div class="section-title">
                 <span>Sender Details (From)</span>
-                <span style="font-size: 0.58rem; color: #6b7280; font-weight: 600;">SHIP FROM</span>
+                <span style="font-size: 0.55rem; color: #6b7280; font-weight: 600;">SHIP FROM</span>
               </div>
               <div class="sender-details">
                 <div><strong style="color: #111;">STELLARA</strong> &bull; Muhammad Ahmad Anees</div>
                 <div>107 A NFC MAIN BOULEVARD LAHORE PAHSE1</div>
               </div>
             </div>
-
-            <div class="order-title">Order Details</div>
-            <div class="items-container">
-              ${itemsListHtml}
-            </div>
           </div>
 
-          <div>
-            <div class="pricing-table">
-              <div class="price-row">
-                <span>Subtotal</span>
-                <span>Rs. ${subtotal.toLocaleString()}</span>
+          <div class="col-right">
+            <div>
+              <div class="meta-bar">
+                <div>ORDER ID: <span class="meta-order-id">${billNum}</span></div>
+                <div class="meta-date">${billDateStr}</div>
               </div>
-              ${discount > 0 ? `
-              <div class="price-row" style="color: #dc2626;">
-                <span>Discount</span>
-                <span>- Rs. ${discount.toLocaleString()}</span>
-              </div>
-              ` : ''}
-              <div class="price-row">
-                <span>Delivery Charge</span>
-                <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
-              </div>
-              <div class="price-row total">
-                <span>Total Amount</span>
-                <span>Rs. ${totalAmount.toLocaleString()}</span>
+
+              <div class="order-title">Order Details</div>
+              <div class="items-container">
+                ${itemsListHtml}
               </div>
             </div>
 
-            <div class="formula-box">
-              ${shippingCharge > 0 
-                ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
-                : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
-              }
+            <div>
+              <div class="pricing-table">
+                <div class="price-row">
+                  <span>Subtotal</span>
+                  <span>Rs. ${subtotal.toLocaleString()}</span>
+                </div>
+                ${discount > 0 ? `
+                <div class="price-row" style="color: #dc2626;">
+                  <span>Discount</span>
+                  <span>- Rs. ${discount.toLocaleString()}</span>
+                </div>
+                ` : ''}
+                <div class="price-row">
+                  <span>Delivery Charge</span>
+                  <span>${shippingCharge > 0 ? `Rs. ${shippingCharge.toLocaleString()}` : 'Rs. 0'}</span>
+                </div>
+                <div class="price-row total">
+                  <span>Total Amount</span>
+                  <span>Rs. ${totalAmount.toLocaleString()}</span>
+                </div>
+              </div>
+
+              <div class="formula-box">
+                ${shippingCharge > 0 
+                  ? `Rs. ${discountedSubtotal.toLocaleString()} (Total) + Rs. ${shippingCharge.toLocaleString()} (Delivery Charge) = Rs. ${totalAmount.toLocaleString()} (Total Amount)`
+                  : `Rs. ${discountedSubtotal.toLocaleString()} (Total Amount)`
+                }
+              </div>
             </div>
           </div>
         </div>
