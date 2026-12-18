@@ -1,7 +1,6 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { prefetchData } from '../supabase';
 import Navbar from './Navbar';
 import Hero from './Hero';
 import Collections from './Collections';
@@ -14,7 +13,6 @@ import MenuDrawer from './MenuDrawer';
 import OrderModal from './OrderModal';
 import SampleFormModal from './SampleFormModal';
 import Lightbox from './Lightbox';
-import SearchModal from './SearchModal';
 import ScrollToTop from './ScrollToTop';
 import WhatsAppButton from './WhatsAppButton';
 import CartDrawer from './CartDrawer';
@@ -37,11 +35,10 @@ export default function HomePageClient({ initialCollections = [] }) {
   const [sampleProduct, setSampleProduct] = useState(null);
   const [lightboxImg, setLightboxImg] = useState(null);
   const [lightboxImages, setLightboxImages] = useState([]);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   // ── On mount: client-side safety net redirect for legacy query parameters ──
   useEffect(() => {
-    prefetchData();
+
 
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -118,7 +115,6 @@ export default function HomePageClient({ initialCollections = [] }) {
         <Navbar
           onOrderSamples={() => setIsOrderModalOpen(true)}
           onToggleDrawer={() => setIsDrawerOpen(true)}
-          onOpenSearch={() => setIsSearchOpen(true)}
           onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           onGoCollections={handleGoCollections}
         />
@@ -165,12 +161,7 @@ export default function HomePageClient({ initialCollections = [] }) {
           />
         )}
 
-        {isSearchOpen && (
-          <SearchModal
-            onClose={() => setIsSearchOpen(false)}
-            onOpenProduct={handleOpenProduct}
-          />
-        )}
+
 
         {lightboxImg && (
           <Lightbox

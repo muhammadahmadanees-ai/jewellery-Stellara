@@ -34,7 +34,7 @@ export function recordRecentlyViewed(product) {
         try {
           const parsed = JSON.parse(trimmed);
           img = (parsed.images && parsed.images[0]) || '';
-        } catch (_) {
+        } catch {
           img = product.img;
         }
       } else {

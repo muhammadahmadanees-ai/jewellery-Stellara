@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+
 import Link from 'next/link';
 import { parseProductImages } from './imageHelper';
-import { slugify } from '../lib/data';
+import { slugify } from '../lib/slug';
 import './BestSellers.css';
 
 const BestSellers = ({ products, onOpenProduct }) => {

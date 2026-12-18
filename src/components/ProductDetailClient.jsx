@@ -1,9 +1,15 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import {returnCourier} from '../lib/faq';
+import StoreImage from './StoreImage';
+import {track} from '../lib/analytics';
+import SavePiece from './SavePiece';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useCart } from './CartContext';
+import { useCart } from './cartStore';
 import { getColorHex, isLightColor } from './imageHelper';
-import Lightbox from './Lightbox';
+import dynamic from 'next/dynamic';
+import { deliveryPKR } from '../lib/shipping';
+const Lightbox = dynamic(() => import('./Lightbox'), { ssr: false });
 import SampleFormModal from './SampleFormModal';
 import WhatsAppButton from './WhatsAppButton';
 import ScrollToTop from './ScrollToTop';
@@ -24,6 +30,12 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
     return colorKeys.length > 0 ? colorKeys[0] : '';
   });
   const [selectedSize, setSelectedSize] = useState('');
+  const seen = useRef(null);
+  useEffect(()=>{
+    if(seen.current===product.id) return;
+    seen.current=product.id;
+    track('view_item',[{product,quantity:1}]);
+  },[product]);
   const [qty, setQty] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
   const [lightboxImg, setLightboxImg] = useState(null);
@@ -34,7 +46,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
 
   const effectivePrice = product.discountPrice || product.price;
   const hasDiscount = product.discountPrice && product.discountPrice < product.price;
-  const isSoldOut = product.stock === 0;
+  const isSoldOut = product.stock === 0 || product.parsedImg?.colorStock?.[selectedColor] === 0;
 
   const parsedSizes = (product.sizes || '')
     .split(/[\n,]+/)
@@ -50,6 +62,10 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
 
   const handleAddToCart = () => {
     if (isSoldOut) return;
+    if (Object.keys(product.colors || {}).length && !selectedColor) {
+      window.alert('Please choose a colour first.');
+      return;
+    }
 
     let variantText = '';
     if (selectedColor && Object.keys(product.colors || {}).length > 0) {
@@ -59,7 +75,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       variantText += variantText ? ` | Size: ${selectedSize}` : `Size: ${selectedSize}`;
     }
 
-    addToCart(
+    const accepted = addToCart(
       {
         id: product.id,
         name: product.name,
@@ -75,6 +91,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       qty
     );
 
+    if (!accepted) return;
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 2000);
     setIsCartOpen(true);
@@ -120,6 +137,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               justifyContent: 'center',
             }}
             onClick={() => setLightboxImg(selectedImage)}
+            tabIndex={0} role="button" aria-label="Click to Zoom jewellery photo"
+            onKeyDown={e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();setLightboxImg(selectedImage)}}}
             title="Click to zoom image"
           >
             {isSoldOut && (
@@ -142,9 +161,9 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               </div>
             )}
             {selectedImage ? (
-              <img
+              <StoreImage slot={1280} loading="eager" fetchPriority="high"
                 src={selectedImage}
-                alt={product.name}
+                alt={[product.name, Object.keys(product.colors || {}).find(c => product.colors[c] === selectedImage)].filter(Boolean).join(' in ')}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -183,6 +202,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   <button
                     key={idx}
                     type="button"
+                    aria-pressed={isCurrent}
+                    aria-label={`Show ${product.name} photo ${idx + 1}`}
                     onClick={() => setSelectedImage(imgUrl)}
                     style={{
                       width: '70px',
@@ -197,9 +218,9 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                       transition: 'all 0.2s',
                     }}
                   >
-                    <img
+                    <StoreImage slot={160}
                       src={imgUrl}
-                      alt={`${product.name} thumbnail ${idx + 1}`}
+                      alt="" loading="lazy"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
                   </button>
@@ -257,11 +278,12 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               {product.name}
             </h1>
 
+            <SavePiece id={product.id} />
             {/* Price section */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               {hasDiscount ? (
                 <>
-                  <span style={{ textDecoration: 'line-through', color: '#999', fontSize: '1.2rem' }}>
+                  <span style={{ textDecoration: 'line-through', color: '#656565', fontSize: '1.2rem' }}>
                     Rs. {product.price.toLocaleString()}
                   </span>
                   <span style={{ fontWeight: '700', color: '#8B1A1A', fontSize: '1.8rem' }}>
@@ -288,7 +310,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               )}
             </div>
 
-            {/* Stock badge */}
+            <p>Delivery across Pakistan · Rs. {deliveryPKR} per order · 4–5 working days after confirmation</p>
             <div style={{ marginTop: '0.8rem' }}>
               {isSoldOut ? (
                 <span style={{ color: '#dc2626', fontWeight: '600', fontSize: '0.9rem' }}>
@@ -298,9 +320,11 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 <span style={{ color: '#d97706', fontWeight: '600', fontSize: '0.9rem' }}>
                   <i className="fas fa-fire" style={{ marginRight: '5px' }}></i> Only {product.stock} items left in stock!
                 </span>
+              ) : product.stock == null ? (
+                <span>Contact us to confirm availability.</span>
               ) : (
                 <span style={{ color: '#16a34a', fontWeight: '600', fontSize: '0.9rem' }}>
-                  <i className="fas fa-check-circle" style={{ marginRight: '5px' }}></i> In Stock & Ready to Ship (4-5 Days Delivery)
+                  In stock
                 </span>
               )}
             </div>
@@ -441,7 +465,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   padding: '14px 24px',
                   borderRadius: '8px',
                   background: isSoldOut ? '#e5e7eb' : isAdded ? '#16a34a' : '#8B1A1A',
-                  color: isSoldOut ? '#999' : '#fff',
+                  color: isSoldOut ? '#656565' : '#fff',
                   border: 'none',
                   fontSize: '1rem',
                   fontWeight: '700',
@@ -474,7 +498,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   flex: '1 1 200px',
                   padding: '14px 24px',
                   borderRadius: '8px',
-                  background: '#25D366',
+                  background: '#08783b',
                   color: '#fff',
                   textDecoration: 'none',
                   fontSize: '1rem',
@@ -518,7 +542,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               </button>
               {openSection === 'description' && (
                 <div style={{ paddingBottom: '14px', color: '#555', fontSize: '0.95rem', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
-                  {product.desc || 'Crafted with premium China gold and brilliant fire zircons for lasting shine.'}
+                  {product.desc || 'Contact us for details about this piece.'}
                 </div>
               )}
             </div>
@@ -561,6 +585,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             <div style={{ borderBottom: '1px solid #eee' }}>
               <button
                 type="button"
+                aria-expanded={openSection === 'shipping'}
                 onClick={() => setOpenSection(openSection === 'shipping' ? '' : 'shipping')}
                 style={{
                   width: '100%',
@@ -585,7 +610,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                     <strong>Delivery:</strong> Orders are delivered across Pakistan within 4 to 5 working days from order confirmation.
                   </p>
                   <p style={{ margin: 0 }}>
-                    <strong>7-Day Defect Warranty:</strong> If your jewellery arrives broken or with a defect, contact us on WhatsApp (+92 316 4934759) with photos/video within 7 days for an exchange.
+                    <strong>Returns within 7 days</strong> If your jewellery arrives broken, defective or different from your order, contact us on WhatsApp (+92 316 4934759) with photos/video within 7 days for review under our <a href="/refund-policy">refund policy</a>. {returnCourier}
                   </p>
                 </div>
               )}
@@ -643,7 +668,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                     }}
                   >
                     {rel.defaultImg ? (
-                      <img
+                      <StoreImage slot={400}
                         src={rel.defaultImg}
                         alt={rel.name}
                         style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '1rem' }}
@@ -668,7 +693,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       )}
 
       {lightboxImg && (
-        <Lightbox
+        <Lightbox name={product.name}
           img={lightboxImg}
           images={product.images || [lightboxImg]}
           onClose={() => setLightboxImg(null)}

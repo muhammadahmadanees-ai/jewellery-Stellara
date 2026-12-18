@@ -1,3 +1,6 @@
+import StoreImage from '../../../src/components/StoreImage';
+import { metadataFor } from '../../../src/lib/seo';
+import { permanentRedirect } from 'next/navigation';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -15,59 +18,19 @@ import ScrollToTop from '../../../src/components/ScrollToTop';
 import WhatsAppButton from '../../../src/components/WhatsAppButton';
 import CollectionProductsGrid from '../../../src/components/CollectionProductsGrid';
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
-export async function generateStaticParams() {
-  const collections = await getCollections();
-  return collections.map((c) => ({
-    slug: c.slug,
-  }));
+// On-demand ISR avoids a catalogue dependency during deployment.
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const collection = await getCollectionBySlug(slug);
 
-  if (!collection) {
-    return {
-      title: 'Collection Not Found | Stellara',
-    };
-  }
-
-  const canonicalUrl = `${SITE_URL}/collections/${collection.slug}`;
-  const title = `${collection.name} | Artificial & China Gold Jewellery | Stellara`;
-  const description =
-    collection.desc ||
-    `Shop our ${collection.name} collection at Stellara. Premium artificial & China gold jewellery with unmatched craftsmanship.`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: 'Stellara',
-      images: [
-        {
-          url: collection.img || `${SITE_URL}/hero.png`,
-          width: 1200,
-          height: 630,
-          alt: collection.name,
-        },
-      ],
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [collection.img || '/hero.png'],
-    },
-  };
+  if (!collection) notFound();
+  return metadataFor('/collections/' + collection.slug, collection.name, collection.img || undefined);
 }
 
 export default async function CollectionDetailPage({ params }) {
@@ -77,6 +40,7 @@ export default async function CollectionDetailPage({ params }) {
   if (!collection) {
     notFound();
   }
+  if (slug !== collection.slug) permanentRedirect('/collections/' + collection.slug);
 
   const [allCollections, products] = await Promise.all([
     getCollections(),
@@ -95,6 +59,12 @@ export default async function CollectionDetailPage({ params }) {
   const pageJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'ItemList',
+        itemListElement: products.map((p, i) => ({
+          '@type': 'ListItem', position: i + 1, name: p.name, url: SITE_URL + '/products/' + p.slug,
+        })),
+      },
       getWebPageSchema({
         title: `${collection.name} | Stellara`,
         description: collection.desc,
@@ -110,7 +80,7 @@ export default async function CollectionDetailPage({ params }) {
     <div className="home-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replaceAll('<', '\\u003c') }}
       />
       <Navbar />
 
@@ -179,10 +149,10 @@ export default async function CollectionDetailPage({ params }) {
                   margin: 0,
                 }}
               >
-                {collection.desc}
+                {metadataFor('/collections/' + collection.slug, collection.name).description}
               </p>
               <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#888', fontWeight: '500' }}>
-                Showing {products.length} design{products.length !== 1 ? 's' : ''} in China gold & fire zircon
+                Showing {products.length} design{products.length !== 1 ? 's' : ''}
               </div>
             </div>
           </div>
@@ -260,7 +230,7 @@ export default async function CollectionDetailPage({ params }) {
                       }}
                     >
                       {col.img ? (
-                        <img
+                        <StoreImage slot={400}
                           src={col.img}
                           alt={col.name}
                           style={{
@@ -298,6 +268,7 @@ export default async function CollectionDetailPage({ params }) {
             </div>
           )}
         </div>
+        <p style={{textAlign:'center', marginTop:32}}><Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
       </main>
 
       <Footer />

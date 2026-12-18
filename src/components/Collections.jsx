@@ -1,6 +1,7 @@
 "use client";
+import StoreImage from './StoreImage';
 import React, { useEffect, useState } from 'react';
-import { supabase, fetchCollectionsCached, getCollectionsCache, fetchBestSellers } from '../supabase';
+import { fetchCollectionsCached, getCollectionsCache, fetchBestSellers } from '../supabase';
 import RecentlyViewed from './RecentlyViewed';
 
 const slugify = (text) =>
@@ -25,7 +26,7 @@ const SidebarBestSellers = ({ onOpenProduct }) => {
   const getImg = (imgField) => {
     if (!imgField) return '';
     if (imgField.trim().startsWith('{')) {
-      try { const p = JSON.parse(imgField); return (p.images && p.images[0]) || ''; } catch (e) {}
+      try { const p = JSON.parse(imgField); return (p.images && p.images[0]) || ''; } catch { /* Optional cached data may be absent or invalid. */ }
     }
     return imgField;
   };
@@ -61,7 +62,7 @@ const SidebarBestSellers = ({ onOpenProduct }) => {
               }}>{idx + 1}</span>
               {/* Thumbnail */}
               {img ? (
-                <img src={img} alt={item.name}
+                <StoreImage slot={400} src={img} alt={item.name}
                   style={{ width: '42px', height: '42px', objectFit: 'cover', borderRadius: '6px', flexShrink: 0, border: '1px solid #f0ebe3' }} />
               ) : (
                 <div style={{ width: '42px', height: '42px', background: '#f3f4f6', borderRadius: '6px', flexShrink: 0 }} />
@@ -88,7 +89,6 @@ const SidebarBestSellers = ({ onOpenProduct }) => {
   );
 };
 
-const Collections = ({ initialCollections = null, onSelectCollection, onOpenProduct }) => {
   // Construct hierarchy dynamically
   const buildTree = (items) => {
     const itemMap = {};
@@ -153,7 +153,9 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
     return { cols, roots, initialExpanded };
   };
 
-  // Sync initialization to avoid flicker
+
+const Collections = ({ initialCollections = null, onSelectCollection, onOpenProduct }) => {
+
   const cachedSnapshot = initialCollections || getCollectionsCache();
   const initialData = cachedSnapshot ? processCollectionsData(cachedSnapshot) : null;
 
@@ -171,7 +173,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
     if (cachedSnapshot) return; // Skip if loaded from cache
 
     const timer = setTimeout(() => {
-      if (loading && collections.length === 0) {
+      if (!cachedSnapshot) {
         setLoadTimeout(true);
       }
     }, 6000);
@@ -179,6 +181,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
     const fetchCollections = async () => {
       try {
         const querySnapshot = await fetchCollectionsCached();
+        clearTimeout(timer);
         const { cols, roots, initialExpanded } = processCollectionsData(querySnapshot);
 
         setCollections(cols);
@@ -294,11 +297,11 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
       <div className="container">
         <div className="section-header">
           <h2>Our Collections</h2>
-          <p>Discover our premium range of luxury jewellery, including custom rings, necklaces, and earrings, organized in an elegant catalog.</p>
+          <p>Compare zircon studs and drops, pendants with chains and matching sets.</p>
         </div>
 
         {loading && !loadTimeout ? (
-          <div style={{ textAlign: 'center', padding: '3rem 0', color: '#888' }}>
+          <div style={{ textAlign: 'center', padding: '3rem 0', color: '#646464' }}>
             <i className="fas fa-circle-notch fa-spin fa-2x"></i>
           </div>
         ) : (error || loadTimeout || collections.length === 0) ? (
@@ -363,7 +366,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
             
             {/* Left Column: Interactive Tree Navigation */}
             <aside className="explorer-sidebar">
-              <h4 className="sidebar-title">Catalog Explorer</h4>
+              <h3 className="sidebar-title">Catalog Explorer</h3>
               <div className="tree-container">
                 <div 
                   className={`tree-node-header root-header ${!activeNode ? 'active' : ''}`}
@@ -379,7 +382,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
             </aside>
 
             {/* Right Column: Active Category Content */}
-            <main className="explorer-main">
+            <div className="explorer-main">
               {/* Breadcrumb Navigation Trail */}
               <nav className="explorer-breadcrumbs">
                 <span className="breadcrumb-item" onClick={() => selectNode(null)}>
@@ -429,7 +432,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
                           }}
                         >
                           {item.img ? (
-                            <img 
+                            <StoreImage slot={640}
                               src={item.img} 
                               alt={item.name} 
                               loading="lazy" 
@@ -451,7 +454,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
                         <div className="card-content">
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                             <i className={`fas ${isCategory ? 'fa-folder' : 'fa-layer-group'}`} style={{ color: 'var(--accent-color)' }}></i>
-                            <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: '#888' }}>
+                            <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '1px', color: '#646464' }}>
                               {isCategory ? 'Category' : 'Collection'}
                             </span>
                           </div>
@@ -480,7 +483,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
                   })}
                 </div>
               )}
-            </main>
+            </div>
 
           </div>
         )}
@@ -490,4 +493,3 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
 };
 
 export default Collections;
-

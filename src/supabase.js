@@ -11,8 +11,8 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 const CACHE_KEY_COLLECTIONS  = 'stellara_cache_collections';
 const CACHE_KEY_PRODUCTS     = 'stellara_cache_products';
 const CACHE_KEY_BESTSELLERS  = 'stellara_cache_bestsellers';
-const TTL_MAIN   = 30 * 60 * 1000;  // 30 min
-const TTL_BEST   = 10 * 60 * 1000;  // 10 min
+const TTL_MAIN   = 5 * 60 * 1000;
+const TTL_BEST   = 5 * 60 * 1000;
 
 function lsGet(key) {
   if (typeof window === 'undefined') return null;
@@ -27,7 +27,7 @@ function lsGet(key) {
 
 function lsSet(key, data, ttl) {
   if (typeof window === 'undefined') return;
-  try { localStorage.setItem(key, JSON.stringify({ data, ts: Date.now(), ttl })); } catch {}
+  try { localStorage.setItem(key, JSON.stringify({ data, ts: Date.now(), ttl })); } catch { /* Optional cached data may be absent or invalid. */ }
 }
 
 // ─── In-memory cache (for instant reads within same page session) ────────────
@@ -145,3 +145,18 @@ export const fetchProductsCached = async (collectionId) => {
   cache.products[collectionId] = data;
   return data;
 };
+
+let pendingSearch;
+export async function fetchSearchIndex() {
+  const key = 'stellara_search_v1';
+  const saved = lsGet(key);
+  if (saved) return saved;
+  if (!pendingSearch) pendingSearch = supabase.from('client_products')
+    .select('id,name,refcode,collection_id,description,img,price,discount_price')
+    .then(({data,error}) => {
+      if (error) throw error;
+      lsSet(key,data,60000);
+      return data;
+    }).finally(() => { pendingSearch = null; });
+  return pendingSearch;
+}

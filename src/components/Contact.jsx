@@ -1,8 +1,9 @@
 "use client";
-import React from 'react';
+
 import { supabase } from '../supabase';
 
-const Contact = () => {
+const Contact = ({ standalone = false }) => {
+  const Heading = standalone ? 'h1' : 'h2';
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
@@ -62,19 +63,19 @@ const Contact = () => {
     <section id="contact" className="section">
       <div className="container contact-container">
         <div className="contact-info">
-          <h2>Contact Us</h2>
+          <Heading>Contact Us</Heading>
           <ul className="contact-details">
             <li><strong>Email:</strong> jewellerystellara@gmail.com</li>
             <li><strong>Phone:</strong> 03164934759</li>
           </ul>
           <div className="about-stats" style={{ marginTop: '20px', justifyContent: 'flex-start' }}>
-            <a href={`https://wa.me/923164934759?text=${encodeURIComponent("Hello Stellara Jewellery! 👋 I visited your website and I'm interested in placing an order. Could you please help me with your jewellery collections, pricing, and availability? Thank you!")}`} target="_blank" rel="noreferrer" className="social-icon whatsapp">
+            <a href={`https://wa.me/923164934759?text=${encodeURIComponent("Hello Stellara Jewellery! 👋 I visited your website and I'm interested in placing an order. Could you please help me with your jewellery collections, pricing, and availability? Thank you!")}`} target="_blank" rel="noreferrer" className="social-icon whatsapp" aria-label="Chat on WhatsApp">
               <i className="fab fa-whatsapp"></i>
             </a>
-            <a href="https://www.instagram.com/jewellerystellara" target="_blank" rel="noreferrer" className="social-icon instagram">
+            <a href="https://www.instagram.com/jewellerystellara" target="_blank" rel="noreferrer" className="social-icon instagram" aria-label="STELLARA on Instagram">
               <i className="fab fa-instagram"></i>
             </a>
-            <a href={`https://mail.google.com/mail/?view=cm&to=jewellerystellara@gmail.com&su=${encodeURIComponent("Inquiry about Stellara Jewellery")}&body=${encodeURIComponent("Hello Stellara Jewellery! 👋\n\nI visited your website and I am interested in inquiring about your jewellery collections, pricing, and availability.\n\nThank you!")}`} target="_blank" rel="noreferrer" className="social-icon gmail">
+            <a href={`https://mail.google.com/mail/?view=cm&to=jewellerystellara@gmail.com&su=${encodeURIComponent("Inquiry about Stellara Jewellery")}&body=${encodeURIComponent("Hello Stellara Jewellery! 👋\n\nI visited your website and I am interested in inquiring about your jewellery collections, pricing, and availability.\n\nThank you!")}`} target="_blank" rel="noreferrer" className="social-icon gmail" aria-label="Email STELLARA">
               <i className="fas fa-envelope"></i>
             </a>
           </div>

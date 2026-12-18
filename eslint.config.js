@@ -18,4 +18,17 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    files: ['**/app/**/*.{js,jsx}'],
+    rules: {
+      'react-refresh/only-export-components': ['error', {
+        allowConstantExport: true,
+        allowExportNames: ['metadata', 'generateMetadata', 'generateStaticParams', 'revalidate', 'dynamicParams'],
+      }],
+    },
+  },
+  {
+    files: ['**/src/lib/*.js', '**/app/**/*.jsx', '**/app/api/**/*.js', '**/src/supabase.js'],
+    languageOptions: { globals: { process: 'readonly' } },
+  },
 ])

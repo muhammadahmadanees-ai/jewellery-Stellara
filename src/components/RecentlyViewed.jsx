@@ -1,8 +1,9 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import StoreImage from './StoreImage';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { getRecentlyViewed, clearRecentlyViewed } from '../lib/recentlyViewed';
-import { slugify } from '../lib/data';
+import { slugify } from '../lib/slug';
 
 const RecentlyViewed = ({ onOpenProduct }) => {
   const [recent, setRecent] = useState([]);
@@ -36,7 +37,7 @@ const RecentlyViewed = ({ onOpenProduct }) => {
         try {
           const parsed = JSON.parse(trimmed);
           return (parsed.images && parsed.images[0]) || '';
-        } catch (_) {}
+        } catch { /* Optional cached data may be absent or invalid. */ }
       }
       return item.img;
     }
@@ -186,7 +187,7 @@ const RecentlyViewed = ({ onOpenProduct }) => {
               >
                 {img ? (
                   <>
-                    <img
+                    <StoreImage slot={240}
                       src={img}
                       alt={item.name}
                       className="pm-recently-viewed-thumb recently-viewed-thumb"

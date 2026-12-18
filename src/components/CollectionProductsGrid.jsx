@@ -1,24 +1,46 @@
 "use client";
-import React, { useState } from 'react';
+import StoreImage from './StoreImage';
+import SavePiece from './SavePiece';
+import {useSaved} from '../lib/saved';
+import {track} from '../lib/analytics';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useCart } from './CartContext';
+import { useCart } from './cartStore';
 import { getColorHex, isLightColor } from './imageHelper';
-import { slugify } from '../lib/data';
+import { slugify } from '../lib/slug';
 
 export default function CollectionProductsGrid({ products = [] }) {
   const router = useRouter();
+  const seen = useRef(null);
+  useEffect(()=>{
+    if(seen.current===products || !products.length) return;
+    seen.current=products;
+    track('view_item_list',products.map(product=>({product,quantity:1})));
+  },[products]);
   const { addToCart } = useCart();
   const [addedIds, setAddedIds] = useState({});
   const [hoveredImages, setHoveredImages] = useState({});
+
+  const [sort,setSort] = useState('');
+  const [available,setAvailable] = useState(false);
+  const [favourites,setFavourites] = useState(false);
+  const [preview,setPreview] = useState(null);
+  const saved = useSaved();
+  const shown = products.filter(p=>(!available || p.stock>0) && (!favourites || saved.includes(p.id)));
+  const price = p => Number(p.discountPrice || p.price);
+  if(sort) shown.sort((a,b)=>(price(a)-price(b))*(sort==='high'?-1:1));
 
   const handleQuickAddToCart = (e, prod) => {
     e.preventDefault();
     e.stopPropagation();
     if (prod.stock === 0) return;
 
-    // Direct add
-    addToCart(
+    if (Object.keys(prod.colors || {}).length || (prod.showSizes && prod.sizes)) {
+      router.push('/products/'+prod.slug);
+      return;
+    }
+    const accepted = addToCart(
       {
         id: prod.id,
         name: prod.name,
@@ -33,6 +55,7 @@ export default function CollectionProductsGrid({ products = [] }) {
       null
     );
 
+    if (!accepted) return;
     setAddedIds((prev) => ({ ...prev, [prod.id]: true }));
     setTimeout(() => {
       setAddedIds((prev) => ({ ...prev, [prod.id]: false }));
@@ -48,8 +71,24 @@ export default function CollectionProductsGrid({ products = [] }) {
   }
 
   return (
+    <>
+    <div className="catalogue-controls">
+      <span aria-live="polite">{shown.length} designs</span>
+      <label><input type="checkbox" checked={available} onChange={e=>setAvailable(e.target.checked)} /> Confirmed in stock</label>
+      <label><input type="checkbox" checked={favourites} onChange={e=>setFavourites(e.target.checked)} /> Saved</label>
+      <select aria-label="Sort by price" value={sort} onChange={e=>setSort(e.target.value)}>
+        <option value="">Featured</option><option value="low">Lowest price</option><option value="high">Highest price</option>
+      </select>
+    </div>
+    {!shown.length && <button className="save-piece" onClick={()=>{setAvailable(false);setFavourites(false)}}>No matching pieces · Clear filters</button>}
+    {preview && <dialog aria-label={preview.name} className="quick-view" ref={node=>{if(node && !node.open)node.showModal()}} onClose={()=>setPreview(null)}>
+      <form method="dialog"><button className="save-piece">Close</button></form>
+      <StoreImage slot={960} src={preview.images?.[1] || preview.defaultImg} alt={preview.name}/>
+      <h2>{preview.name}</h2><p>Rs. {price(preview).toLocaleString('en-PK')}</p>
+      <Link className="btn btn-primary" href={'/products/'+preview.slug}>View full details</Link>
+    </dialog>}
     <div className="grid" id="products-container" style={{ margin: '2rem 0' }}>
-      {products.map((prod) => {
+      {shown.map((prod,index) => {
         const displayImg = hoveredImages[prod.id] || prod.defaultImg;
         const hasColors = prod.colors && Object.keys(prod.colors).length > 0;
         const effectivePrice = prod.discountPrice || prod.price;
@@ -57,7 +96,7 @@ export default function CollectionProductsGrid({ products = [] }) {
         const productHref = `/products/${prod.slug || slugify(prod.name) || prod.id}`;
 
         const handleCardClick = (e) => {
-          if (e.target.closest('button') || e.target.closest('.color-swatch-dot')) {
+          if (e.target.closest('a,button,.color-swatch-dot')) {
             return;
           }
           router.push(productHref);
@@ -67,6 +106,7 @@ export default function CollectionProductsGrid({ products = [] }) {
           <div
             className="collection-card fade-in-up"
             key={prod.id}
+            onClickCapture={e=>{if(e.target.closest('a'))track('select_item',[{product:prod,quantity:1}])}}
             onClick={handleCardClick}
             style={{
               opacity: prod.stock === 0 ? 0.65 : 1,
@@ -76,6 +116,7 @@ export default function CollectionProductsGrid({ products = [] }) {
               cursor: 'pointer',
             }}
           >
+            <div className="piece-actions"><SavePiece id={prod.id}/><button className="save-piece" onClick={()=>setPreview(prod)}>Quick view</button></div>
             {prod.stock === 0 && (
               <div
                 style={{
@@ -129,10 +170,10 @@ export default function CollectionProductsGrid({ products = [] }) {
               }}
             >
               {displayImg ? (
-                <img
+                <StoreImage slot={640}
                   src={displayImg}
-                  alt={prod.name}
-                  loading="lazy"
+                  alt={[prod.name, Object.keys(prod.colors || {}).find(c => prod.colors[c] === displayImg)].filter(Boolean).join(' in ')}
+                  loading={index<2?"eager":"lazy"}
                   style={{
                     position: 'absolute',
                     top: 0,
@@ -163,7 +204,6 @@ export default function CollectionProductsGrid({ products = [] }) {
             {/* Product Card Content */}
             <div
               className="card-content"
-              onClick={handleCardClick}
               style={{ flexGrow: 1, display: 'flex', flexDirection: 'column', cursor: 'pointer' }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width: '100%', gap: '0.3rem' }}>
@@ -183,7 +223,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                   onMouseEnter={(e) => (e.currentTarget.style.color = '#8B1A1A')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'inherit')}
                 >
-                  {prod.name}
+                  {prod.name}{prod.slug === 'the-regal-marquise-drops' && ' · Stone-free'}
                 </Link>
                 {prod.refcode && (
                   <span className="ref-code" style={{ fontSize: '0.75rem', color: '#888' }}>
@@ -219,7 +259,9 @@ export default function CollectionProductsGrid({ products = [] }) {
                     const hex = getColorHex(color);
                     const isSelected = displayImg === colorUrl;
                     return (
-                      <span
+                      <button type="button" aria-label={`Preview ${color}`}
+                        onFocus={() => colorUrl && setHoveredImages(prev => ({ ...prev, [prod.id]: colorUrl }))}
+                        onBlur={() => setHoveredImages(prev => ({ ...prev, [prod.id]: null }))}
                         key={color}
                         className="color-swatch-dot"
                         onMouseEnter={() => colorUrl && setHoveredImages((prev) => ({ ...prev, [prod.id]: colorUrl }))}
@@ -309,7 +351,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                   }}
                 >
                   {prod.stock === 0 ? 'Sold Out' : addedIds[prod.id] ? '✓ Added' : (
-                    <><i className="fas fa-shopping-bag" style={{ fontSize: '0.7rem' }}></i> Add</>
+                    <><i className="fas fa-shopping-bag" style={{ fontSize: '0.7rem' }}></i> {Object.keys(prod.colors || {}).length || (prod.showSizes && prod.sizes) ? 'Options' : 'Add'}</>
                   )}
                 </button>
               </div>
@@ -318,5 +360,6 @@ export default function CollectionProductsGrid({ products = [] }) {
         );
       })}
     </div>
+    </>
   );
 }

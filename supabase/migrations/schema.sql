@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS public.products (
     sizes TEXT,
     refcode TEXT UNIQUE NOT NULL,
     "order" INTEGER DEFAULT 0,
+    is_bestseller BOOLEAN DEFAULT false,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
@@ -60,6 +61,7 @@ SELECT
     sizes, 
     refcode, 
     "order", 
+    is_bestseller,
     created_at, 
     updated_at
 FROM public.products;

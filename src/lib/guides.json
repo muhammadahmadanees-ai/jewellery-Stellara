@@ -1,0 +1,495 @@
+[
+  {
+    "Month": "1",
+    "Priority": "P1",
+    "Query": "What is China Gold jewellery in Pakistan?",
+    "Intent": "Compare",
+    "Title": "What is China Gold jewellery in Pakistan? | STELLARA",
+    "Description draft": "Trade name and materials. What to ask about the base metal. Read a product listing. Explore The Silver Halo Studs as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/china-gold-jewellery",
+    "H1": "What is China Gold jewellery in Pakistan?",
+    "H2 A": "Trade name and materials",
+    "H3 A": "What to ask about the base metal",
+    "H2 B": "Read a product listing",
+    "H3 B": "How to check the finish",
+    "Hub": "/collections",
+    "Example": "The Silver Halo Studs",
+    "Product": "/products/the-silver-halo-studs",
+    "Words": "900–1200",
+    "status": "ready",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/pendant-set"
+    ]
+  },
+  {
+    "Month": "1",
+    "Priority": "P1",
+    "Query": "How to choose a zircon pendant set",
+    "Intent": "Compare",
+    "Title": "How to choose a zircon pendant set | STELLARA",
+    "Description draft": "Compare box contents. Which sets include rings?. Check fit. Explore Midnight Eclipse Suite as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/pendant-set",
+    "H1": "How to choose a zircon pendant set",
+    "H2 A": "Compare box contents",
+    "H3 A": "Which sets include rings?",
+    "H2 B": "Check fit",
+    "H3 B": "Ring size and chain length",
+    "Hub": "/collections/zircon-pendant-set",
+    "Example": "Midnight Eclipse Suite",
+    "Product": "/products/midnight-eclipse-suite",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/eid",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Compare box contents",
+        "text": "Lay out the pieces you already own next to your outfit. If a chain and earrings are all you need, compare two-piece suites before paying for an extra ring."
+      },
+      {
+        "title": "Check fit",
+        "text": "Check whether the chain is included, ask for its length and confirm the ring size before ordering."
+      }
+    ]
+  },
+  {
+    "Month": "1",
+    "Priority": "P1",
+    "Query": "How to choose artificial jewellery for Eid",
+    "Intent": "Learn",
+    "Title": "How to choose artificial jewellery for Eid | STELLARA",
+    "Description draft": "Work with embroidery. When to wear studs. Plan delivery. Explore The Celestial Star Studs as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/eid",
+    "H1": "How to choose artificial jewellery for Eid",
+    "H2 A": "Work with embroidery",
+    "H3 A": "When to wear studs",
+    "H2 B": "Plan delivery",
+    "H3 B": "Count working days after confirmation",
+    "Hub": "/collections/zircon-earrings",
+    "Example": "The Celestial Star Studs",
+    "Product": "/products/the-celestial-star-studs",
+    "Words": "900–1200",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/earrings",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Work with embroidery",
+        "text": "For a long day of visits, check where a drop earring ends against your scarf. A compact stud leaves more space for embroidery near the collar."
+      },
+      {
+        "title": "Plan delivery",
+        "text": "Count working days from order confirmation. Ask about holiday closures before choosing a piece for a particular date."
+      }
+    ]
+  },
+  {
+    "Month": "2",
+    "Priority": "P1",
+    "Query": "How to style zircon earrings with a dupatta",
+    "Intent": "Learn",
+    "Title": "How to style zircon earrings with a dupatta | STELLARA",
+    "Description draft": "Choose the silhouette. Compare huggies and drops. Test movement. Explore The Amour Heart Huggies as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/earrings",
+    "H1": "How to style zircon earrings with a dupatta",
+    "H2 A": "Choose the silhouette",
+    "H3 A": "Compare huggies and drops",
+    "H2 B": "Test movement",
+    "H3 B": "Check fabric clearance",
+    "Hub": "/collections/zircon-earrings",
+    "Example": "The Amour Heart Huggies",
+    "Product": "/products/the-amour-heart-huggies",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/zircon",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Choose the silhouette",
+        "text": "Fold your dupatta the way you normally wear it. Measure from the piercing to the first fold to estimate how much of a drop will show."
+      },
+      {
+        "title": "Test movement",
+        "text": "For close draping, check the clasp profile as well as the front. A small hoop and a stud sit differently even when the front is the same size."
+      }
+    ]
+  },
+  {
+    "Month": "2",
+    "Priority": "P2",
+    "Query": "What does zircon mean on a jewellery label?",
+    "Intent": "Learn",
+    "Title": "What does zircon mean on a jewellery label? | STELLARA",
+    "Description draft": "Read stone names. Centre and accent stones. Check evidence. Explore The Eternal Halo Pendant as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/zircon",
+    "H1": "What does zircon mean on a jewellery label?",
+    "H2 A": "Read stone names",
+    "H3 A": "Centre and accent stones",
+    "H2 B": "Check evidence",
+    "H3 B": "Questions for the seller",
+    "Hub": "/collections",
+    "Example": "The Eternal Halo Pendant",
+    "Product": "/products/the-eternal-halo-pendant",
+    "Words": "900–1200",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/zircon-vs-cz",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Read stone names",
+        "text": "A listing may describe a stone as zircon without giving its composition. Ask the seller for the exact material on that design before comparing prices."
+      },
+      {
+        "title": "Check evidence",
+        "text": "Read the centre and border descriptions separately. A coloured centre and clear accents can be different materials. A close-up helps compare settings but cannot verify composition."
+      }
+    ]
+  },
+  {
+    "Month": "3",
+    "Priority": "P2",
+    "Query": "Zircon vs cubic zirconia explained",
+    "Intent": "Learn",
+    "Title": "Zircon vs cubic zirconia explained | STELLARA",
+    "Description draft": "Compare terminology. How to read CZ labels. Verify a listing. Explore The Golden Halo Studs as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/zircon-vs-cz",
+    "H1": "Zircon vs cubic zirconia explained",
+    "H2 A": "Compare terminology",
+    "H3 A": "How to read CZ labels",
+    "H2 B": "Verify a listing",
+    "H3 B": "Ask for supplier records",
+    "Hub": "/collections",
+    "Example": "The Golden Halo Studs",
+    "Product": "/products/the-golden-halo-studs",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/care",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Compare terminology",
+        "text": "Similar names on online listings can obscure differences between stones. Request written specifications for each stone in the piece."
+      },
+      {
+        "title": "Verify a listing",
+        "text": "Compare two listings by recording the supplier description, finish, dimensions and what is included. Leave unconfirmed details blank."
+      }
+    ]
+  },
+  {
+    "Month": "3",
+    "Priority": "P2",
+    "Query": "How to care for artificial jewellery",
+    "Intent": "Learn",
+    "Title": "How to care for artificial jewellery | STELLARA",
+    "Description draft": "Before wearing. When to apply perfume. After wearing. Explore The Papillon Charm Drops as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/care",
+    "H1": "How to care for artificial jewellery",
+    "H2 A": "Before wearing",
+    "H3 A": "When to apply perfume",
+    "H2 B": "After wearing",
+    "H3 B": "Use a dry cloth",
+    "Hub": "/",
+    "Example": "The Papillon Charm Drops",
+    "Product": "/products/the-papillon-charm-drops",
+    "Words": "900–1200",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/storage",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Before wearing",
+        "text": "Apply perfume and lotion first. Once they have dried, put on the jewellery. Remove pieces before showering or handling cleaning sprays."
+      },
+      {
+        "title": "After wearing",
+        "text": "After wearing, use a soft dry cloth. Store each piece separately so hooks and chains cannot scratch or catch on one another."
+      }
+    ]
+  },
+  {
+    "Month": "4",
+    "Priority": "P2",
+    "Query": "How to store China Gold jewellery",
+    "Intent": "Learn",
+    "Title": "How to store China Gold jewellery | STELLARA",
+    "Description draft": "Separate pieces. Protect raised settings. Pack for travel. Explore The Radiant Sphere Pendant as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/storage",
+    "H1": "How to store China Gold jewellery",
+    "H2 A": "Separate pieces",
+    "H3 A": "Protect raised settings",
+    "H2 B": "Pack for travel",
+    "H3 B": "Keep chains untangled",
+    "Hub": "/collections/zircon-pendants",
+    "Example": "The Radiant Sphere Pendant",
+    "Product": "/products/the-radiant-sphere-pendant",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/gold",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Separate pieces",
+        "text": "Fasten your chain and lay it in a separate pouch. Keep pendant edges away from the face of neighbouring stones."
+      },
+      {
+        "title": "Pack for travel",
+        "text": "For travel, tuck earring backs into their own compartment. Check each clasp before packing."
+      }
+    ]
+  },
+  {
+    "Month": "4",
+    "Priority": "P2",
+    "Query": "China Gold vs real gold for everyday wear",
+    "Intent": "Compare",
+    "Title": "China Gold vs real gold for everyday wear | STELLARA",
+    "Description draft": "Compare purchase goals. Fashion or investment?. Read claims. Explore The Sunburst Pendant as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/gold",
+    "H1": "China Gold vs real gold for everyday wear",
+    "H2 A": "Compare purchase goals",
+    "H3 A": "Fashion or investment?",
+    "H2 B": "Read claims",
+    "H3 B": "Ask about purity evidence",
+    "Hub": "/collections",
+    "Example": "The Sunburst Pendant",
+    "Product": "/products/the-sunburst-pendant",
+    "Words": "900–1200",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/plating",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Compare purchase goals",
+        "text": "Choose a design by how it sits with your outfit. If the purpose is to buy gold by weight, ask for documented karat and weight instead."
+      },
+      {
+        "title": "Read claims",
+        "text": "China Gold is a fashion jewellery label at STELLARA. The name alone establishes neither gold content nor resale value."
+      }
+    ]
+  },
+  {
+    "Month": "4",
+    "Priority": "P2",
+    "Query": "China Gold vs gold-plated jewellery",
+    "Intent": "Compare",
+    "Title": "China Gold vs gold-plated jewellery | STELLARA",
+    "Description draft": "Separate terms. Base metal versus coating. Compare disclosures. Explore The Regal Marquise Drops as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/plating",
+    "H1": "China Gold vs gold-plated jewellery",
+    "H2 A": "Separate terms",
+    "H3 A": "Base metal versus coating",
+    "H2 B": "Compare disclosures",
+    "H3 B": "Which finish is documented?",
+    "Hub": "/collections/zircon-earrings",
+    "Example": "The Regal Marquise Drops",
+    "Product": "/products/the-regal-marquise-drops",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/gifts",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Separate terms",
+        "text": "Ask separately about the base metal and the surface finish. A colour name is insufficient to establish what coating was used."
+      },
+      {
+        "title": "Compare disclosures",
+        "text": "If the listing omits plating details, ask for the specification before choosing between similar designs."
+      }
+    ]
+  },
+  {
+    "Month": "5",
+    "Priority": "P2",
+    "Query": "Jewellery gift ideas for women in Pakistan",
+    "Intent": "Compare",
+    "Title": "Jewellery gift ideas for women in Pakistan | STELLARA",
+    "Description draft": "Pick by fit. Gifts without ring sizing. Check the order. Explore The Princess Arch Pendant as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/gifts",
+    "H1": "Jewellery gift ideas for women in Pakistan",
+    "H2 A": "Pick by fit",
+    "H3 A": "Gifts without ring sizing",
+    "H2 B": "Check the order",
+    "H3 B": "Defect-only exchanges",
+    "Hub": "/collections/zircon-pendants",
+    "Example": "The Princess Arch Pendant",
+    "Product": "/products/the-princess-arch-pendant",
+    "Words": "900–1200",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/wedding",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Pick by fit",
+        "text": "Look at the shapes and colours the recipient wears most often. A pendant avoids guessing ring size, but the chain length still matters."
+      },
+      {
+        "title": "Check the order",
+        "text": "Read the defect policy before ordering. Check with the recipient if you are uncertain about sizing."
+      }
+    ]
+  },
+  {
+    "Month": "5",
+    "Priority": "P2",
+    "Query": "Artificial jewellery for Pakistani wedding guests",
+    "Intent": "Learn",
+    "Title": "Artificial jewellery for Pakistani wedding guests | STELLARA",
+    "Description draft": "Match the event. Mehndi colour pairings. Balance the neckline. Explore Crimson Solaris Suite as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/wedding",
+    "H1": "Artificial jewellery for Pakistani wedding guests",
+    "H2 A": "Match the event",
+    "H3 A": "Mehndi colour pairings",
+    "H2 B": "Balance the neckline",
+    "H3 B": "Pair a set with embroidery",
+    "Hub": "/collections/zircon-pendant-set",
+    "Example": "Crimson Solaris Suite",
+    "Product": "/products/crimson-solaris-suite",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/buying",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Match the event",
+        "text": "Use the neckline as your starting point. A heavily embroidered collar may leave more room for earrings than a pendant."
+      },
+      {
+        "title": "Balance the neckline",
+        "text": "Try a chain of similar length with the outfit. Check that the pendant falls clear of the neckline when you sit down."
+      }
+    ]
+  },
+  {
+    "Month": "6",
+    "Priority": "P2",
+    "Query": "Buying artificial jewellery online in Pakistan",
+    "Intent": "Compare",
+    "Title": "Buying artificial jewellery online in Pakistan | STELLARA",
+    "Description draft": "Inspect photos. Compare scale and contents. Calculate delivered cost. Explore Luminous Petal Suite as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/buying",
+    "H1": "Buying artificial jewellery online in Pakistan",
+    "H2 A": "Inspect photos",
+    "H3 A": "Compare scale and contents",
+    "H2 B": "Calculate delivered cost",
+    "H3 B": "Verify the defect window",
+    "Hub": "/",
+    "Example": "Luminous Petal Suite",
+    "Product": "/products/luminous-petal-suite",
+    "Words": "900–1200",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/budget",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Inspect photos",
+        "text": "Compare the delivered price, which pieces are included and dimensions in the same units. Ask for a close-up if you cannot see the clasp."
+      },
+      {
+        "title": "Calculate delivered cost",
+        "text": "Check delivery from confirmation and read the return terms. Save your order number and inspect the jewellery when it arrives."
+      }
+    ]
+  },
+  {
+    "Month": "6",
+    "Priority": "P2",
+    "Query": "Affordable jewellery in Pakistan by budget",
+    "Intent": "Compare",
+    "Title": "Affordable jewellery in Pakistan by budget | STELLARA",
+    "Description draft": "Compare current prices. Include shipping. Choose a focal piece. Explore Cosmic Mesh Suite as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Proposed path": "/guides/budget",
+    "H1": "Affordable jewellery in Pakistan by budget",
+    "H2 A": "Compare current prices",
+    "H3 A": "Include shipping",
+    "H2 B": "Choose a focal piece",
+    "H3 B": "Studs or a complete suite?",
+    "Hub": "/collections",
+    "Example": "Cosmic Mesh Suite",
+    "Product": "/products/cosmic-mesh-suite",
+    "Words": "700–950",
+    "status": "draft",
+    "published": null,
+    "modified": null,
+    "image": "/hero.png",
+    "related": [
+      "/guides/china-gold-jewellery",
+      "/guides/china-gold-jewellery"
+    ],
+    "sections": [
+      {
+        "title": "Compare current prices",
+        "text": "Subtract delivery from the amount you want to spend. Compare the remaining budget against current prices on each product page."
+      },
+      {
+        "title": "Choose a focal piece",
+        "text": "Compare the full set with the separate pieces you will actually wear. A matching ring only adds value if it fits."
+      }
+    ]
+  }
+]

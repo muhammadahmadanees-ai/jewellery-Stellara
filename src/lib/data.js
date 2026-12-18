@@ -1,22 +1,37 @@
+import { cache } from 'react';
+import { faqs } from './faq.js';
+import { deliveryPKR } from './shipping.js';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://demctbygmsrlycyaewwy.supabase.co';
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_NCrXwL1vhQGlPmrHPGXkNg_djSg9V_i';
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'missing-publishable-key';
 
 // Server / build-time Supabase client
-export const supabaseServer = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: { persistSession: false },
+const catalogueClient = fresh => createClient(supabaseUrl, supabaseAnonKey, {
+  auth: { persistSession: false, autoRefreshToken: false },
+  global: {
+    fetch: async (url, init = {}) => {
+      const timeout = AbortSignal.timeout(6000);
+      const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
+      const target = new URL(typeof url === 'string' ? url : url.url || url.href);
+      const live = fresh || target.searchParams.has('id') || init.method !== 'GET';
+      const tag = target.pathname.endsWith('/collections') ? 'collections' : 'products';
+      const policy = live ? { cache:'no-store' } : { next:{ revalidate:tag==='collections'?300:60, tags:[tag] } };
+      const request = () => fetch(url, { ...init, signal, ...policy });
+      const result = await request();
+      if (!live && [502,503,504].includes(result.status) && !signal.aborted) return request();
+      return result;
+    },
+  },
 });
+export const supabaseServer = catalogueClient(false);
+const liveCatalogue = catalogueClient(true);
 
 export const SITE_URL = 'https://www.jewellerystellara.com';
 
 // ── Slugify Helper ─────────────────────────────────────────────────────────────
-export const slugify = (text) =>
-  String(text || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+import { slugify } from './slug.js';
+export { slugify };
 
 // ── Image Parser ───────────────────────────────────────────────────────────────
 export function parseProductImages(imgField) {
@@ -44,17 +59,14 @@ export function parseProductImages(imgField) {
 }
 
 // ── Collections Fetcher ────────────────────────────────────────────────────────
-export async function getCollections() {
+export const getCollections = cache(async function getCollections() {
   try {
     const { data, error } = await supabaseServer
       .from('collections')
       .select('*')
       .order('order', { ascending: true });
 
-    if (error) {
-      console.error('Error fetching collections:', error);
-      return [];
-    }
+    if (error || !data) throw Error('Catalogue request failed');
 
     return (data || []).map((col) => {
       const slug = slugify(col.name || col.title || 'unnamed');
@@ -69,11 +81,10 @@ export async function getCollections() {
         order: col.order !== undefined ? Number(col.order) : 0,
       };
     });
-  } catch (err) {
-    console.error('Exception fetching collections:', err);
-    return [];
+  } catch {
+    throw Error('Catalogue temporarily unavailable');
   }
-}
+});
 
 export async function getCollectionBySlug(slug) {
   const collections = await getCollections();
@@ -85,18 +96,15 @@ export async function getCollectionBySlug(slug) {
 }
 
 // ── Products Fetcher ───────────────────────────────────────────────────────────
-export async function getProducts(collectionId = null) {
+export const getProducts = cache(async function getProducts(collectionId = null, fresh = false) {
   try {
-    let query = supabaseServer.from('client_products').select('*').order('order', { ascending: true });
+    let query = (fresh ? liveCatalogue : supabaseServer).from('client_products').select('*').order('order', { ascending: true });
     if (collectionId) {
       query = query.eq('collection_id', collectionId);
     }
 
     const { data, error } = await query;
-    if (error) {
-      console.error('Error fetching products:', error);
-      return [];
-    }
+    if (error || !data) throw Error('Catalogue request failed');
 
     const collections = await getCollections();
     const colMap = {};
@@ -135,14 +143,13 @@ export async function getProducts(collectionId = null) {
         order: prod.order !== undefined ? Number(prod.order) : 0,
       };
     });
-  } catch (err) {
-    console.error('Exception fetching products:', err);
-    return [];
+  } catch {
+    throw Error('Catalogue temporarily unavailable');
   }
-}
+});
 
 export async function getProductBySlugOrId(slugOrId) {
-  const all = await getProducts();
+  const all = await getProducts(null, true);
   return (
     all.find(
       (p) =>
@@ -187,12 +194,10 @@ export function getOrganizationSchema() {
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/logo.png`,
-      width: 600,
-      height: 600,
     },
     image: `${SITE_URL}/hero.png`,
     description:
-      'Stellara is an online destination for artificial and China gold jewellery, offering rings, necklaces, and earrings crafted for everyday wear at a fraction of the cost of real gold.',
+      'Stellara is an online destination for artificial and China gold jewellery, offering earrings, pendants and matching sets across Pakistan.',
     email: 'jewellerystellara@gmail.com',
     telephone: '+923164934759',
     contactPoint: [
@@ -222,83 +227,21 @@ export function getWebSiteSchema() {
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
-    inLanguage: 'en-US',
+    inLanguage: 'en-PK',
   };
 }
 
 /**
- * §3.3 FAQPage Schema (Verbatim 8 Q&As)
+ * §3.3 FAQPage Schema (Shared FAQ text)
  */
 export function getFAQSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'How long does delivery take?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Orders are delivered within 4 to 5 working days from the date of order confirmation.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is your return policy for breakage or defects?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'If your jewellery arrives broken or with a manufacturing defect, you can request a return or exchange within 7 days of delivery. Please share clear photos or video of the issue along with your order details so it can be processed quickly.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Do you accept returns for reasons other than breakage or defects?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Returns are only accepted in cases of breakage or defect within 7 days of delivery. Change-of-mind returns are not accepted.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is STELLARA jewellery made of?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Stellara pieces are crafted using China gold, known for its durability, shine, and affordability compared to real gold.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do I take care of my jewellery?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Avoid applying perfume, lotion, or any chemical sprays directly on the jewellery, as this can affect its shine and coating over time. Apply perfume first, then wear your jewellery.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How should I clean and store my pieces?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Wipe gently with a soft, dry cloth after each use. Store in a dry place, ideally in a pouch or box, away from moisture and direct sunlight.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I exchange my order for a different design or size?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Exchanges are only applicable in case of breakage or defect within 7 days. For sizing concerns, contact the support team before ordering to confirm measurements.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do I request a return or report a defect?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Contact Stellara within 7 days of delivery with the order number and photos or video of the issue, and the support team will guide you through the process.',
-        },
-      },
-    ],
+    mainEntity: faqs.map(({question, answer}) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer.replace(/<[^>]+>/g, '') },
+    })),
   };
 }
 
@@ -324,7 +267,9 @@ export function getBreadcrumbSchema(items) {
 export function getProductSchema(product) {
   const productUrl = `${SITE_URL}/products/${product.slug}`;
   const effectivePrice = product.discountPrice || product.price;
-  const inStock = product.stock === null || product.stock > 0;
+  const variants = Object.values(product.parsedImg?.colorStock || {});
+  const uncertain = product.stock == null || !Number.isInteger(Number(product.stock)) || Number(product.stock)<0 || String(product.stock).trim()==="" || (product.stock > 0 && variants.length && !variants.some(n => Number(n) > 0));
+  const inStock = product.stock > 0;
 
   const images = product.images && product.images.length > 0 
     ? product.images 
@@ -341,14 +286,14 @@ export function getProductSchema(product) {
     image: images,
     description:
       product.desc ||
-      `Buy ${product.name} crafted in radiant China gold with premium zircon sparkle from Stellara Jewellery.`,
+      product.name,
     sku: product.refcode || product.id,
     brand: {
       '@type': 'Brand',
       name: 'Stellara',
     },
-    material: 'China Gold',
-    category: product.collectionName || 'Jewellery',
+
+    category: product.slug === 'the-regal-marquise-drops' ? 'Earrings' : product.collectionName || 'Jewellery',
   };
 
   if (primaryColor) {
@@ -367,43 +312,15 @@ export function getProductSchema(product) {
     url: productUrl,
     priceCurrency: 'PKR',
     price: String(effectivePrice),
-    availability: inStock
+    availability: uncertain ? undefined : inStock
       ? 'https://schema.org/InStock'
       : 'https://schema.org/OutOfStock',
     itemCondition: 'https://schema.org/NewCondition',
     shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: 0,
-          currency: 'PKR',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 1,
-            unitCode: 'DAY',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 4,
-            maxValue: 5,
-            unitCode: 'DAY',
-          },
-        },
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'PK',
-        returnPolicyCategory:
-          'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 7,
-        returnMethod: 'https://schema.org/ReturnByMail',
-        returnFees: 'https://schema.org/FreeReturn',
-        refundType: 'https://schema.org/ExchangeRefund',
-      },
+      '@type': 'OfferShippingDetails',
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'PK' },
+      shippingRate: { '@type': 'MonetaryAmount', value: deliveryPKR, currency: 'PKR' },
+    },
   };
 
   return schema;

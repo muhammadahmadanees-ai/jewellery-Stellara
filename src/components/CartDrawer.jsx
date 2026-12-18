@@ -1,16 +1,25 @@
 "use client";
-import React from 'react';
-import { useCart } from './CartContext';
+import { useRef, useCallback } from 'react';
+import { useDialog } from './useDialog';
+import StoreImage from './StoreImage';
+
+import {track} from '../lib/analytics';
+import {deliveryPKR} from '../lib/shipping';
+import { useCart } from './cartStore';
 import { useRouter } from 'next/navigation';
 import { parseProductImages } from './imageHelper';
 import './CartDrawer.css';
 
 const CartDrawer = () => {
-  const { cart, removeFromCart, updateQuantity, cartCount, cartTotal, isCartOpen, setIsCartOpen } = useCart();
+  const { cart, removed, undoRemoval, removeFromCart, updateQuantity, cartCount, cartTotal, isCartOpen, setIsCartOpen } = useCart();
   const router = useRouter();
+  const panel = useRef(null);
+  const close = useCallback(()=>setIsCartOpen(false),[setIsCartOpen]);
+  useDialog(panel,isCartOpen,close);
 
   const handleCheckout = () => {
     setIsCartOpen(false);
+    track('begin_checkout',cart);
     router.push('/checkout');
   };
 
@@ -28,12 +37,13 @@ const CartDrawer = () => {
       />
 
       {/* Drawer */}
-      <div className={`cart-drawer ${isCartOpen ? 'open' : ''}`}>
+      <div ref={panel} inert={!isCartOpen} role="dialog" aria-modal="true" aria-label="Shopping cart" className={`cart-drawer ${isCartOpen ? 'open' : ''}`}>
         <div className="cart-drawer-header">
           <h3>Your Cart ({cartCount})</h3>
-          <button className="cart-close-btn" onClick={() => setIsCartOpen(false)}>&times;</button>
+          <button aria-label="Close cart" className="cart-close-btn" onClick={() => setIsCartOpen(false)}>&times;</button>
         </div>
 
+        {removed && <div role="status" style={{padding:12}}>{removed.product.name} removed. <button className="save-piece" onClick={undoRemoval}>Undo</button></div>}
         {cart.length === 0 ? (
           <div className="cart-empty">
             <i className="fas fa-shopping-bag"></i>
@@ -49,14 +59,14 @@ const CartDrawer = () => {
               {cart.map((item, index) => {
                 const parsedImg = parseProductImages(item.product.img);
                 const selectedColor = item.size && item.size.startsWith('Color:')
-                  ? item.size.replace('Color:', '').trim()
+                  ? item.size.split('|')[0].replace('Color:', '').trim()
                   : null;
                 const itemImg = (selectedColor && parsedImg.colors && parsedImg.colors[selectedColor]) || parsedImg.defaultImg;
 
                 return (
                   <div className="cart-item" key={`${item.product.id}-${item.size || 'no-size'}-${index}`}>
                     {itemImg ? (
-                      <img src={itemImg} alt={item.product.name} className="cart-item-img" />
+                      <StoreImage slot={240} src={itemImg} alt={item.product.name} className="cart-item-img" />
                     ) : (
                       <div className="cart-item-img" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ccc', fontSize: '0.7rem' }}>
                         No Image
@@ -80,9 +90,9 @@ const CartDrawer = () => {
                       )}
                     </div>
                     <div className="cart-item-qty">
-                      <button onClick={() => updateQuantity(index, item.quantity - 1)}>−</button>
+                      <button aria-label="Reduce quantity" onClick={() => updateQuantity(index, item.quantity - 1)}>−</button>
                       <span>{item.quantity}</span>
-                      <button onClick={() => updateQuantity(index, item.quantity + 1)}>+</button>
+                      <button aria-label="Increase quantity" onClick={() => updateQuantity(index, item.quantity + 1)}>+</button>
                     </div>
                   </div>
                   <button className="cart-item-remove" onClick={() => removeFromCart(index)} title="Remove">
@@ -98,6 +108,7 @@ const CartDrawer = () => {
                 <span className="cart-total-label">Subtotal</span>
                 <span className="cart-total-amount">{formatPrice(cartTotal)}</span>
               </div>
+              <p aria-live="polite">Delivery {formatPrice(deliveryPKR)} · Total {formatPrice(cartTotal+deliveryPKR)}</p>
               <button className="cart-checkout-btn" onClick={handleCheckout}>
                 Proceed to Checkout
               </button>

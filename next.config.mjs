@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [{
+      source: '/stellara-variants/v1/:hash/:file',
+      headers: [{key:'Cache-Control',value:'public, max-age=31536000, immutable'}],
+    }];
+  },
   images: {
     // Allow Next.js to optimize images served from Supabase Storage
     remotePatterns: [

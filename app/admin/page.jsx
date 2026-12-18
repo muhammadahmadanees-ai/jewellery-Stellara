@@ -1,5 +1,6 @@
 "use client";
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { uploadOriginal } from '../../src/lib/adminUpload';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '../../src/supabase';
 import { parseProductImages, buildProductImgField, deductProductStock } from '../../src/components/imageHelper';
 import { ReactSortable } from 'react-sortablejs';
@@ -28,6 +29,19 @@ ChartJS.register(
 );
 
 // Client-side image compression helper using canvas
+async function refreshCatalogue(scope='products') {
+  try {
+    localStorage.removeItem('stellara_search_v1');
+    localStorage.removeItem('stellara_cache_collections');
+    const { data:{session} } = await supabase.auth.getSession();
+    if(!session) return;
+    const result=await fetch('/api/revalidate',{method:'POST',headers:{
+      Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'
+    },body:JSON.stringify({scope})});
+    if(!result.ok) console.warn('Immediate refresh unavailable. Waiting for cache expiry.');
+  } catch { console.warn('Refresh deferred.'); }
+}
+
 const compressImage = (file, maxWidth = 1200, maxHeight = 1200, quality = 0.8) => {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith('image/')) {
@@ -83,6 +97,21 @@ const compressImage = (file, maxWidth = 1200, maxHeight = 1200, quality = 0.8) =
     reader.onerror = (err) => reject(err);
   });
 };
+
+async function viewReceipt(orderId){
+  try{
+    const {data:{session}}=await supabase.auth.getSession();
+    if(!session)throw Error();
+    const res=await fetch('/api/receipts',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({orderId})});
+    if(!res.ok)throw Error();
+    const {signedUrl}=await res.json();
+    const link=document.createElement('a');
+    link.href=signedUrl;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.click();
+  }catch{alert('Receipt unavailable. Check your administrator access.')}
+}
 
 const Admin = () => {
   const [user, setUser] = useState(null);
@@ -159,32 +188,7 @@ const Admin = () => {
   const productDragTimeoutRef = useRef(null);
   const collectionDragTimeoutRef = useRef(null);
 
-  useEffect(() => {
-    emailjs.init("N2N-N0773Y_Qq_hzS");
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user || null);
-      if (session?.user) {
-        fetchCollections();
-        fetchOrders();
-        fetchAllProducts();
-      }
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user || null);
-      if (session?.user) {
-        fetchCollections();
-        fetchOrders();
-        fetchAllProducts();
-      }
-    });
-    return () => {
-      subscription.unsubscribe();
-      if (productDragTimeoutRef.current) clearTimeout(productDragTimeoutRef.current);
-      if (collectionDragTimeoutRef.current) clearTimeout(collectionDragTimeoutRef.current);
-    };
-  }, []);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -244,12 +248,40 @@ const Admin = () => {
     }
   };
 
+  useEffect(() => {
+    emailjs.init("N2N-N0773Y_Qq_hzS");
+
+
+
+    let generation=0;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      const current=++generation;
+      if(!session){setUser(null);setOrdersList([]);return}
+      fetch('/api/receipts',{cache:'no-store',headers:{Authorization:'Bearer '+session.access_token}})
+        .then(res=>{
+          if(current!==generation)return;
+          if(!res.ok){setUser(null);setOrdersList([]);setError('Administrator access could not be verified.');return}
+          setUser(session.user);
+          fetchCollections();
+          fetchOrders();
+          fetchAllProducts();
+        }).catch(()=>{if(current===generation){setUser(null);setOrdersList([])}});
+    });
+    return () => {
+      generation++;
+      subscription.unsubscribe();
+      if (productDragTimeoutRef.current) clearTimeout(productDragTimeoutRef.current);
+      if (collectionDragTimeoutRef.current) clearTimeout(collectionDragTimeoutRef.current);
+    };
+  }, []);
+
   const handleQuickStockChange = async (productId, newStock) => {
     if (newStock < 0) return;
     try {
       const { error } = await supabase.from('products').update({ stock: newStock }).eq('id', productId);
       if (error) throw error;
       
+      void refreshCatalogue();
       setAllProductsList(prev => prev.map(p => p.id === productId ? { ...p, stock: newStock } : p));
       setProductsList(prev => prev.map(p => p.id === productId ? { ...p, stock: newStock } : p));
     } catch (e) {
@@ -263,6 +295,7 @@ const Admin = () => {
       const { error } = await supabase.from('products').update({ stock: targetStock }).eq('id', productId);
       if (error) throw error;
       
+      void refreshCatalogue();
       setAllProductsList(prev => prev.map(p => p.id === productId ? { ...p, stock: targetStock } : p));
       setProductsList(prev => prev.map(p => p.id === productId ? { ...p, stock: targetStock } : p));
     } catch (e) {
@@ -276,6 +309,7 @@ const Admin = () => {
       const { error } = await supabase.from('products').update({ is_bestseller: true }).eq('id', productId);
       if (error) throw error;
       
+      void refreshCatalogue();
       setAllProductsList(prev => prev.map(p => p.id === productId ? { ...p, is_bestseller: true } : p));
       setProductsList(prev => prev.map(p => p.id === productId ? { ...p, is_bestseller: true } : p));
       
@@ -310,6 +344,7 @@ const Admin = () => {
     } else {
       await supabase.from('collections').insert([data]);
     }
+    void refreshCatalogue('collections');
     setIsColModalOpen(false);
     fetchCollections();
   };
@@ -398,6 +433,7 @@ const Admin = () => {
         if (error) throw error;
 
         fetchCollections();
+        void refreshCatalogue('collections');
         fetchAllProducts(); // Refresh inventory/products listing
       } catch (error) {
         console.error("Delete collection error:", error);
@@ -423,6 +459,7 @@ const Admin = () => {
         const { error } = await supabase.from('products').delete().eq('id', id);
         if (error) throw error;
 
+        void refreshCatalogue();
         if (currentCollection) {
           fetchProducts(currentCollection.id);
         }
@@ -457,7 +494,11 @@ const Admin = () => {
     if (!rawFile) return;
 
     try {
-      // Compress the image before uploading to reduce egress and storage
+      if (process.env.NEXT_PUBLIC_MEDIA_WORKER === 'enabled') {
+        const img = await uploadOriginal(rawFile);
+        setColFormData(prev => ({ ...prev, img }));
+        return;
+      }
       const file = await compressImage(rawFile);
       const fileExt = file.name.split('.').pop();
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
@@ -529,6 +570,7 @@ const Admin = () => {
         throw res.error;
       }
 
+      void refreshCatalogue();
       setIsProdModalOpen(false);
       fetchProducts(currentCollection.id);
       fetchCollections(); // Update total count
@@ -577,6 +619,10 @@ const Admin = () => {
     try {
       const uploadedUrls = [];
       for (const rawFile of rawFiles) {
+        if (process.env.NEXT_PUBLIC_MEDIA_WORKER === 'enabled') {
+          uploadedUrls.push(await uploadOriginal(rawFile));
+          continue;
+        }
         const file = await compressImage(rawFile);
         const fileExt = file.name.split('.').pop();
         const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
@@ -639,6 +685,7 @@ const Admin = () => {
       );
       const results = await Promise.all(promises);
       const errorResult = results.find(r => r.error);
+      if(!errorResult) void refreshCatalogue('collections');
       if (errorResult) {
         console.error("Failed to update collections order", errorResult.error);
       }
@@ -659,6 +706,7 @@ const Admin = () => {
       );
       const results = await Promise.all(promises);
       const errorResult = results.find(r => r.error);
+      if(!errorResult) void refreshCatalogue('collections');
       if (errorResult) {
         console.error("Failed to update products order", errorResult.error);
       }
@@ -890,22 +938,9 @@ STELLARA`;
       }
     });
 
-    let lowStockCount = 0;
-    let outOfStockCount = 0;
-    let totalStockValuation = 0;
-
     const list = allProductsList.map(prod => {
       const stats = orderGroups[prod.id] || { count: 0, quantity: 0, lastOrdered: null };
       
-      const stockVal = (prod.stock || 0) * (prod.base_price || 0);
-      totalStockValuation += stockVal;
-
-      if (prod.stock === 0) {
-        outOfStockCount++;
-      } else if (prod.stock !== null && prod.stock <= 5) {
-        lowStockCount++;
-      }
-
       return {
         ...prod,
         orderCount: stats.count,
@@ -917,9 +952,9 @@ STELLARA`;
 
     return {
       list,
-      lowStockCount,
-      outOfStockCount,
-      totalStockValuation
+      lowStockCount: list.filter(p => p.stock > 0 && p.stock <= 5).length,
+      outOfStockCount: list.filter(p => p.stock === 0).length,
+      totalStockValuation: list.reduce((sum,p) => sum + (p.stock || 0) * (p.base_price || 0), 0)
     };
   }, [allProductsList, ordersList, collectionsList]);
 
@@ -1223,9 +1258,9 @@ STELLARA`;
       for (const line of lines) {
         const trimmed = line.trim();
         if (!trimmed.startsWith('•') && !trimmed.startsWith('-')) continue;
-        const content = trimmed.replace(/^[•\-]\s*/, '');
+        const content = trimmed.replace(/^[•-]\s*/, '');
 
-        const qtyMatch = content.match(/^(.*?)\s*×\s*(\d+)(?:\s*(?:\(Rs\.?\s*([\d,]+)\)|[—\-]\s*Rs\.?\s*([\d,]+)))?/i);
+        const qtyMatch = content.match(/^(.*?)\s*×\s*(\d+)(?:\s*(?:\(Rs\.?\s*([\d,]+)\)|[—-]\s*Rs\.?\s*([\d,]+)))?/i);
         if (qtyMatch) {
           const name = qtyMatch[1].trim();
           const qty = parseInt(qtyMatch[2]) || 1;
@@ -2219,7 +2254,7 @@ STELLARA`;
 
   // --- Reply Modal ---
   const handleOpenReply = (order) => {
-    let detailsStr = '';
+    let detailsStr;
     if (order.type === 'Sample Request') {
       detailsStr = `Collection: ${order.collection}<br>Tile: ${order.tile}<br>Qty: ${order.quantity}<br>Address: ${order.address}, ${order.city}`;
     } else {
@@ -2288,7 +2323,7 @@ STELLARA`;
   };
 
   // --- Dashboard Analytics Logic ---
-  const dashboardStats = useMemo(() => {
+  const dashboardStats = (() => {
     const now = new Date();
     const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
     const twoWeeksAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
@@ -2413,7 +2448,7 @@ STELLARA`;
             try {
               const parsed = parseProductImages(matchedProduct.img);
               if (parsed.images && parsed.images.length > 0) pImg = parsed.images[0];
-            } catch(e) {}
+            } catch { /* Optional cached data may be absent or invalid. */ }
           }
 
           if (!productSales[pId]) {
@@ -2451,7 +2486,7 @@ STELLARA`;
       financialBreakdownList,
       bestSeller
     };
-  }, [ordersList, allProductsList]);
+  })();
 
   // Chart configs
   const barData = {
@@ -2938,7 +2973,7 @@ STELLARA`;
                     <tr><td colSpan="8">No orders or inquiries found.</td></tr>
                   ) : (
                     filteredOrders.map(order => {
-                      let fullDetails = '';
+                      let fullDetails;
                       if (order.type === 'Sample Request') {
                           fullDetails = `Col: ${order.collection} | Tile: ${order.tile} | Qty: ${order.quantity} | Addr: ${order.address}, ${order.city}`;
                       } else {
@@ -2996,12 +3031,9 @@ STELLARA`;
                               {isExpanded ? 'Show Less' : 'Read More'}
                             </button>
                           )}
-                          {order.message && order.message.includes('Payment Receipt: ') && (
+                          {order.receipt_key && (
                             <div style={{ marginTop: '8px' }}>
-                              <a
-                                href={order.message.match(/Payment Receipt:\s*(https?:\/\/[^\s\n]+)/)?.[1]}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                              <button type="button" onClick={()=>viewReceipt(order.id)}
                                 style={{
                                   display: 'inline-flex',
                                   alignItems: 'center',
@@ -3021,7 +3053,7 @@ STELLARA`;
                               >
                                 <i className="fas fa-receipt"></i>
                                 View SadaPay Receipt
-                              </a>
+                              </button>
                             </div>
                           )}
                         </td>

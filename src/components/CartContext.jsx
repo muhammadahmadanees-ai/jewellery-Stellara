@@ -1,24 +1,25 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
-const CartContext = createContext();
-
-export const useCart = () => useContext(CartContext);
+import {track} from '../lib/analytics';
+import {canAdd} from '../lib/basket';
+import { CartContext } from './cartStore';
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load cart from localStorage on mount
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem('stellara_cart');
-      if (stored) setCart(JSON.parse(stored));
-    } catch (e) {
-      console.warn('Failed to load cart from localStorage', e);
-    }
-    setIsLoaded(true);
+    const load = () => {
+      try {
+        const items = JSON.parse(localStorage.getItem('stellara_cart') || '[]');
+        if (Array.isArray(items)) setCart(items.filter(x => x?.product?.id && Number.isInteger(x.quantity) && x.quantity > 0));
+      } catch { /* Ignore malformed local carts. */ }
+      setIsLoaded(true);
+    };
+    const frame = requestAnimationFrame(load);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Persist cart to localStorage on change
@@ -31,65 +32,42 @@ export const CartProvider = ({ children }) => {
     }
   }, [cart, isLoaded]);
 
-  const addToCart = (product, size = null) => {
-    let quantityExceeded = false;
-    setCart(prev => {
-      const existingIndex = prev.findIndex(
-        item => item.product.id === product.id && item.size === size
-      );
-      const currentQty = existingIndex >= 0 ? prev[existingIndex].quantity : 0;
-      const targetQty = currentQty + 1;
-
-      if (product.stock !== null && product.stock !== undefined) {
-        if (targetQty > product.stock) {
-          const excess = targetQty - product.stock;
-          alert(`You have selected ${excess} more than what we have.`);
-          quantityExceeded = true;
-          return prev;
-        }
-      }
-
-      if (existingIndex >= 0) {
-        const updated = [...prev];
-        updated[existingIndex] = {
-          ...updated[existingIndex],
-          quantity: targetQty
-        };
-        return updated;
-      }
-      return [...prev, { product, size, quantity: 1 }];
-    });
-    if (!quantityExceeded) {
-      setIsCartOpen(true);
+  const [removed,setRemoved] = useState(null);
+  const addToCart = (product, size = null, quantity = 1) => {
+    if (!canAdd(cart,product,size,quantity)) {
+      alert('The selected quantity is unavailable.');
+      return false;
     }
-  };
-
-  const removeFromCart = (index) => {
-    setCart(prev => prev.filter((_, i) => i !== index));
-  };
-
-  const updateQuantity = (index, qty) => {
-    if (qty < 1) return removeFromCart(index);
     setCart(prev => {
-      if (index < 0 || index >= prev.length) return prev;
-      const item = prev[index];
-      const product = item.product;
-
-      if (product.stock !== null && product.stock !== undefined) {
-        if (qty > product.stock) {
-          const excess = qty - product.stock;
-          alert(`You have selected ${excess} more than what we have.`);
-          return prev;
-        }
-      }
-
-      const updated = [...prev];
-      updated[index] = { ...updated[index], quantity: qty };
-      return updated;
+      const index=prev.findIndex(x=>x.product.id===product.id && x.size===size);
+      if(index<0) return [...prev,{product,size,quantity}];
+      return prev.map((item,i)=>i===index?{...item,quantity:item.quantity+quantity}:item);
     });
+    track('add_to_cart',[{product,quantity}]);
+    setIsCartOpen(true);
+    return true;
   };
 
+  const removeFromCart = index => {
+    track('remove_from_cart',[cart[index]]);
+    setRemoved(cart[index]);
+    setCart(prev=>prev.filter((_,i)=>i!==index));
+  };
+  const undoRemoval = () => {
+    if(removed && addToCart(removed.product,removed.size,removed.quantity)) setRemoved(null);
+  };
+  const updateQuantity = (index,qty) => {
+    if(qty<1) return removeFromCart(index);
+    const item=cart[index];
+    if(!item) return;
+    if(!canAdd(cart.filter((_,i)=>i!==index),item.product,item.size,qty)){
+      alert('The selected quantity is unavailable.');
+      return;
+    }
+    setCart(prev=>prev.map((x,i)=>i===index?{...x,quantity:qty}:x));
+  };
   const clearCart = () => {
+    setRemoved(null);
     setCart([]);
   };
 
@@ -105,7 +83,7 @@ export const CartProvider = ({ children }) => {
     <CartContext.Provider value={{
       cart,
       addToCart,
-      removeFromCart,
+      removeFromCart, removed, undoRemoval,
       updateQuantity,
       clearCart,
       cartCount,
@@ -117,5 +95,3 @@ export const CartProvider = ({ children }) => {
     </CartContext.Provider>
   );
 };
-
-export default CartContext;
