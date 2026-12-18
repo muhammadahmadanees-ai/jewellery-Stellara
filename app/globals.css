@@ -1366,7 +1366,10 @@ footer {
     animation: slideUpFade 0.7s ease both;
 }
 
+footer, nav[aria-label="Breadcrumb"] { --brand-gold: #76552e; }
+
 .section-header p {
+    color: #635b54;
     animation: slideUpFade 0.7s 0.15s ease both;
 }
 
@@ -2670,4 +2673,7 @@ video::-webkit-media-controls {
     margin-top: 2px;
     text-align: center;
     white-space: nowrap;
-}
+}
+
+#collections .sidebar-title, footer .footer-links a, footer p { color: #514b45; }
+#collections .link.view-products-btn { color: #76552e; }

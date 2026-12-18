@@ -1,0 +1,7 @@
+scratch/
+SEO-audit/
+STELLARA-transformation/
+*.zip
+.env*
+migration-map.jsonl
+ffmpeg/

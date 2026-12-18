@@ -1,47 +1,26 @@
+import { connection } from 'next/server';
+import guides from '../src/lib/guides.json';
+import pages from '../src/lib/catalogue.json';
 import { getCollections, getProducts, SITE_URL } from '../src/lib/data';
 
-export const revalidate = 3600;
 
 export default async function sitemap() {
+  await connection();
   const [collections, products] = await Promise.all([
     getCollections(),
     getProducts(),
   ]);
 
-  const now = new Date().toISOString();
-
-  // Static routes
-  const staticRoutes = [
-    {
-      url: `${SITE_URL}/`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/collections`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/faq`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${SITE_URL}/contact`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ];
+  if (!collections.length || !products.length) throw new Error('Catalogue unavailable for sitemap');
+  const articles = guides.filter(g => ['ready', 'published'].includes(g.status))
+    .map(g => ({ url: SITE_URL + g['Proposed path'], lastModified: g.modified || undefined }));
+  const staticRoutes = Object.keys(pages)
+    .filter(path => !/^\/(products|collections|guides)\//.test(path))
+    .map(path => ({ url: SITE_URL + path }));
 
   // Dynamic collection routes
   const collectionRoutes = collections.map((col) => ({
     url: `${SITE_URL}/collections/${col.slug}`,
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
@@ -49,10 +28,9 @@ export default async function sitemap() {
   // Dynamic product routes
   const productRoutes = products.map((prod) => ({
     url: `${SITE_URL}/products/${prod.slug}`,
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...collectionRoutes, ...productRoutes];
+  return [...articles, ...staticRoutes, ...collectionRoutes, ...productRoutes];
 }

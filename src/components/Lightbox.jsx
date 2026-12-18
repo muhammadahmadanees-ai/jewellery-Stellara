@@ -1,7 +1,12 @@
-﻿"use client";
-import React, { useState, useEffect, useCallback } from "react";
+"use client";
+import {useDialog} from './useDialog';
+import StoreImage from './StoreImage';
 
-const Lightbox = ({ img, images = [], onClose }) => {
+import { useRef, useState, useEffect, useCallback } from "react";
+
+const Lightbox = ({ img, images = [], name="Jewellery", onClose }) => {
+  const panel=useRef(null);
+  useDialog(panel,true,onClose);
   const allImgs = images.length > 0 ? images : (img ? [img] : []);
   const startIdx = allImgs.indexOf(img);
   const [idx, setIdx] = useState(startIdx >= 0 ? startIdx : 0);
@@ -16,7 +21,7 @@ const Lightbox = ({ img, images = [], onClose }) => {
     const onKey = (e) => {
       if (e.key === "ArrowLeft")  goPrev();
       if (e.key === "ArrowRight") goNext();
-      if (e.key === "Escape")     onClose();
+
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -55,25 +60,25 @@ const Lightbox = ({ img, images = [], onClose }) => {
 
   return (
     <div
-      className="modal show"
+      ref={panel} className="modal show" role="dialog" aria-modal="true" aria-label="Jewellery gallery"
       style={{ zIndex: 3000, alignItems: "center", justifyContent: "center", padding: 0 }}
       onClick={onClose}
     >
-      <span
+      <button type="button" aria-label="Close gallery"
         onClick={onClose}
         style={{
-          position: "fixed", top: "20px", right: "30px",
+          background:"transparent",border:0,position: "fixed", top: "20px", right: "30px",
           fontSize: "40px", color: "#fff", cursor: "pointer",
           zIndex: 3100, textShadow: "0 0 10px rgba(0,0,0,0.6)",
           lineHeight: 1, userSelect: "none",
         }}
-      >&times;</span>
+      >&times;</button>
 
       {hasMultiple && arrowBtn("left",  goPrev, "Previous image", "\u2039")}
 
-      <img
+      <StoreImage slot={1920}
         src={current}
-        alt="Full screen"
+        alt={name+" view "+(idx+1)} loading="eager"
         style={{ maxWidth: "90vw", maxHeight: "90vh", objectFit: "contain", cursor: "zoom-out", zIndex: 3050, position: "relative" }}
         onClick={(e) => e.stopPropagation()}
       />
@@ -86,16 +91,15 @@ const Lightbox = ({ img, images = [], onClose }) => {
           display: "flex", flexDirection: "column", alignItems: "center", gap: "10px",
           zIndex: 3100,
         }}>
-          <div style={{ display: "flex", gap: "8px" }}>
+          <div style={{ display: "flex", gap: "2px", maxWidth:"90vw", overflowX:"auto", padding:"7px" }}>
             {allImgs.map((_, i) => (
-              <span
-                key={i}
+              <button type="button" aria-label={"Show image "+(i+1)} aria-pressed={idx===i} key={i}
                 onClick={(e) => { e.stopPropagation(); setIdx(i); }}
                 style={{
-                  width: i === idx ? "22px" : "8px",
-                  height: "8px",
+                  border:"8px solid transparent", backgroundClip:"padding-box", flexShrink:0, padding:0, width: i === idx ? "38px" : "24px",
+                  height: "24px",
                   borderRadius: "4px",
-                  background: i === idx ? "#8B1A1A" : "rgba(255,255,255,0.55)",
+                  backgroundColor: i === idx ? "#8B1A1A" : "rgba(255,255,255,0.55)",
                   cursor: "pointer",
                   transition: "all 0.25s ease",
                   display: "inline-block",
@@ -104,7 +108,7 @@ const Lightbox = ({ img, images = [], onClose }) => {
               />
             ))}
           </div>
-          <span style={{
+          <span aria-live="polite" style={{
             background: "rgba(0,0,0,0.5)", color: "#fff",
             fontSize: "0.75rem", fontWeight: "600",
             padding: "4px 12px", borderRadius: "20px",

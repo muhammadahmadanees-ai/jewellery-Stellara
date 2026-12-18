@@ -1,6 +1,7 @@
 "use client";
-import React, { useState, useEffect, useRef } from 'react';
-import { useCart } from './CartContext';
+import StoreImage from './StoreImage';
+import { useState, useEffect, useRef } from 'react';
+import { useCart } from './cartStore';
 import { parseProductImages, getColorHex, isLightColor } from './imageHelper';
 import './ProductModal.css';
 
@@ -42,34 +43,18 @@ const PREDEFINED_SIZES = [
   { id: '18"', w: 26, h: 14 },
 ];
 
-const ProductModal = ({ product, onClose, onOpenLightbox, onOpenSampleForm }) => {
+const ProductModal = props => props.product ? <ProductBody key={props.product.id} {...props} /> : null;
+const ProductBody = ({ product, onClose, onOpenLightbox }) => {
   const [selectedSize, setSelectedSize] = useState(null);
-  const [selectedColor, setSelectedColor] = useState(null);
+  const [selectedColor, setSelectedColor] = useState(() => {
+    const colors = Object.keys(parseProductImages(product.img).colors);
+    return colors.length === 1 ? colors[0] : null;
+  });
   const [activeImage, setActiveImage] = useState(null);
   const [addedToCart, setAddedToCart] = useState(false);
   const [sizeError, setSizeError] = useState(false);
   const [colorError, setColorError] = useState(false);
   const { addToCart } = useCart();
-
-  // Reset states and initialize first color if available when product changes
-  useEffect(() => {
-    if (!product) return;
-    const parsed = parseProductImages(product.img);
-    const colors = Object.keys(parsed.colors);
-    if (colors.length > 1) {
-      setSelectedColor(null);
-    } else if (colors.length === 1) {
-      setSelectedColor(colors[0]);
-    } else {
-      setSelectedColor(null);
-    }
-    setSelectedSize(null);
-    setSizeError(false);
-    setColorError(false);
-    setActiveImage(null);
-  }, [product?.id]);
-
-  if (!product) return null;
 
   const parsedImg = parseProductImages(product.img);
   const colorsList = Object.keys(parsedImg.colors);
@@ -120,7 +105,7 @@ const ProductModal = ({ product, onClose, onOpenLightbox, onOpenSampleForm }) =>
         {/* Left Column — Image Panel */}
         <div className="pm-left">
           <div className="pm-image-box" style={{ position: 'relative', overflow: 'hidden' }}>
-            <img 
+            <StoreImage slot={1280}
               src={currentImage} 
               alt={product.name} 
               onClick={() => { if(currentImage) onOpenLightbox(currentImage, parsedImg.images || []); }}
@@ -240,7 +225,7 @@ const ProductModal = ({ product, onClose, onOpenLightbox, onOpenSampleForm }) =>
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    <img
+                    <StoreImage slot={160}
                       src={imgUrl}
                       alt={`${product.name} view ${idx + 1}`}
                       style={{

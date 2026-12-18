@@ -1,3 +1,4 @@
+import { metadataFor } from '../../src/lib/seo';
 import Link from 'next/link';
 import { getWebPageSchema, getBreadcrumbSchema, SITE_URL } from '../../src/lib/data';
 import Navbar from '../../src/components/Navbar';
@@ -9,21 +10,7 @@ import WhatsAppButton from '../../src/components/WhatsAppButton';
 
 export const revalidate = 86400;
 
-export const metadata = {
-  title: 'Contact Us | Stellara Jewellery',
-  description:
-    'Have questions or need assistance? Reach out to Stellara Jewellery via WhatsApp (+92 316 4934759), email, or our contact form.',
-  alternates: {
-    canonical: `${SITE_URL}/contact`,
-  },
-  openGraph: {
-    title: 'Contact Us | Stellara Jewellery',
-    description: 'Get in touch with Stellara customer support for inquiries, orders, and customizations.',
-    url: `${SITE_URL}/contact`,
-    siteName: 'Stellara',
-    images: [{ url: `${SITE_URL}/hero.png`, width: 1200, height: 630 }],
-  },
-};
+export const metadata = metadataFor('/contact');
 
 export default function ContactPage() {
   const breadcrumbs = [
@@ -35,8 +22,8 @@ export default function ContactPage() {
     '@context': 'https://schema.org',
     '@graph': [
       getWebPageSchema({
-        title: 'Contact Us | Stellara Jewellery',
-        description: 'Contact Stellara customer support for inquiries, orders, and customizations.',
+        title: metadata.title,
+        description: metadata.description,
         url: `${SITE_URL}/contact`,
         type: 'ContactPage',
       }),
@@ -48,7 +35,7 @@ export default function ContactPage() {
     <div className="home-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replaceAll('<', '\\u003c') }}
       />
       <Navbar />
 
@@ -67,7 +54,7 @@ export default function ContactPage() {
           </nav>
         </div>
 
-        <Contact />
+        <Contact standalone />
       </main>
 
       <Footer />

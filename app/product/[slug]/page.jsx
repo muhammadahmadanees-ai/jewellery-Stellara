@@ -1,18 +1,12 @@
-import ProductDetailPage, {
-  generateMetadata as generateProductMetadata,
-  generateStaticParams as generateProductStaticParams,
-} from '../../products/[slug]/page';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { getProductBySlugOrId } from '../../../src/lib/data';
 
-export const revalidate = 3600;
-
-export async function generateStaticParams() {
-  return generateProductStaticParams();
-}
-
-export async function generateMetadata(props) {
-  return generateProductMetadata(props);
-}
-
-export default function ProductAliasPage(props) {
-  return <ProductDetailPage {...props} />;
+export default async function LegacyProduct({ params, searchParams }) {
+  const product = await getProductBySlugOrId((await params).slug);
+  if (!product) notFound();
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) {
+    for (const item of [value].flat()) query.append(key, item);
+  }
+  permanentRedirect('/products/' + product.slug + (query.size ? '?' + query : ''));
 }

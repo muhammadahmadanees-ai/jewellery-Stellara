@@ -80,7 +80,7 @@ export function parseProductImages(imgField) {
       const colorStock = parsed.colorStock || {};
       const defaultImg = images[0] || Object.values(colors)[0] || '';
       return { images, colors, colorStock, defaultImg };
-    } catch (e) {
+    } catch {
       // Not valid JSON, treat as plain URL
     }
   }

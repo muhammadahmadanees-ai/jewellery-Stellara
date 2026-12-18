@@ -1,15 +1,6 @@
-"use client";
-import React, { useState } from 'react';
 import Link from 'next/link';
-import TermsModal from './TermsModal';
-import PrivacyModal from './PrivacyModal';
-import RefundModal from './RefundModal';
 
 const Footer = () => {
-  const [isTermsOpen, setIsTermsOpen] = useState(false);
-  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
-  const [isRefundOpen, setIsRefundOpen] = useState(false);
-
   return (
     <footer>
       <div className="container footer-content">
@@ -23,15 +14,17 @@ const Footer = () => {
           <Link href="/collections">Collections</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Contact</Link>
-          <a href="#" onClick={(e) => { e.preventDefault(); setIsPrivacyOpen(true); }}>Privacy Policy</a>
-          <a href="#" onClick={(e) => { e.preventDefault(); setIsRefundOpen(true); }}>Refund Policy</a>
-          <a href="#" onClick={(e) => { e.preventDefault(); setIsTermsOpen(true); }}>Terms of Service</a>
+          <Link href="/guides/china-gold-jewellery">China Gold guide</Link>
+          <Link href="/shipping-policy">Shipping</Link>
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/refund-policy">Refund Policy</Link>
+          <Link href="/terms-and-conditions">Terms of Service</Link>
           <a href="https://www.instagram.com/jewellerystellara" target="_blank" rel="noreferrer">Instagram</a>
         </div>
       </div>
-      {isTermsOpen && <TermsModal onClose={() => setIsTermsOpen(false)} />}
-      {isPrivacyOpen && <PrivacyModal onClose={() => setIsPrivacyOpen(false)} />}
-      {isRefundOpen && <RefundModal onClose={() => setIsRefundOpen(false)} />}
+
+
+
     </footer>
   );
 };

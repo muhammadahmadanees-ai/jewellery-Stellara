@@ -1,3 +1,6 @@
+import { connection } from 'next/server';
+import StoreImage from '../../src/components/StoreImage';
+import { metadataFor } from '../../src/lib/seo';
 import Link from 'next/link';
 import { getCollections, getWebPageSchema, getBreadcrumbSchema, SITE_URL } from '../../src/lib/data';
 import Navbar from '../../src/components/Navbar';
@@ -6,26 +9,11 @@ import CartDrawer from '../../src/components/CartDrawer';
 import ScrollToTop from '../../src/components/ScrollToTop';
 import WhatsAppButton from '../../src/components/WhatsAppButton';
 
-export const revalidate = 3600;
 
-export const metadata = {
-  title: 'Jewellery Collections | Artificial & China Gold Sets',
-  description:
-    'Explore Stellara’s complete catalogue of artificial jewellery collections: Zircon Pendant Sets, Zircon Pendants, and Zircon Earrings in radiant China gold.',
-  alternates: {
-    canonical: `${SITE_URL}/collections`,
-  },
-  openGraph: {
-    title: 'Jewellery Collections | Stellara Jewellery',
-    description:
-      'Explore Stellara’s complete catalogue of artificial jewellery collections in radiant China gold.',
-    url: `${SITE_URL}/collections`,
-    siteName: 'Stellara',
-    images: [{ url: `${SITE_URL}/hero.png`, width: 1200, height: 630 }],
-  },
-};
+export const metadata = metadataFor('/collections');
 
 export default async function CollectionsPage() {
+  await connection();
   const collections = await getCollections();
 
   const breadcrumbs = [
@@ -37,8 +25,8 @@ export default async function CollectionsPage() {
     '@context': 'https://schema.org',
     '@graph': [
       getWebPageSchema({
-        title: 'Jewellery Collections | Stellara',
-        description: 'Explore Stellara’s complete catalogue of artificial jewellery collections.',
+        title: metadata.title,
+        description: metadata.description,
         url: `${SITE_URL}/collections`,
         type: 'CollectionPage',
       }),
@@ -50,7 +38,7 @@ export default async function CollectionsPage() {
     <div className="home-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replaceAll('<', '\\u003c') }}
       />
       <Navbar />
 
@@ -60,7 +48,7 @@ export default async function CollectionsPage() {
           <nav aria-label="Breadcrumb" style={{ marginBottom: '2rem' }}>
             <ol style={{ display: 'flex', gap: '8px', listStyle: 'none', padding: 0, margin: 0, fontSize: '0.9rem', color: '#666' }}>
               <li>
-                <Link href="/" style={{ color: 'var(--brand-gold)', textDecoration: 'none' }}>
+                <Link href="/" style={{ color: '#76552e', textDecoration: 'none' }}>
                   <i className="fas fa-home" style={{ marginRight: '4px' }}></i> Home
                 </Link>
               </li>
@@ -71,10 +59,10 @@ export default async function CollectionsPage() {
 
           <div className="section-header" style={{ textAlign: 'center', marginBottom: '3rem' }}>
             <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', fontWeight: '700', marginBottom: '1rem', color: '#1a1a1c' }}>
-              Our Jewellery Collections
+              Zircon Jewellery in Pakistan
             </h1>
             <p style={{ maxWidth: '650px', margin: '0 auto', color: '#666', fontSize: '1.05rem', lineHeight: '1.6' }}>
-              Discover our signature designs crafted in radiant China gold and shimmering fire zircons. Every collection is curated for timeless elegance and everyday luxury.
+              Choose earrings on their own, a pendant with a chain or a coordinated set. Check the individual suite for ring options.
             </p>
           </div>
 
@@ -115,7 +103,7 @@ export default async function CollectionsPage() {
                   }}
                 >
                   {col.img ? (
-                    <img
+                    <StoreImage
                       src={col.img}
                       alt={col.name}
                       style={{
@@ -136,7 +124,7 @@ export default async function CollectionsPage() {
                       fontSize: '0.75rem',
                       letterSpacing: '2px',
                       textTransform: 'uppercase',
-                      color: 'var(--brand-gold)',
+                      color: '#76552e',
                       fontWeight: '600',
                       marginBottom: '0.5rem',
                     }}
@@ -191,7 +179,7 @@ export default async function CollectionsPage() {
       <Footer />
       <CartDrawer />
       <ScrollToTop />
-      <WhatsAppButton />
+      <aside aria-label="Customer support"><WhatsAppButton /></aside>
     </div>
   );
 }

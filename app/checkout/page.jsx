@@ -1,9 +1,11 @@
 "use client";
-import React, { useState } from 'react';
-import { useCart } from '../../src/components/CartContext';
-import { supabase } from '../../src/supabase';
+import StoreImage from '../../src/components/StoreImage';
+import {track} from '../../src/lib/analytics';
+import { deliveryPKR } from '../../src/lib/shipping';
+import { useRef, useState } from 'react';
+import { useCart } from '../../src/components/cartStore';
 import { useRouter } from 'next/navigation';
-import { parseProductImages, deductProductStock } from '../../src/components/imageHelper';
+import { parseProductImages } from '../../src/components/imageHelper';
 
 const CheckoutPage = () => {
   const { cart, cartTotal, clearCart } = useCart();
@@ -11,16 +13,18 @@ const CheckoutPage = () => {
   const [formData, setFormData] = useState({
     name: '', email: '', phone: '', address: '', city: '', notes: ''
   });
-  const [paymentMethod, setPaymentMethod] = useState('card'); // card (Advance Payment)
+  const [paymentMethod] = useState('card'); // card (Advance Payment)
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [receiptFile, setReceiptFile] = useState(null);
   const [receiptPreview, setReceiptPreview] = useState('');
 
   const handleReceiptChange = (file) => {
+    if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) { alert("Choose a JPEG, PNG or WebP receipt."); return; }
     if (file.size > 5 * 1024 * 1024) {
       alert("File is too large. Maximum size is 5MB.");
       return;
     }
+    pending.current=null;
     setReceiptFile(file);
     const reader = new FileReader();
     reader.onloadend = () => {
@@ -42,48 +46,43 @@ const CheckoutPage = () => {
   // Store order info for confirmation page
   const [orderInfo, setOrderInfo] = useState(null);
 
-  const handlePlaceOrder = async (e) => {
+  const pending = useRef(null);
+  const busy = useRef(false);
+  const handlePlaceOrder = async e => {
     e.preventDefault();
-    if (cart.length === 0) return;
+    if(busy.current) return;
+    busy.current=true;
+    try { await submitOrder(); } finally { busy.current=false; }
+  };
+  const submitOrder = async () => {
+    if (cart.length === 0 || status === 'sending') return;
     setStatus('sending');
 
-    const shippingCharge = 100;
+    const shippingCharge = deliveryPKR;
     const finalTotal = cartTotal + shippingCharge;
 
-    // Generate a confirmation number
-    const confirmationNum = `#${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-
-    // Upload receipt screenshot if payment method is advance card/SadaPay payment
-    let receiptUrl = '';
-    if (paymentMethod === 'card') {
-      if (!receiptFile) {
-        alert("Please upload your payment receipt screenshot to complete advance payment!");
-        setStatus('idle');
-        return;
-      }
-
-      try {
-        const fileExt = receiptFile.name.split('.').pop();
-        const fileName = `${Date.now()}_receipt.${fileExt}`;
-        const filePath = `receipts/${fileName}`;
-
-        const { error: uploadError } = await supabase.storage
-          .from('images')
-          .upload(filePath, receiptFile, { cacheControl: '31536000' });
-
-        if (uploadError) {
-          throw uploadError;
-        }
-
-        const { data } = supabase.storage.from('images').getPublicUrl(filePath);
-        receiptUrl = data.publicUrl;
-      } catch (err) {
-        console.error("Storage upload failed:", err);
-        alert("Failed to upload screenshot. Please try again.");
-        setStatus('error');
-        return;
-      }
+    if(process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'||!receiptFile){
+      alert('Secure checkout is unavailable. Please contact STELLARA before sending payment.');
+      setStatus('idle');
+      return;
     }
+    const signature=JSON.stringify([formData,cart,finalTotal]);
+    if(pending.current?.signature!==signature) try {
+      const res = await fetch('/api/quote', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cart.map(({product,size,quantity}) => ({id:product.id,size,quantity}))),
+      });
+      if (!res.ok || (await res.json()).total !== finalTotal) throw Error();
+    } catch {
+      setStatus('idle');
+      alert('We could not confirm your current prices or stock. Please review your selections before trying again.');
+      return;
+    }
+
+    if(pending.current?.signature!==signature) pending.current={signature,id:crypto.randomUUID()};
+    const attempt = pending.current;
+    // Generate a confirmation number
+    const confirmationNum = '#' + attempt.id.slice(0,8).toUpperCase();
 
     // Save order info before clearing cart
     const savedOrderInfo = {
@@ -100,11 +99,11 @@ const CheckoutPage = () => {
       total: finalTotal,
       items: cart.map(item => ({
         name: item.product.name,
-        img: item.product.img,
+        img: parseProductImages(item.product.img).defaultImg,
         size: item.size,
         quantity: item.quantity,
-        price: parseFloat(item.product.price || 0),
-        lineTotal: parseFloat(item.product.price || 0) * item.quantity
+        price: Number(item.product.discount_price ?? item.product.price),
+        lineTotal: Number(item.product.discount_price ?? item.product.price) * item.quantity
       })),
       date: new Date()
     };
@@ -121,39 +120,29 @@ const CheckoutPage = () => {
         quantity: String(item.quantity),
         address: formData.address,
         city: formData.city,
-        message: `Confirmation: ${confirmationNum}\nPayment Method: SadaPay / Bank Transfer (Advance Payment)\n${receiptUrl ? `Payment Receipt: ${receiptUrl}\n` : ''}Shipping Charge: Rs. ${shippingCharge}\nNotes: ${formData.notes || 'None'}`,
         type: `Cart Order (${confirmationNum})`,
         status: 'new'
       }));
 
-      const { error: dbError } = await supabase.from('orders').insert(orderRows);
-      if (dbError) {
-        console.error('Database error:', dbError);
-      }
-
-      // Deduct overall stock and color variant stock for each ordered item
-      for (const item of cart) {
-        let colorName = item.color || '';
-        if (!colorName && item.variant && item.variant.toLowerCase().includes('color:')) {
-          colorName = item.variant.replace(/color:/i, '').trim();
-        }
-        await deductProductStock(supabase, item.product, item.quantity, colorName);
-      }
+      const payload=new FormData();
+      payload.append('receipt',receiptFile,'receipt');
+      payload.append('order',JSON.stringify({attempt:attempt.id,total:finalTotal,notes:formData.notes,
+        lines:orderRows.map((row,i)=>({...row,selection:cart[i].size}))}));
+      const response=await fetch('/api/checkout',{method:'POST',body:payload});
+      if(!response.ok) throw Error('Unable to reserve this order.');
+      const {created:notify}=await response.json();
 
       // Send email notification via Web3Forms
-      try {
+      if (notify) try {
         const itemsSummary = cart.map(item =>
-          `• ${item.product.name}${item.size ? ` (Size: ${item.size})` : ''} × ${item.quantity} — ${formatPrice(parseFloat(item.product.price || 0) * item.quantity)}`
+          `• ${item.product.name}${item.size ? ` (Size: ${item.size})` : ''} × ${item.quantity} — ${formatPrice(Number(item.product.discount_price ?? item.product.price) * item.quantity)}`
         ).join('\n');
 
         const emailData = new FormData();
         emailData.append("access_key", "c4577e68-950f-4baf-970c-f2149c69a47a");
-        emailData.append("subject", `New Cart Order - ${formData.name}`);
-        emailData.append("name", formData.name);
-        emailData.append("email", formData.email);
-        emailData.append("phone", formData.phone || 'N/A');
-        emailData.append("address", `${formData.address}, ${formData.city}`);
-        emailData.append("message", `ORDER ITEMS:\n${itemsSummary}\n\nPAYMENT METHOD: SadaPay / Bank Transfer (Advance Payment)\n${receiptUrl ? `PAYMENT RECEIPT: ${receiptUrl}\n` : ''}SHIPPING: Rs. ${shippingCharge}\nTOTAL: ${formatPrice(finalTotal)}\n\nNOTES: ${formData.notes || 'None'}`);
+        emailData.append("subject", `New Cart Order - ${confirmationNum}`);
+        emailData.append("name", "STELLARA checkout");
+        emailData.append("message", `ORDER ITEMS:\n${itemsSummary}\n\nPAYMENT METHOD: SadaPay / Bank Transfer (Advance Payment)\nReceipt available to authorised staff in the order dashboard.\nSHIPPING: Rs. ${shippingCharge}\nTOTAL: ${formatPrice(finalTotal)}`);
 
         await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -163,6 +152,7 @@ const CheckoutPage = () => {
         console.warn('Email notification failed:', emailErr);
       }
 
+      if(notify) track('purchase',cart,{transaction_id:confirmationNum,shipping:shippingCharge});
       setOrderInfo(savedOrderInfo);
       setStatus('success');
       clearCart();
@@ -173,8 +163,6 @@ const CheckoutPage = () => {
   };
 
   if (status === 'success' && orderInfo) {
-    const dateStr = orderInfo.date.toLocaleDateString('en-PK', { day: '2-digit', month: 'short', year: 'numeric' });
-    const timeStr = orderInfo.date.toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
     const firstName = orderInfo.name.split(' ')[0];
 
     return (
@@ -388,7 +376,7 @@ const CheckoutPage = () => {
               }}>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
                   {item.img ? (
-                    <img src={item.img} alt={item.name} style={{
+                    <StoreImage slot={240} src={item.img} alt={item.name} style={{
                       width: '52px', height: '52px', borderRadius: '8px', objectFit: 'cover',
                       border: '1px solid #eee'
                     }} />
@@ -480,7 +468,7 @@ const CheckoutPage = () => {
   }
 
   return (
-    <div style={{
+    <div role="main" style={{
       minHeight: '100vh', background: '#fafafc', fontFamily: "'Outfit', sans-serif",
       paddingTop: '40px', paddingBottom: '60px'
     }}>
@@ -512,8 +500,8 @@ const CheckoutPage = () => {
             borderRadius: '16px', boxShadow: '0 2px 16px rgba(0,0,0,0.04)'
           }}>
             <i className="fas fa-shopping-bag" style={{ fontSize: '3rem', color: '#ddd', marginBottom: '20px', display: 'block' }}></i>
-            <h3 style={{ color: '#555', marginBottom: '12px' }}>Your cart is empty</h3>
-            <p style={{ color: '#999' }}>Add some items before checking out.</p>
+            <h2 style={{ color: '#555', marginBottom: '12px' }}>Your cart is empty</h2>
+            <p style={{ color: '#666' }}>Add some items before checking out.</p>
             <button
               onClick={() => router.push('/')}
               style={{
@@ -542,9 +530,9 @@ const CheckoutPage = () => {
               <form onSubmit={handlePlaceOrder}>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Full Name *</label>
+                    <label htmlFor="checkout-name" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Full Name *</label>
                     <input
-                      type="text" name="name" required value={formData.name} onChange={handleChange}
+                      type="text" name="name" id="checkout-name" autoComplete="name" required value={formData.name} onChange={handleChange}
                       placeholder="Your full name"
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
                       onFocus={(e) => e.target.style.borderColor = '#c5a880'}
@@ -552,9 +540,9 @@ const CheckoutPage = () => {
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Email *</label>
+                    <label htmlFor="checkout-email" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Email *</label>
                     <input
-                      type="email" name="email" required value={formData.email} onChange={handleChange}
+                      type="email" name="email" id="checkout-email" autoComplete="email" required value={formData.email} onChange={handleChange}
                       placeholder="your@email.com"
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
                       onFocus={(e) => e.target.style.borderColor = '#c5a880'}
@@ -564,9 +552,9 @@ const CheckoutPage = () => {
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px', marginBottom: '16px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Phone / WhatsApp *</label>
+                    <label htmlFor="checkout-phone" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Phone / WhatsApp *</label>
                     <input
-                      type="tel" name="phone" required value={formData.phone} onChange={handleChange}
+                      type="tel" name="phone" id="checkout-phone" autoComplete="tel" required value={formData.phone} onChange={handleChange}
                       placeholder="+92 ..."
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
                       onFocus={(e) => e.target.style.borderColor = '#c5a880'}
@@ -574,9 +562,9 @@ const CheckoutPage = () => {
                     />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>City *</label>
+                    <label htmlFor="checkout-city" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>City *</label>
                     <input
-                      type="text" name="city" required value={formData.city} onChange={handleChange}
+                      type="text" name="city" id="checkout-city" autoComplete="address-level2" required value={formData.city} onChange={handleChange}
                       placeholder="Your city"
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
                       onFocus={(e) => e.target.style.borderColor = '#c5a880'}
@@ -585,9 +573,9 @@ const CheckoutPage = () => {
                   </div>
                 </div>
                 <div style={{ marginBottom: '16px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Shipping Address *</label>
+                  <label htmlFor="checkout-address" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Shipping Address *</label>
                   <input
-                    type="text" name="address" required value={formData.address} onChange={handleChange}
+                    type="text" name="address" id="checkout-address" autoComplete="street-address" required value={formData.address} onChange={handleChange}
                     placeholder="Full street address"
                     style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
                     onFocus={(e) => e.target.style.borderColor = '#c5a880'}
@@ -595,8 +583,8 @@ const CheckoutPage = () => {
                   />
                 </div>
                  <div style={{ marginBottom: '20px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Payment Method *</label>
-                  <div style={{ marginBottom: '16px' }}>
+                  <div id="payment-method-label" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Payment Method *</div>
+                  <div role="group" aria-labelledby="payment-method-label" style={{ marginBottom: '16px' }}>
                     {/* Advance Payment Option */}
                     <div
                       style={{
@@ -613,11 +601,11 @@ const CheckoutPage = () => {
                         <i className="far fa-credit-card" style={{ fontSize: '1.1rem', color: '#c5a880' }}></i>
                         SadaPay / Bank Transfer
                       </div>
-                      <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: '500' }}>Advance Payment (Delivery Charge: Rs. 100)</span>
+                      <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: '500' }}>Advance Payment (Delivery Charge: Rs. {deliveryPKR})</span>
                     </div>
                   </div>
 
-                  {paymentMethod === 'card' && (
+                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? <p role="alert">Secure checkout is temporarily unavailable. Please do not send payment.</p> : paymentMethod === 'card' && (
                     <div style={{
                       marginTop: '16px',
                       padding: '20px',
@@ -629,7 +617,7 @@ const CheckoutPage = () => {
                         Advance Payment via SadaPay
                       </h4>
                       <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#555', lineHeight: '1.6' }}>
-                        Please transfer the total amount of <strong>{formatPrice(cartTotal + 100)}</strong> (Items: {formatPrice(cartTotal)} + Delivery: Rs. 100) to our SadaPay account below, and upload the screenshot of the receipt:
+                        Please transfer the total amount of <strong>{formatPrice(cartTotal + deliveryPKR)}</strong> (Items: {formatPrice(cartTotal)} + Delivery: Rs. {deliveryPKR}) to our SadaPay account below, and upload the screenshot of the receipt:
                       </p>
                       <div style={{
                         display: 'grid',
@@ -695,8 +683,8 @@ const CheckoutPage = () => {
                           }}
                         >
                           <input
-                            type="file"
-                            accept="image/*"
+                            type="file" aria-label="Upload payment receipt"
+                            accept="image/jpeg,image/png,image/webp"
                             onChange={e => {
                               const file = e.target.files[0];
                               if (file) handleReceiptChange(file);
@@ -753,9 +741,9 @@ const CheckoutPage = () => {
                   )}
                 </div>
                 <div style={{ marginBottom: '24px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Order Notes</label>
+                  <label htmlFor="checkout-notes" style={{ display: 'block', fontSize: '0.8rem', fontWeight: '600', color: '#555', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Order Notes</label>
                   <textarea
-                    name="notes" rows="3" value={formData.notes} onChange={handleChange}
+                    name="notes" id="checkout-notes" autoComplete="off" rows="3" value={formData.notes} onChange={handleChange}
                     placeholder="Any special requests or notes..."
                     style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', resize: 'vertical', transition: 'border-color 0.2s', outline: 'none' }}
                     onFocus={(e) => e.target.style.borderColor = '#c5a880'}
@@ -764,7 +752,7 @@ const CheckoutPage = () => {
                 </div>
                 <button
                   type="submit"
-                  disabled={status === 'sending' || (paymentMethod === 'card' && !receiptFile)}
+                  disabled={process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' || status === 'sending' || (paymentMethod === 'card' && !receiptFile)}
                   style={{
                     width: '100%', padding: '16px', background: '#8B1A1A', color: '#fff',
                     border: 'none', borderRadius: '10px', fontSize: '0.95rem', fontWeight: '700',
@@ -772,10 +760,10 @@ const CheckoutPage = () => {
                     opacity: (status === 'sending' || (paymentMethod === 'card' && !receiptFile)) ? 0.7 : 1, transition: 'all 0.2s'
                   }}
                 >
-                  {status === 'sending' ? 'Placing Order...' : (paymentMethod === 'card' && !receiptFile) ? 'Upload Receipt to Place Order' : status === 'error' ? 'Try Again' : 'Place Order'}
+                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? 'Secure checkout unavailable' : status === 'sending' ? 'Placing Order...' : (paymentMethod === 'card' && !receiptFile) ? 'Upload Receipt to Place Order' : status === 'error' ? 'Try Again' : 'Place Order'}
                 </button>
                 {status === 'error' && (
-                  <p style={{ color: '#dc2626', fontSize: '0.85rem', marginTop: '12px', textAlign: 'center' }}>
+                  <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem', marginTop: '12px', textAlign: 'center' }}>
                     Something went wrong. Please try again.
                   </p>
                 )}
@@ -799,7 +787,7 @@ const CheckoutPage = () => {
                 {cart.map((item, index) => {
                   const parsedImg = parseProductImages(item.product.img);
                   const selectedColor = item.size && item.size.startsWith('Color:')
-                    ? item.size.replace('Color:', '').trim()
+                    ? item.size.split('|')[0].replace('Color:', '').trim()
                     : null;
                   const itemImg = (selectedColor && parsedImg.colors && parsedImg.colors[selectedColor]) || parsedImg.defaultImg;
 
@@ -809,7 +797,7 @@ const CheckoutPage = () => {
                       paddingBottom: '16px', borderBottom: '1px solid #f5f5f5'
                     }}>
                       {itemImg ? (
-                        <img
+                        <StoreImage slot={240}
                           src={itemImg} alt={item.product.name}
                           style={{ width: '56px', height: '56px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #eee' }}
                         />
@@ -828,7 +816,7 @@ const CheckoutPage = () => {
                         <div style={{ fontSize: '0.75rem', color: '#888' }}>Qty: {item.quantity}</div>
                       </div>
                       <div style={{ fontWeight: '600', fontSize: '0.85rem', color: '#8B1A1A', whiteSpace: 'nowrap' }}>
-                        {formatPrice(parseFloat(item.product.price || 0) * item.quantity)}
+                        {formatPrice(Number(item.product.discount_price ?? item.product.price) * item.quantity)}
                       </div>
                     </div>
                   );
@@ -842,7 +830,7 @@ const CheckoutPage = () => {
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
                   <span style={{ color: '#666', fontSize: '0.9rem' }}>Shipping</span>
-                  <span style={{ fontSize: '0.85rem', color: '#1a1a1a', fontWeight: '600' }}>Rs. 100</span>
+                  <span style={{ fontSize: '0.85rem', color: '#1a1a1a', fontWeight: '600' }}>Rs. {deliveryPKR}</span>
                 </div>
                 <div style={{
                   display: 'flex', justifyContent: 'space-between', paddingTop: '12px',
@@ -850,7 +838,7 @@ const CheckoutPage = () => {
                 }}>
                   <span style={{ fontWeight: '700', fontSize: '1.1rem', color: '#1a1a1a' }}>Total</span>
                   <span style={{ fontWeight: '700', fontSize: '1.1rem', color: '#8B1A1A' }}>
-                    {formatPrice(cartTotal + 100)}
+                    {formatPrice(cartTotal + deliveryPKR)}
                   </span>
                 </div>
               </div>

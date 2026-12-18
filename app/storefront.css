@@ -1,0 +1,58 @@
+:root{--wine:#631f32;--ivory:#fbf8f2;--ink:#30201e;--line:#dac9b8;--motion:220ms cubic-bezier(.2,.65,.3,1)}
+.home-page{background:var(--ivory);color:var(--ink)}
+.home-page :is(button,a,input,select):focus-visible, [role=button]:focus-visible{outline:3px solid #ae683d;outline-offset:4px}
+.home-page #navbar{background:#fffdf9f5;border-bottom:1px solid #eee4dc;box-shadow:none}
+.home-page .hero{background:linear-gradient(120deg,#fbf8f2,#f5eade);min-height:auto!important;padding-block:clamp(104px,9vw,145px) 54px!important}
+.home-page .hero-split-container{min-height:auto!important;gap:clamp(26px,5vw,86px);align-items:center!important}
+.home-page .hero-content{padding:0!important;gap:1.2rem;justify-content:center!important}
+.home-page .hero-title{font:400 clamp(2.4rem,4.6vw,5.4rem)/1.09 var(--font-serif)!important;text-transform:none!important;letter-spacing:-.04em!important;margin:0!important}
+.home-page .hero-title span:first-child,.home-page .logo-text span{color:var(--wine)!important}
+.atelier-label{font-size:.71rem;letter-spacing:.24em;font-weight:600;color:var(--wine)}
+.home-page .hero-text-body{max-width:49ch;font-size:1rem!important;line-height:1.65!important;margin:0!important}
+.home-page .hero-video-wrapper{aspect-ratio:1;overflow:hidden;border-radius:48% 48% 5px 5px;max-width:48%;align-self:center!important;outline:1px solid #b99e79;outline-offset:7px}
+.home-page .hero-video-wrapper img{display:block;aspect-ratio:1}
+.hero-ctas{align-items:center}
+.home-page .btn.btn-primary{background:var(--wine);border:1px solid var(--wine);color:white;border-radius:2px;min-height:44px}
+.home-page .hero a:not(.btn),.home-page main article a,.home-page main>p a,.home-page main>h2+p a{color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+.search-trigger,.save-piece,.catalogue-controls select{min-height:44px;min-width:44px;cursor:pointer;background:transparent;color:var(--wine);border:0;font:inherit}
+.search-trigger{display:inline-grid;place-items:center}
+.catalogue-controls,.piece-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 14px}
+.catalogue-controls{border-block:1px solid var(--line);font-size:.93rem}
+.catalogue-controls label{display:flex;align-items:center;gap:8px;min-height:44px;accent-color:var(--wine)}
+.piece-actions{order:5;border-top:1px solid #eee6de}
+.save-piece{font-size:.86rem;letter-spacing:.035em}
+.save-piece[aria-pressed=true]{font-weight:700}
+#products-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:clamp(14px,2vw,32px)}
+#products-container .collection-card{border:1px solid #eee5db;border-radius:5px;background:#fff;box-shadow:none;transition:transform var(--motion),box-shadow var(--motion)}
+#products-container .collection-card img{aspect-ratio:1}
+#products-container .color-swatch-dot{padding:0;outline-offset:4px}
+.quick-view{width:min(92vw,460px);max-height:90dvh;border:0;border-radius:6px;background:var(--ivory);color:var(--ink);padding:22px;margin:auto;line-height:1.7}
+.quick-view::backdrop{background:#211311aa}
+.quick-view form{text-align:right}
+.quick-view img{width:100%;max-height:48dvh;object-fit:contain}
+.quick-view a{margin-top:16px}
+.home-page main>h2,.home-page main>h3{margin:1.5em 0 .4em;line-height:1.25}
+.home-page main>p{margin-block:1em}
+.home-page .footer-links{flex-wrap:wrap}
+@media(hover:hover){#products-container .collection-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #45221312}.save-piece:hover{text-decoration:underline}}
+@media(max-width:760px){
+.home-page .hero-split-container{display:flex;flex-direction:column;gap:28px}
+.home-page .hero-content,.home-page .hero-video-wrapper{width:100%;max-width:100%;flex:auto;margin:0}
+.home-page .hero-content{order:1;text-align:left;gap:14px}
+.home-page .hero-video-wrapper{order:2;width:88%;height:auto!important}
+.home-page .hero-title{font-size:clamp(2.1rem,9vw,3.4rem)!important}
+.home-page .hero-ctas{gap:14px!important}
+.home-page .nav-actions{gap:0}
+.home-page .logo-text{font-size:1rem!important}
+.catalogue-controls{padding-inline:0;gap:6px 12px}
+.home-page .footer-links{justify-content:center;gap:16px}
+.home-page input,.home-page select{font-size:16px}
+}
+@media(max-width:420px){.home-page .logo-img{display:none}.home-page .nav-actions button{min-width:36px}}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.fade-in-up{opacity:1!important;transform:none!important}
+}
+
+label:has(input[type="file"]:focus-visible){outline:3px solid #813d22;outline-offset:4px}
+[aria-label="Jewellery gallery"] button:focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 6px #381310!important}

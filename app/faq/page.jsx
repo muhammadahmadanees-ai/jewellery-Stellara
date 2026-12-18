@@ -1,3 +1,4 @@
+import { metadataFor } from '../../src/lib/seo';
 import Link from 'next/link';
 import { getFAQSchema, getWebPageSchema, getBreadcrumbSchema, SITE_URL } from '../../src/lib/data';
 import Navbar from '../../src/components/Navbar';
@@ -9,21 +10,7 @@ import WhatsAppButton from '../../src/components/WhatsAppButton';
 
 export const revalidate = 86400;
 
-export const metadata = {
-  title: 'Frequently Asked Questions (FAQ) | Stellara Jewellery',
-  description:
-    'Got questions about delivery, China gold care, returns, or order tracking? Read our FAQ for quick answers about Stellara Jewellery.',
-  alternates: {
-    canonical: `${SITE_URL}/faq`,
-  },
-  openGraph: {
-    title: 'FAQ | Stellara Jewellery',
-    description: 'Frequently Asked Questions about orders, delivery, care, and returns.',
-    url: `${SITE_URL}/faq`,
-    siteName: 'Stellara',
-    images: [{ url: `${SITE_URL}/hero.png`, width: 1200, height: 630 }],
-  },
-};
+export const metadata = metadataFor('/faq');
 
 export default function FAQPage() {
   const breadcrumbs = [
@@ -35,8 +22,8 @@ export default function FAQPage() {
     '@context': 'https://schema.org',
     '@graph': [
       getWebPageSchema({
-        title: 'FAQ | Stellara Jewellery',
-        description: 'Frequently Asked Questions about orders, delivery, care, and returns.',
+        title: metadata.title,
+        description: metadata.description,
         url: `${SITE_URL}/faq`,
       }),
       getFAQSchema(),
@@ -48,7 +35,7 @@ export default function FAQPage() {
     <div className="home-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd).replaceAll('<', '\\u003c') }}
       />
       <Navbar />
 
@@ -67,7 +54,7 @@ export default function FAQPage() {
           </nav>
         </div>
 
-        <FAQ />
+        <FAQ standalone />
       </main>
 
       <Footer />

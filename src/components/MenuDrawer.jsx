@@ -1,18 +1,46 @@
 "use client";
-import React, { useEffect, useState, useRef } from 'react';
+import {useDialog} from './useDialog';
+import {variant} from '../lib/variant';
+import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
-import { supabase, fetchCollectionsCached, fetchProductsCached } from '../supabase';
+import { fetchCollectionsCached, fetchSearchIndex } from '../supabase';
 import RecentlyViewed from './RecentlyViewed';
 
+  const buildTree = (items) => {
+    const itemMap = {};
+    const roots = [];
+
+    items.forEach(item => {
+      itemMap[item.id] = { ...item, children: [] };
+    });
+
+    items.forEach(item => {
+      const mapped = itemMap[item.id];
+      if (mapped.parentId && itemMap[mapped.parentId]) {
+        itemMap[mapped.parentId].children.push(mapped);
+      } else {
+        roots.push(mapped);
+      }
+    });
+
+    const sortTree = (node) => {
+      if (node.children) {
+        node.children.sort((a, b) => (a.order || 0) - (b.order || 0));
+        node.children.forEach(sortTree);
+      }
+    };
+    roots.forEach(sortTree);
+    roots.sort((a, b) => (a.order || 0) - (b.order || 0));
+    return roots;
+  };
+
 const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
-  const [collections, setCollections] = useState([]);
   const [treeRoots, setTreeRoots] = useState([]);
   const [allProducts, setAllProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
-  const [searchResults, setSearchResults] = useState([]);
   const [expandedNodes, setExpandedNodes] = useState({});
 
   const drawerRef = useRef(null);
@@ -44,7 +72,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
           });
         });
 
-        setCollections(cols);
+
         const roots = buildTree(cols);
         setTreeRoots(roots);
 
@@ -62,10 +90,11 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
 
         // 2. Fetch all products from all collections for search indexing (cached)
         const productsIndex = [];
+        const catalogue = await fetchSearchIndex();
         for (const col of cols) {
           if (col.type === 'category') continue; // only leaf collections hold products
           try {
-            const cachedProducts = await fetchProductsCached(col.id);
+            const cachedProducts = catalogue.filter(p => p.collection_id === col.id);
             
             cachedProducts.forEach((rawData) => {
               const pData = {};
@@ -102,59 +131,15 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
     fetchAllData();
   }, [isOpen]);
 
-  // Handle Search filtering
-  useEffect(() => {
-    if (!searchQuery.trim()) {
-      setSearchResults([]);
-      return;
-    }
+  const query = searchQuery.toLowerCase().trim();
+  const searchResults = query ? allProducts.filter(p => {
+    const text = [p.name,p.refcode,p.collectionName,p.desc].join(' ').toLowerCase();
+    return query.split(/\s+/).every(word => text.includes(word));
+  }).sort((a,b) => Number(b.name.toLowerCase().startsWith(query)) - Number(a.name.toLowerCase().startsWith(query))) : [];
 
-    const queryLower = searchQuery.toLowerCase().trim();
-    const filtered = allProducts.filter(p => {
-      const matchName = p.name.toLowerCase().includes(queryLower);
-      const matchCode = p.refcode && p.refcode.toLowerCase().includes(queryLower);
-      return matchName || matchCode;
-    });
+  useDialog(drawerRef,isOpen,onClose);
 
-    setSearchResults(filtered);
-  }, [searchQuery, allProducts]);
 
-  // Close on Escape key press
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
-  const buildTree = (items) => {
-    const itemMap = {};
-    const roots = [];
-
-    items.forEach(item => {
-      itemMap[item.id] = { ...item, children: [] };
-    });
-
-    items.forEach(item => {
-      const mapped = itemMap[item.id];
-      if (mapped.parentId && itemMap[mapped.parentId]) {
-        itemMap[mapped.parentId].children.push(mapped);
-      } else {
-        roots.push(mapped);
-      }
-    });
-
-    const sortTree = (node) => {
-      if (node.children) {
-        node.children.sort((a, b) => (a.order || 0) - (b.order || 0));
-        node.children.forEach(sortTree);
-      }
-    };
-    roots.forEach(sortTree);
-    roots.sort((a, b) => (a.order || 0) - (b.order || 0));
-    return roots;
-  };
 
   const toggleExpand = (nodeId, e) => {
     e.stopPropagation();
@@ -176,6 +161,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
           return (
             <li key={node.id} className="drawer-tree-node">
               <div 
+                role="button" tabIndex={0} onKeyDown={e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();e.currentTarget.click()}}}
                 className={`drawer-tree-node-header ${isCategory && isExpanded ? 'expanded' : ''}`}
                 onClick={() => {
                   if (isCategory) {
@@ -223,7 +209,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
 
       {/* Main Drawer Panel */}
       <aside 
-        ref={drawerRef}
+        ref={drawerRef} role="dialog" aria-modal="true" aria-label="Browse jewellery" inert={!isOpen}
         className={`menu-drawer ${isOpen ? 'open' : ''}`}
       >
         {/* Header / Close button */}
@@ -244,7 +230,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
                 placeholder="Search products by name or ref..." 
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                className="drawer-search-input"
+                aria-label="Search by design, collection or code" className="drawer-search-input"
               />
               {searchQuery && (
                 <button className="search-clear-btn" onClick={() => setSearchQuery('')}>
@@ -255,8 +241,8 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
 
             {/* Live Search Results */}
             {searchQuery && (
-              <div className="drawer-search-results">
-                {searchResults.length === 0 ? (
+              <div className="drawer-search-results" aria-live="polite">
+                {loading ? <p>Searching designs…</p> : searchResults.length === 0 ? (
                   <p className="no-search-results">No products match your search.</p>
                 ) : (
                   <div className="search-results-list">
@@ -267,15 +253,16 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
                           try {
                             const parsed = JSON.parse(imgField);
                             return (parsed.images && parsed.images[0]) || '';
-                          } catch (e) {}
+                          } catch { /* Optional cached data may be absent or invalid. */ }
                         }
                         return imgField;
                       };
-                      const displayImg = getDisplayImg(prod.img);
+                      const displayImg = variant(getDisplayImg(prod.img),160);
                       return (
                       <div 
                         key={prod.id} 
-                        className="search-result-item"
+                        className="search-result-item" role="button" tabIndex={0}
+                        onKeyDown={e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.currentTarget.click()}}}
                         onClick={() => {
                           onOpenProduct(prod);
                           onClose();

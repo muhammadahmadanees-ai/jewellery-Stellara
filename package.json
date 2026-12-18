@@ -5,9 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app src",
+    "worker:media": "node --env-file-if-exists=.env.local scripts/worker.mjs",
+    "test": "node --test scripts/store.test.mjs scripts/media.test.mjs scripts/pipeline.test.mjs scripts/receipts.test.mjs",
+    "test:seo": "node scripts/seo.mjs",
+    "media:hero": "node scripts/hero-media.mjs",
+    "media:check": "node --env-file-if-exists=.env.local scripts/check-media.mjs",
+    "media:plan": "node --env-file-if-exists=.env.local scripts/migrate-images.mjs",
+    "media:verify": "node --env-file-if-exists=.env.local scripts/publish-media-map.mjs",
+    "media:map": "node --env-file-if-exists=.env.local scripts/publish-media-map.mjs --write"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -19,6 +27,7 @@
     "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.6",
     "react-sortablejs": "^6.1.4",
+    "sharp": "0.34.5",
     "sortablejs": "^1.15.7"
   },
   "devDependencies": {

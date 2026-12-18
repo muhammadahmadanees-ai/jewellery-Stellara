@@ -1,3 +1,5 @@
+import { metadataFor } from '../../../src/lib/seo';
+import { permanentRedirect } from 'next/navigation';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -13,62 +15,14 @@ import Footer from '../../../src/components/Footer';
 import CartDrawer from '../../../src/components/CartDrawer';
 import ProductDetailClient from '../../../src/components/ProductDetailClient';
 
-export const revalidate = 3600;
-
-export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map((p) => ({
-    slug: p.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlugOrId(slug);
 
-  if (!product) {
-    return {
-      title: 'Product Not Found | Stellara Jewellery',
-    };
-  }
-
-  const canonicalUrl = `${SITE_URL}/products/${product.slug}`;
-  const title = `${product.name} | China Gold & Zircon Jewellery | Stellara`;
-  const description =
-    product.desc
-      ? product.desc.slice(0, 160).replace(/\n/g, ' ')
-      : `Buy ${product.name} crafted in China gold with premium zircons from Stellara Jewellery. Price: Rs. ${product.price}.`;
-
-  const primaryImg = product.defaultImg || (product.images && product.images[0]) || `${SITE_URL}/hero.png`;
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: 'Stellara',
-      images: [
-        {
-          url: primaryImg,
-          width: 800,
-          height: 800,
-          alt: product.name,
-        },
-      ],
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [primaryImg],
-    },
-  };
+  if (!product) notFound();
+  return metadataFor('/products/' + product.slug, product.name, product.defaultImg || undefined);
 }
 
 export default async function ProductDetailPage({ params }) {
@@ -78,10 +32,14 @@ export default async function ProductDetailPage({ params }) {
   if (!product) {
     notFound();
   }
+  if (slug !== product.slug) permanentRedirect('/products/' + product.slug);
 
   // Fetch other products in same collection for related items
-  const allCollectionProducts = await getProducts(product.collectionId);
-  const relatedProducts = allCollectionProducts.filter((p) => p.id !== product.id);
+  const allCollectionProducts = (await getProducts(null, true)).filter(p => p.collectionId === product.collectionId);
+  const position = allCollectionProducts.findIndex(p => p.id === product.id);
+  const relatedProducts = position < 0 ? allCollectionProducts : [
+    ...allCollectionProducts.slice(position + 1), ...allCollectionProducts.slice(0, position),
+  ];
 
   const canonicalUrl = `${SITE_URL}/products/${product.slug}`;
   const collectionUrl = product.collectionSlug
@@ -116,7 +74,7 @@ export default async function ProductDetailPage({ params }) {
     <div className="home-page">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replaceAll('<', '\\u003c') }}
       />
       <Navbar />
 
@@ -156,6 +114,7 @@ export default async function ProductDetailPage({ params }) {
 
           <ProductDetailClient product={product} relatedProducts={relatedProducts} />
         </div>
+        <p style={{textAlign:'center', marginTop:32}}><Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
       </main>
 
       <Footer />

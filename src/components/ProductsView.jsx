@@ -1,7 +1,8 @@
 "use client";
-import React, { useEffect, useState } from 'react';
-import { supabase, fetchProductsCached, getProductsCache, fetchCollectionsCached } from '../supabase';
-import { useCart } from './CartContext';
+import StoreImage from './StoreImage';
+import { useCallback, useEffect, useState } from 'react';
+import { fetchProductsCached, getProductsCache, fetchCollectionsCached } from '../supabase';
+import { useCart } from './cartStore';
 import { parseProductImages, getColorHex, isLightColor } from './imageHelper';
 
 const slugify = (text) =>
@@ -31,14 +32,15 @@ const ShrinkText = ({ text }) => {
   );
 };
 
-const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, onSelectCollection }) => {
+const ProductsView = props => <CollectionView key={props.collectionData?.id} {...props} />;
+const CollectionView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, onSelectCollection }) => {
   const { addToCart } = useCart();
   const [addedIds, setAddedIds] = useState({});
   const [hoveredImages, setHoveredImages] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [otherCollections, setOtherCollections] = useState([]);
 
-  const processProducts = (rawProducts) => {
+  const processProducts = useCallback((rawProducts) => {
     const prods = [];
     rawProducts.forEach((rawData) => {
       const data = {};
@@ -62,7 +64,7 @@ const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, o
       });
     });
     return prods;
-  };
+  }, [collectionData]);
 
   const cachedSnapshot = collectionData ? getProductsCache(collectionData.id) : null;
   const initialProducts = cachedSnapshot ? processProducts(cachedSnapshot) : [];
@@ -72,19 +74,8 @@ const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, o
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setCurrentPage(1); // reset to page 1 on collection change
-    if (!collectionData) return;
-    
-    // Check if we already have cache for this specific collection to avoid loading state flicker when collectionData changes
-    const currentCache = getProductsCache(collectionData.id);
-    if (currentCache) {
-      setProducts(processProducts(currentCache));
-      setLoading(false);
-      return;
-    }
-
+    if (!collectionData || cachedSnapshot) return;
     const fetchProducts = async () => {
-      setLoading(true);
       try {
         const rawProducts = await fetchProductsCached(collectionData.id);
         setProducts(processProducts(rawProducts));
@@ -96,7 +87,7 @@ const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, o
     };
 
     fetchProducts();
-  }, [collectionData]);
+  }, [collectionData, cachedSnapshot, processProducts]);
 
   // Fetch other collections to show at bottom
   useEffect(() => {
@@ -230,7 +221,7 @@ const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, o
                   }}
                 >
                   {displayImg ? (
-                    <img 
+                    <StoreImage slot={640}
                       src={displayImg} 
                       alt={prod.name} 
                       loading="lazy" 
@@ -528,7 +519,7 @@ const ProductsView = ({ collectionData, onBack, onOpenProduct, onOpenLightbox, o
                       background: '#f9f6f2',
                     }}>
                       {imgUrl ? (
-                        <img
+                        <StoreImage slot={400}
                           src={imgUrl}
                           alt={col.name}
                           loading="lazy"

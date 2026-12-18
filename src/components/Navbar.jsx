@@ -1,9 +1,17 @@
 "use client";
-import React from 'react';
-import Link from 'next/link';
-import { useCart } from './CartContext';
 
-const Navbar = ({ onToggleDrawer, onOpenSearch, onGoHome, onGoCollections }) => {
+import {useState,useCallback} from 'react';
+import {useRouter} from 'next/navigation';
+import dynamic from 'next/dynamic';
+import {slugify} from '../lib/slug';
+const Browse = dynamic(()=>import('./MenuDrawer'),{ssr:false});
+import Link from 'next/link';
+import { useCart } from './cartStore';
+
+const Navbar = ({ onToggleDrawer, onGoHome, onGoCollections }) => {
+  const [open,setOpen]=useState(false);
+  const close=useCallback(()=>setOpen(false),[]);
+  const router=useRouter();
   const { cartCount, setIsCartOpen } = useCart();
 
   const handleHomeClick = (e) => {
@@ -21,6 +29,7 @@ const Navbar = ({ onToggleDrawer, onOpenSearch, onGoHome, onGoCollections }) => 
   };
 
   return (
+    <>
     <header id="navbar">
       <div className="container nav-container mobile-nav-layout">
         <div className="nav-logo-group">
@@ -54,7 +63,7 @@ const Navbar = ({ onToggleDrawer, onOpenSearch, onGoHome, onGoCollections }) => 
             style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
           >
             <img
-              src="/logo.png"
+              src="/brand-240.webp"
               alt="Stellara Jewellery Logo"
               className="logo-img"
               style={{ height: '40px', width: 'auto', borderRadius: '4px' }}
@@ -68,7 +77,7 @@ const Navbar = ({ onToggleDrawer, onOpenSearch, onGoHome, onGoCollections }) => 
           </Link>
         </div>
 
-        <nav>
+        <nav aria-label="Main navigation">
           <ul className="nav-links pc-only-flex">
             <li>
               <Link href="/" id="nav-home-btn" onClick={handleHomeClick}>
@@ -90,6 +99,9 @@ const Navbar = ({ onToggleDrawer, onOpenSearch, onGoHome, onGoCollections }) => 
         </nav>
 
         <div className="nav-actions nav-mobile-right">
+          <button className="search-trigger" aria-label="Search jewellery" onClick={()=>setOpen(true)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          </button>
           <button
             className="cart-icon-btn"
             onClick={() => setIsCartOpen(true)}
@@ -136,6 +148,10 @@ const Navbar = ({ onToggleDrawer, onOpenSearch, onGoHome, onGoCollections }) => 
         </div>
       </div>
     </header>
+    {open && <Browse isOpen onClose={close}
+      onSelectCollection={c=>router.push('/collections/'+slugify(c.name))}
+      onOpenProduct={p=>router.push('/products/'+slugify(p.name))}/>}
+    </>
   );
 };
 
