@@ -18,7 +18,15 @@ create policy permissive_objects on storage.objects for all using(true);
 create table collections(id uuid primary key,name text);
 create table products(id uuid primary key,name text,refcode text,collection_id uuid,img text,price numeric,discount_price numeric,"order" int);
 create view client_products as select * from products;
-create table orders(product_id uuid,name text,email text,phone text,collection text,tile text,quantity text,address text,city text,message text,type text,status text,created_at timestamptz);
+create table orders(id uuid primary key default gen_random_uuid(),selling_price numeric,product_id uuid,name text,email text,phone text,collection text,tile text,quantity text,address text,city text,message text,type text,status text,created_at timestamptz);
+create function fixture_stock() returns trigger language plpgsql as $$begin
+update public.products set stock=greatest(stock-new.quantity::int,0) where id=new.product_id;
+return new;end$$;
+create trigger tr_decrement_stock after insert on orders for each row execute function fixture_stock();
+create function fixture_price() returns trigger language plpgsql as $$begin
+select price into new.selling_price from public.products where id=new.product_id;
+return new;end$$;
+create trigger tr_snapshot_order_prices before insert on orders for each row execute function fixture_price();
 create policy permissive_orders on orders for all using(true);
 grant usage on schema storage,auth to anon,authenticated,service_role;
 grant all on all tables in schema public,storage to anon,authenticated,service_role;

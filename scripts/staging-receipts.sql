@@ -11,7 +11,7 @@ select set_config('stellara.item',gen_random_uuid()::text,true) is not null;
 select set_config('stellara.collection',gen_random_uuid()::text,true) is not null;
 insert into public.collections(id,name) values(current_setting('stellara.collection')::uuid,current_setting('stellara.collection'));
 insert into public.products(id,name,refcode,collection_id,stock,price,discount_price)
- values(current_setting('stellara.item')::uuid,'Isolated item',current_setting('stellara.item'),current_setting('stellara.collection')::uuid,2,600,500);
+ values(current_setting('stellara.item')::uuid,'Isolated item',current_setting('stellara.item'),current_setting('stellara.collection')::uuid,3,600,500);
 set local role service_role;
 do $$
 declare
@@ -29,14 +29,15 @@ begin
   perform public.stellara_private_checkout(attempt_id,payload,1000,100);
   raise exception 'Forged total accepted';
  exception when raise_exception then if sqlerrm<>'Price changed' then raise; end if; end;
- if (select stock from public.products where id=item)<>2 then raise exception 'Rollback failed'; end if;
+ if (select stock from public.products where id=item)<>3 then raise exception 'Rollback failed'; end if;
  if public.stellara_private_checkout(attempt_id,payload,1100,100) is not true then raise exception 'No purchase'; end if;
  if public.stellara_private_checkout(attempt_id,payload,1100,100) is not false then raise exception 'Duplicate'; end if;
  begin
   perform public.stellara_private_checkout(gen_random_uuid(),payload,1100,100);
   raise exception 'Oversold';
  exception when raise_exception then if sqlerrm<>'Inventory changed' then raise; end if; end;
- if (select stock from public.products where id=item)<>0 then raise exception 'Stock changed'; end if;
+ if (select stock from public.products where id=item)<>1 then raise exception 'Stock changed'; end if;
+ if (select selling_price from public.orders where product_id=item) is distinct from 500 then raise exception 'Incorrect price snapshot'; end if;
 end $$;
 reset role;
 set local role anon;

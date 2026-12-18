@@ -10,7 +10,7 @@ grant select,insert on public.checkout_attempts to service_role;
 create function public.stellara_checkout(attempt uuid, lines jsonb, expected numeric, delivery numeric)
 returns boolean language plpgsql security invoker set search_path='' as $$
 declare
-  line jsonb; p public.products%rowtype; n int; total numeric:=delivery;
+  new_order uuid; line jsonb; p public.products%rowtype; n int; total numeric:=delivery;
   variant_data jsonb; colour text; remaining int; fingerprint text:=md5(lines::text);
 begin
   if jsonb_array_length(lines) not between 1 and 100 then raise exception 'Invalid basket'; end if;
@@ -39,11 +39,18 @@ begin
         variant_data:=jsonb_set(variant_data,array['colorStock',colour],to_jsonb(remaining-n));
       end if;
     end if;
-    update public.products set stock=stock-n,img=coalesce(variant_data::text,p.img) where id=p.id;
     insert into public.orders(product_id,name,email,phone,collection,tile,quantity,address,city,message,type,status)
       values(p.id,line->>'name',line->>'email',line->>'phone',line->>'collection',
       p.name||coalesce(' ('||nullif(line->>'selection','')||')',''),n::text,line->>'address',
-      line->>'city',line->>'message',line->>'type','new');
+      line->>'city',line->>'message',line->>'type','new') returning id into new_order;
+    -- tr_decrement_stock is the only writer of the product balance.
+    if (select stock from public.products where id=p.id) is distinct from p.stock-n then
+      raise exception 'Inventory trigger mismatch';
+    end if;
+    if remaining is not null and variant_data is not null then
+      update public.products set img=variant_data::text where id=p.id;
+    end if;
+    update public.orders set selling_price=coalesce(nullif(p.discount_price,0),p.price) where id=new_order;
   end loop;
   if total is distinct from expected then raise exception 'Price changed'; end if;
   return true;
