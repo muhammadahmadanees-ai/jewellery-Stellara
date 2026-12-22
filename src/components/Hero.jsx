@@ -27,8 +27,8 @@ const Hero = () => {
           </h1>
           <div className="hero-text-body fade-in-up delay-1" style={{ fontSize: '0.9rem', lineHeight: '1.55', color: '#444', fontFamily: "var(--font-primary)", marginBottom: '1.2rem', textAlign: 'left' }}>
             <p><strong>Stellar Jewellery, Starry Nights.</strong></p>
-            <p style={{ marginBlock: 16 }}>Pair everyday studs with a favourite kurta, or choose a matching pendant and earrings for a wedding. Explore our China Gold designs and compare prices in Pakistani rupees.</p>
-            <Link href="/guides/china-gold-jewellery">Read the China Gold buying guide</Link>
+            <p style={{ marginBlock: 16 }}>Shop artificial jewellery online in Pakistan, from everyday zircon studs to matching pendant and earring sets for weddings. Explore our China Gold jewellery designs and compare prices in Pakistani rupees.</p>
+            <Link href="/guides/china-gold-jewellery">Read the China Gold jewellery buying guide</Link>
           </div>
           <div className="hero-ctas fade-in-up delay-2" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
             <a href="#collections" className="btn btn-primary" style={{ padding: '0.7rem 1.8rem', fontSize: '0.85rem', fontWeight: '600' }}>Shop collections</a>

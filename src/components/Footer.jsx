@@ -11,10 +11,11 @@ const Footer = () => {
           <p>&copy; {new Date().getFullYear()} Stellara Jewellery. All rights reserved.</p>
         </div>
         <div className="footer-links">
-          <Link href="/collections">Collections</Link>
+          <Link href="/collections">Zircon jewellery collections</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/guides/china-gold-jewellery">China Gold guide</Link>
+          <Link href="/guides/china-gold-jewellery">China Gold jewellery guide</Link>
+          <Link href="/guides/buying">Jewellery buying guide</Link>
           <Link href="/shipping-policy">Shipping</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/refund-policy">Refund Policy</Link>
