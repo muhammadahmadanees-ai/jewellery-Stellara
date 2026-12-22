@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import Link from 'next/link';
 import ReadingPage from '../../../src/components/ReadingPage';
 import guides from '../../../src/lib/guides.json';
@@ -29,6 +30,8 @@ export async function generateMetadata({ params }) {
 function ChinaGold() {
   return <>
     <p>At STELLARA, China Gold describes artificial jewellery with a gold look. The name alone tells you neither the base metal nor how the surface was finished. If either matters to you, ask about the exact piece before buying.</p>
+    <h2>Shop China Gold jewellery in Pakistan</h2>
+    <p>To compare designs, browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants with chains</Link> and <Link href="/collections/zircon-pendant-set">matching pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
     <h2>How does it compare with solid gold?</h2>
     <p>A solid gold purchase usually starts with questions about karat and weight. Here you are choosing a design to wear. A gold colour in a photo tells you nothing about gold content or resale value.</p>
     <p>When comparing China Gold with other artificial jewellery, look past the label. Ask what touches your skin, whether the posts and backs use the same material and what care the finish needs. A stone description such as zircon describes a different part of the piece.</p>
@@ -41,7 +44,7 @@ function ChinaGold() {
     <h3>Can I wear it in the shower?</h3>
     <p>Take it off before showering. The China Gold label does not guarantee water resistance.</p>
     <h3>How can I compare the total cost?</h3>
-    <p>Add the <Link href="/shipping-policy">delivery charge</Link> to the listed price. Compare a set with the total for the individual pieces you actually want. Check sizing first because <Link href="/refund-policy">returns cover defects and breakage</Link>.</p>
+    <p>Add the <Link href="/shipping-policy">delivery charge</Link> to the listed price. Compare a set with the total for the individual pieces you actually want. Check sizing first because <Link href="/refund-policy">return eligibility depends on the issue</Link>.</p>
   </>;
 }
 
@@ -49,14 +52,19 @@ export default async function Page({ params }) {
   const g = findGuide((await params).slug);
   if (!g) notFound();
   return <ReadingPage path={g['Proposed path']} title={g.H1} article={{
-    headline: g.H1, image: origin + g.image,
+    headline: g.H1, image: new URL(g.image, origin).href,
     datePublished: g.published || undefined, dateModified: g.modified || undefined,
     author: { '@type':'Organization', name:'STELLARA' },
   }}>
+    {g.status === 'published' && <figure style={{margin:'20px 0'}}>
+      <Link href={g.Product}><Image unoptimized src={g.image} alt={g.Example} width={640} height={640} style={{width:'100%',maxWidth:420,height:'auto'}} /></Link>
+      <figcaption>{g.Example}</figcaption>
+    </figure>}
     {g.published && <time dateTime={g.published}>{g.published}</time>}
     {g['Proposed path'] === '/guides/china-gold-jewellery' ? <ChinaGold /> :
       g.sections.map(s => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}
     <p><Link href={g.Hub}>Explore the collection</Link> · <Link href={g.Product}>{g.Example}</Link></p>
+    <p><Link href="/shipping-policy">Delivery charges</Link> · <Link href="/refund-policy">Return conditions</Link> · <Link href="/contact">Ask about measurements</Link></p>
     {visible.filter(other => g.related.includes(other['Proposed path'])).map(other =>
       <p key={other.H1}><Link href={other['Proposed path']}>{other.H1}</Link></p>)}
   </ReadingPage>;
