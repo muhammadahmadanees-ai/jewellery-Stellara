@@ -16,6 +16,7 @@ import Lightbox from './Lightbox';
 import ScrollToTop from './ScrollToTop';
 import WhatsAppButton from './WhatsAppButton';
 import CartDrawer from './CartDrawer';
+import JewelleryShoppingGuide from './JewelleryShoppingGuide';
 import { recordRecentlyViewed } from '../lib/recentlyViewed';
 
 const slugify = (text) =>
@@ -135,6 +136,7 @@ export default function HomePageClient({ initialCollections = [] }) {
           />
         </div>
 
+        <JewelleryShoppingGuide />
         <FAQ />
         <Contact />
         <Footer />

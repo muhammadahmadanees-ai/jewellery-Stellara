@@ -62,7 +62,7 @@ export default async function CollectionsPage() {
               Zircon Jewellery in Pakistan
             </h1>
             <p style={{ maxWidth: '650px', margin: '0 auto', color: '#666', fontSize: '1.05rem', lineHeight: '1.6' }}>
-              Choose earrings on their own, a pendant with a chain or a coordinated set. Check the individual suite for ring options.
+              Explore STELLARA’s zircon jewellery collections in Pakistan. Compare earrings, pendants with chains and matching jewellery sets by design, colour, box contents and price.
             </p>
           </div>
 
@@ -173,6 +173,12 @@ export default async function CollectionsPage() {
               </Link>
             ))}
           </div>
+          <section aria-labelledby="zircon-buying-heading" style={{ maxWidth: '800px', margin: '3rem auto 0', lineHeight: 1.7, color: '#444' }}>
+            <h2 id="zircon-buying-heading" style={{ fontFamily: 'var(--font-serif)', color: '#1a1a1c', marginBottom: '1rem' }}>Choosing zircon jewellery online</h2>
+            <p>For everyday outfits, compare the size and fastening of <Link href="/collections/zircon-earrings">zircon earrings</Link>. For a wedding or dinner, try a <Link href="/collections/zircon-pendants">pendant with a chain</Link> or a <Link href="/collections/zircon-pendant-set">matching zircon pendant set</Link>. Check the individual listing to see which pieces are included; not every set includes a ring.</p>
+            <p style={{ marginTop: '0.8rem' }}>The stone description and the metal finish are separate details. Our <Link href="/guides/china-gold-jewellery">China Gold jewellery guide</Link> explains what to ask about materials, while our <Link href="/guides/pendant-set">pendant set fitting guide</Link> and <Link href="/guides/earrings">earring styling guide</Link> help you compare designs before you order.</p>
+            <p style={{ marginTop: '0.8rem' }}>Order through STELLARA’s <Link href="/">artificial jewellery store in Pakistan</Link>. Current prices and availability are shown on each product page; see <Link href="/shipping-policy">delivery charges and times</Link>.</p>
+          </section>
         </div>
       </main>
 
