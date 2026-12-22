@@ -84,3 +84,17 @@ test('guide publication state, links and slug uniqueness',()=>{
   }
   assert.equal(slugify(' The Silver Halo Studs '),'the-silver-halo-studs');
 });
+test('published guide links and images resolve to the verified catalogue',()=>{
+  const guides=JSON.parse(readFileSync('src/lib/guides.json'));
+  const pages=JSON.parse(readFileSync('src/lib/catalogue.json'));
+  const images=new Set(Object.values(JSON.parse(readFileSync('src/lib/cdn-map.json'))).map(url=>url.replace('/960.webp','/640.webp')));
+  const active=guides.filter(g=>['ready','published'].includes(g.status));
+  for(const guide of active){
+    assert.ok(guide.related.every(path=>active.some(other=>other!==guide && other['Proposed path']===path)));
+    if(guide.status!=='published') continue;
+    assert.ok(pages[guide.Hub] && pages[guide.Product]);
+    assert.ok(images.has(guide.image));
+    assert.ok(guide.sections.length>=4);
+    assert.ok(guide['Description draft'].endsWith('.'));
+  }
+});
