@@ -21,6 +21,7 @@
     "modified": null,
     "image": "/hero.png",
     "related": [
+      "/guides/buying",
       "/guides/pendant-set"
     ]
   },
@@ -29,8 +30,8 @@
     "Priority": "P1",
     "Query": "How to choose a zircon pendant set",
     "Intent": "Compare",
-    "Title": "How to choose a zircon pendant set | STELLARA",
-    "Description draft": "Compare box contents. Which sets include rings?. Check fit. Explore Midnight Eclipse Suite as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Title": "How to Choose a Zircon Pendant Set | STELLARA",
+    "Description draft": "Choose a pendant set for a plain or embroidered neckline. Compare chain length, matching earrings, ring fit and the pieces included in the box.",
     "Proposed path": "/guides/pendant-set",
     "H1": "How to choose a zircon pendant set",
     "H2 A": "Compare box contents",
@@ -41,22 +42,30 @@
     "Example": "Midnight Eclipse Suite",
     "Product": "/products/midnight-eclipse-suite",
     "Words": "700–950",
-    "status": "draft",
+    "status": "published",
     "published": null,
     "modified": null,
-    "image": "/hero.png",
+    "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/bf8e9ae66fe7f6c1decba8416d162cd3501bbe1f35ecb24a998650367c2fd1f0/640.webp",
     "related": [
-      "/guides/eid",
-      "/guides/china-gold-jewellery"
+      "/guides/earrings",
+      "/guides/buying"
     ],
     "sections": [
       {
-        "title": "Compare box contents",
-        "text": "Lay out the pieces you already own next to your outfit. If a chain and earrings are all you need, compare two-piece suites before paying for an extra ring."
+        "title": "Find the space between the collar and embroidery",
+        "text": "Wear the kameez you have in mind and place a small paper shape where you want the pendant to sit. Look at it from across the room. On a heavily worked neckline, move it above the border or onto a plain panel. On a V-neck, compare the point of the pendant with the point of the neckline. A small change in height can separate the two outlines."
       },
       {
-        "title": "Check fit",
-        "text": "Check whether the chain is included, ask for its length and confirm the ring size before ordering."
+        "title": "Measure the chain and the pendant separately",
+        "text": "Take a chain that sits at the right height, open its clasp and measure it end to end. Ask whether the stated length includes an extender. Then ask for the height of the pendant including its loop. Two pendants on identical chains can finish at different points. Check the position while seated as well as standing."
+      },
+      {
+        "title": "Read the box contents line by line",
+        "text": "Write down the pendant, chain, pair of earrings and ring. Tick only the items the listing explicitly includes. If a ring is included, confirm the size or adjustment range. If you plan to reuse your own chain, compare the size of its end fitting with the opening at the top of the pendant."
+      },
+      {
+        "title": "Choose which piece draws attention",
+        "text": "With a wide embroidered dupatta border beside your face, try the pendant with small studs first. For an open neckline and hair pulled back, try the full matching set. Photograph both combinations in the same light so that the outfit, rather than the camera exposure, guides the choice."
       }
     ]
   },
@@ -101,8 +110,8 @@
     "Priority": "P1",
     "Query": "How to style zircon earrings with a dupatta",
     "Intent": "Learn",
-    "Title": "How to style zircon earrings with a dupatta | STELLARA",
-    "Description draft": "Choose the silhouette. Compare huggies and drops. Test movement. Explore The Amour Heart Huggies as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Title": "Choosing Zircon Earrings for a Dupatta | STELLARA",
+    "Description draft": "Compare studs, huggies and drops against your dupatta. Check the clasp, measure visible space and test your drape before choosing earrings.",
     "Proposed path": "/guides/earrings",
     "H1": "How to style zircon earrings with a dupatta",
     "H2 A": "Choose the silhouette",
@@ -113,22 +122,30 @@
     "Example": "The Amour Heart Huggies",
     "Product": "/products/the-amour-heart-huggies",
     "Words": "700–950",
-    "status": "draft",
+    "status": "published",
     "published": null,
     "modified": null,
-    "image": "/hero.png",
+    "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/886ae75ae4815847919c0592c514f0520030c80eb3db143c50a8a3010eaea5a9/640.webp",
     "related": [
-      "/guides/zircon",
-      "/guides/china-gold-jewellery"
+      "/guides/pendant-set",
+      "/guides/buying"
     ],
     "sections": [
       {
-        "title": "Choose the silhouette",
-        "text": "Fold your dupatta the way you normally wear it. Measure from the piercing to the first fold to estimate how much of a drop will show."
+        "title": "Start with the drape you actually wear",
+        "text": "Put on the dupatta with the hairstyle you plan to wear. Pin it as usual before you choose earrings. A border that sits behind the ear when you stand can slide forward when you sit. Take one photo looking ahead and another turned towards the shoulder. Compare where the border crosses the ear in both."
       },
       {
-        "title": "Test movement",
-        "text": "For close draping, check the clasp profile as well as the front. A small hoop and a stud sit differently even when the front is the same size."
+        "title": "Measure from the piercing",
+        "text": "Hold a ruler beside the ear. Measure from the piercing to the first fold of fabric, then ask the seller for the distance from the post to the bottom of the earring. For example, if you have 18 mm of space and the earring hangs 24 mm below the post, about 6 mm overlaps the fabric. A listing that gives only the total height can be misleading when the post sits halfway down the design."
+      },
+      {
+        "title": "Compare three shapes",
+        "text": "For a narrow gap, try a stud and check how wide the face is. A huggie curves around the lobe, so ask for its inside diameter and check where the hinge closes. If your dupatta sits well behind the ear, a drop has more room to move. With a beaded border, look at the back of the earring for projecting details that could catch a thread."
+      },
+      {
+        "title": "Try a movement check",
+        "text": "Use a pair you already own as a size reference. Turn your head, sit down and lift the dupatta once. If you find yourself freeing the earring each time, use the measurements of a shorter pair when you shop. For a head covering that fully conceals the ear, choose for comfort under the fabric."
       }
     ]
   },
@@ -425,34 +442,47 @@
     "Priority": "P2",
     "Query": "Buying artificial jewellery online in Pakistan",
     "Intent": "Compare",
-    "Title": "Buying artificial jewellery online in Pakistan | STELLARA",
-    "Description draft": "Inspect photos. Compare scale and contents. Calculate delivered cost. Explore Luminous Petal Suite as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Title": "Buying Artificial Jewellery Online in Pakistan | STELLARA",
+    "Description draft": "Use this Pakistan shopping checklist to compare jewellery dimensions, box contents, delivery charges and return conditions before placing an order.",
     "Proposed path": "/guides/buying",
     "H1": "Buying artificial jewellery online in Pakistan",
     "H2 A": "Inspect photos",
     "H3 A": "Compare scale and contents",
     "H2 B": "Calculate delivered cost",
     "H3 B": "Verify the defect window",
-    "Hub": "/",
+    "Hub": "/collections",
     "Example": "Luminous Petal Suite",
     "Product": "/products/luminous-petal-suite",
     "Words": "900–1200",
-    "status": "draft",
+    "status": "published",
     "published": null,
     "modified": null,
-    "image": "/hero.png",
+    "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/8cf79337fefc2dfa752272bdaa5a574cf7fa9b78641f46e4eedd9304dba3dbe0/640.webp",
     "related": [
-      "/guides/budget",
-      "/guides/china-gold-jewellery"
+      "/guides/china-gold-jewellery",
+      "/guides/pendant-set",
+      "/guides/earrings"
     ],
     "sections": [
       {
-        "title": "Inspect photos",
-        "text": "Compare the delivered price, which pieces are included and dimensions in the same units. Ask for a close-up if you cannot see the clasp."
+        "title": "Compare the same basket",
+        "text": "A pendant photographed with earrings may be sold on its own. Start a note with four columns for the item, included pieces, dimensions and delivered price. Compare a complete set with the cost of buying each missing piece separately. If you already have a chain, check whether its clasp will fit through the pendant loop."
       },
       {
-        "title": "Calculate delivered cost",
-        "text": "Check delivery from confirmation and read the return terms. Save your order number and inspect the jewellery when it arrives."
+        "title": "Ask for one useful photograph",
+        "text": "For earrings, ask for a side view next to a ruler so you can see the fastening and the drop. For a pendant, ask to see the loop at the top. For a ring, check the inside measurement against a ring that already fits. A close-up is useful for texture but tells you little about scale."
+      },
+      {
+        "title": "Check what a material label promises",
+        "text": "Ask the seller to describe the base, surface finish and stones separately. If the listing gives only a colour name, treat the material as unconfirmed. Keep a copy of any written specification that matters to your decision."
+      },
+      {
+        "title": "Work out the delivered price in rupees",
+        "text": "Suppose a pendant costs Rs. 1,900 and a separate chain costs Rs. 350. With a hypothetical Rs. 100 delivery charge you would pay Rs. 2,350. A Rs. 2,200 pendant with a chain and the same delivery charge costs Rs. 2,300. Confirm the current total at checkout before comparing the two offers."
+      },
+      {
+        "title": "Before opening a gift order",
+        "text": "Read the return window before ordering, especially if the gift will stay wrapped. Check the parcel promptly against the order details. At STELLARA, for an approved defective or incorrect item, the customer pays the return courier first and STELLARA reimburses that charge. Contact support before sending anything back."
       }
     ]
   },
