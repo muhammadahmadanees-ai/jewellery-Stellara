@@ -3,6 +3,10 @@
     "title": "Artificial Jewellery in Pakistan | STELLARA",
     "description": "Shop artificial jewellery online in Pakistan at STELLARA. Explore China Gold earrings, pendants with chains and matching sets for everyday wear and weddings."
   },
+  "/about": {
+    "title": "About STELLARA | Artificial Jewellery in Pakistan",
+    "description": "Learn about STELLARA jewellery, delivery across Pakistan and return conditions. Contact us by email, WhatsApp or Instagram."
+  },
   "/collections": {
     "title": "Zircon Jewellery in Pakistan | STELLARA Collections",
     "description": "Discover zircon jewellery in Pakistan. Compare studs and drops, explore pendants with chains and see which matching sets include a ring at STELLARA."
@@ -28,22 +32,27 @@
     "description": "Shop matching zircon pendant and earring sets in Pakistan. Compare floral and oval designs and see which STELLARA suites include a matching ring."
   },
   "/products/the-empress-rhombus-drops": {
+    "stone": "AAA-grade zircon",
     "title": "The Empress Rhombus Drops – Zircon Earrings | STELLARA",
     "description": "Shop The Empress Rhombus Drops at STELLARA Pakistan. Discover rhombus drops with a teardrop centre. Check the current price in PKR and delivery details."
   },
   "/products/the-silver-halo-studs": {
+    "stone": "AAA-grade zircon",
     "title": "The Silver Halo Studs – Zircon Earrings | STELLARA",
     "description": "Shop The Silver Halo Studs at STELLARA Pakistan. Discover round halo studs with a faceted centre. Check the current price in PKR and delivery details."
   },
   "/products/the-golden-halo-studs": {
+    "stone": "AAA-grade zircon",
     "title": "The Golden Halo Studs – Zircon Earrings | STELLARA",
     "description": "Shop The Golden Halo Studs at STELLARA Pakistan. Discover gold-tone circular halo studs. Check the current price in PKR and delivery details."
   },
   "/products/the-celestial-star-studs": {
+    "stone": "AAA-grade zircon",
     "title": "The Celestial Star Studs – Zircon Earrings | STELLARA",
     "description": "Shop The Celestial Star Studs at STELLARA Pakistan. Discover eight-point star stud earrings. Check the current price in PKR and delivery details."
   },
   "/products/the-papillon-charm-drops": {
+    "stone": "AAA-grade zircon",
     "title": "The Papillon Charm Drops – Zircon Earrings | STELLARA",
     "description": "Shop The Papillon Charm Drops at STELLARA Pakistan. Discover butterfly wing drop earrings. Check the current price in PKR and delivery details."
   },
@@ -52,46 +61,57 @@
     "description": "Shop The Regal Marquise Drops at STELLARA Pakistan. Discover textured marquise drops with a smooth cone. Check the current price in PKR and delivery details."
   },
   "/products/the-amour-heart-huggies": {
+    "stone": "AAA-grade zircon",
     "title": "The Amour Heart Huggies – Zircon Earrings | STELLARA",
     "description": "Shop The Amour Heart Huggies at STELLARA Pakistan. Discover heart huggie hoop earrings. Check the current price in PKR and delivery details."
   },
   "/products/the-sunburst-pendant": {
+    "stone": "AAA-grade zircon",
     "title": "The Sunburst Pendant – China Gold | STELLARA",
     "description": "Shop The Sunburst Pendant at STELLARA Pakistan. Discover vintage-style sunburst medallion with a chain. Check the current price in PKR and delivery details."
   },
   "/products/the-eternal-halo-pendant": {
+    "stone": "AAA-grade zircon",
     "title": "The Eternal Halo Pendant – China Gold | STELLARA",
     "description": "Shop The Eternal Halo Pendant at STELLARA Pakistan. Discover a round halo pendant with a chain. Check the current price in PKR and delivery details."
   },
   "/products/the-royal-teardrop-pendant": {
+    "stone": "AAA-grade zircon",
     "title": "The Royal Teardrop Pendant – China Gold | STELLARA",
     "description": "Shop The Royal Teardrop Pendant at STELLARA Pakistan. Discover teardrop statement pendant with a chain. Check the current price in PKR and delivery details."
   },
   "/products/the-radiant-sphere-pendant": {
+    "stone": "AAA-grade zircon",
     "title": "The Radiant Sphere Pendant – China Gold | STELLARA",
     "description": "Shop The Radiant Sphere Pendant at STELLARA Pakistan. Discover spherical orb pendant with a chain. Check the current price in PKR and delivery details."
   },
   "/products/the-princess-arch-pendant": {
+    "stone": "AAA-grade zircon",
     "title": "The Princess Arch Pendant – China Gold | STELLARA",
     "description": "Shop The Princess Arch Pendant at STELLARA Pakistan. Discover geometric arch pendant with a chain. Check the current price in PKR and delivery details."
   },
   "/products/crimson-solaris-suite": {
+    "stone": "AAA-grade zircon",
     "title": "Crimson Solaris Suite – Zircon Pendant Set | STELLARA",
     "description": "Shop Crimson Solaris Suite at STELLARA Pakistan. Discover crimson oval sunburst pendant and earrings. Check the current price in PKR and delivery details."
   },
   "/products/midnight-eclipse-suite": {
+    "stone": "AAA-grade zircon",
     "title": "Midnight Eclipse Suite – Zircon Pendant Set | STELLARA",
     "description": "Shop Midnight Eclipse Suite at STELLARA Pakistan. Discover black oval pendant, earrings and ring. Check the current price in PKR and delivery details."
   },
   "/products/cosmic-mesh-suite": {
+    "stone": "AAA-grade zircon",
     "title": "Cosmic Mesh Suite – Zircon Pendant Set | STELLARA",
     "description": "Shop Cosmic Mesh Suite at STELLARA Pakistan. Discover round lattice pendant and earrings. Check the current price in PKR and delivery details."
   },
   "/products/golden-solstice-suite": {
+    "stone": "AAA-grade zircon",
     "title": "Golden Solstice Suite – Zircon Pendant Set | STELLARA",
     "description": "Shop Golden Solstice Suite at STELLARA Pakistan. Discover amber-tone oval pendant, earrings and ring. Check the current price in PKR and delivery details."
   },
   "/products/luminous-petal-suite": {
+    "stone": "AAA-grade zircon",
     "title": "Luminous Petal Suite – Zircon Pendant Set | STELLARA",
     "description": "Shop Luminous Petal Suite at STELLARA Pakistan. Discover white floral medallion and earrings. Check the current price in PKR and delivery details."
   },
