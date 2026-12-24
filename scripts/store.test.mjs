@@ -98,3 +98,12 @@ test('published guide links and images resolve to the verified catalogue',()=>{
     assert.ok(guide['Description draft'].endsWith('.'));
   }
 });
+
+test('collection copy trims pasted quotes and preserves internal punctuation', async () => {
+  const {cleanCollectionDescription: clean} = await import('../src/lib/collectionDescription.js');
+  assert.equal(clean('  “  Studs  and\n drops. ”  '), 'Studs and drops.');
+  assert.equal(clean('"A matching set.'), 'A matching set.');
+  assert.equal(clean('  "A "halo" design." '), 'A "halo" design.');
+  assert.equal(clean("A jeweller’s choice."), "A jeweller’s choice.");
+  assert.equal(clean(null), '');
+});

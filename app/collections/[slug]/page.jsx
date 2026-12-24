@@ -25,12 +25,25 @@ export function generateStaticParams() {
   return [];
 }
 
+function collectionMetadata(collection) {
+  // Keep the full copy on the page. Use complete sentences in search and social snippets.
+  const sentences = collection.desc.match(/[^.!?]+[.!?]+(?=\s|$)/gu) || [];
+  let summary = '';
+  for (const sentence of sentences) {
+    const next = (summary + sentence).trim();
+    if (summary.length >= 60 && next.length > 160) break;
+    summary = next;
+  }
+  if (!summary && collection.desc) summary = collection.desc + '.';
+  return metadataFor('/collections/' + collection.slug, collection.name, collection.img || undefined, summary);
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const collection = await getCollectionBySlug(slug);
 
   if (!collection) notFound();
-  return metadataFor('/collections/' + collection.slug, collection.name, collection.img || undefined);
+  return collectionMetadata(collection);
 }
 
 export default async function CollectionDetailPage({ params }) {
@@ -56,6 +69,7 @@ export default async function CollectionDetailPage({ params }) {
     { name: collection.name, url: canonicalUrl },
   ];
 
+  const metadata = collectionMetadata(collection);
   const pageJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -67,7 +81,7 @@ export default async function CollectionDetailPage({ params }) {
       },
       getWebPageSchema({
         breadcrumbs,
-        ...metadataFor('/collections/' + collection.slug, collection.name),
+        ...metadata,
         url: canonicalUrl,
         type: 'CollectionPage',
         primaryImage: collection.img || null,
@@ -149,7 +163,7 @@ export default async function CollectionDetailPage({ params }) {
                   margin: 0,
                 }}
               >
-                {metadataFor('/collections/' + collection.slug, collection.name).description}
+                {collection.desc || metadata.description}
               </p>
               <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#888', fontWeight: '500' }}>
                 Showing {products.length} design{products.length !== 1 ? 's' : ''}

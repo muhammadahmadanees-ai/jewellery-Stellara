@@ -16,6 +16,7 @@ const Footer = () => {
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/guides/china-gold-jewellery">China Gold jewellery guide</Link>
+          <Link href="/guides/care">Jewellery care guide</Link>
           <Link href="/guides/buying">Jewellery buying guide</Link>
           <Link href="/guides/earrings">Earring guide</Link>
           <Link href="/guides/pendant-set">Pendant set guide</Link>

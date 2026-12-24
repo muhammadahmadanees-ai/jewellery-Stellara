@@ -1,3 +1,4 @@
+import guides from '../src/lib/guides.json' with {type:'json'};
 import {faqs} from '../src/lib/faq.js';
 import {writeFileSync} from 'node:fs';
 import {origin, metadataFor} from '../src/lib/seo.js';
@@ -13,6 +14,7 @@ const xml = await (await get('/sitemap.xml')).text();
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 check(urls.length === new Set(urls).size, 'duplicate sitemap entries');
 check(urls.includes(origin+'/about'), 'About page absent from sitemap');
+check(urls.includes(origin+'/guides/care'), 'Care guide absent from sitemap');
 for (const path in pages) check(urls.includes(origin+path), 'missing '+path);
 const robots = await (await get('/robots.txt')).text();
 check(robots.includes(origin+'/sitemap.xml') && !/Disallow: \/(admin|checkout)/.test(robots),'robots');
@@ -20,7 +22,7 @@ for (const url of urls) {
   const path = new URL(url).pathname;
   const r = await get(path);
   const html = await r.text();
-  const attr = (tag, key) => tag?.match(new RegExp(key+'="([^"]*)"'))?.[1]?.replaceAll('&amp;', '&').replaceAll('&#x27;',"'");
+  const attr = (tag, key) => tag?.match(new RegExp(key+'="([^"]*)"'))?.[1]?.replaceAll('&amp;', '&').replaceAll('&#x27;',"'").replaceAll('&quot;', '"');
   const title = html.match(/<title>(.*?)<\/title>/)?.[1]?.replaceAll('&amp;', '&');
   const meta = key => attr(html.match(new RegExp('<meta (?:name|property)="'+key+'"[^>]*>'))?.[0],'content');
   const canonical = attr(html.match(/<link rel="canonical"[^>]*>/)?.[0],'href');
@@ -62,7 +64,30 @@ for (const url of urls) {
   if (path.startsWith('/products/') || path.startsWith('/collections')) {
     test(page?.name === title && page?.description === description, 'metadata parity');
   }
+  if (path.startsWith('/guides/')) {
+    const guide = guides.find(g => g['Proposed path'] === path);
+    const article = graph.find(node => node['@type'] === 'Article');
+    test(guide && article, 'guide article');
+    for (const [field, key] of [['published','datePublished'],['modified','dateModified']]) {
+      const date = guide?.[field];
+      test(article?.[key] === (date || undefined), key);
+      if (date) test(main.includes('<time dateTime="'+date+'">'+date+'</time>') ||
+        main.includes('<time datetime="'+date+'">'+date+'</time>'), 'visible '+key);
+    }
+    if (path === '/guides/care') {
+      test(title === 'How to Care for Artificial Jewellery | STELLARA', 'care title');
+      const words = main.match(/<p>(.*?)<\/p>/)?.[1].trim().split(/\s+/).length;
+      test(words >= 40 && words <= 60, 'care opening length');
+      for (const slug of ['zircon-earrings','zircon-pendants','zircon-pendant-set']) {
+        test(main.includes('href="/collections/'+slug+'"'), 'missing '+slug);
+      }
+    }
+  }
   if(path.startsWith('/collections/')){
+    const copy = main.match(/<\/h1>\s*<p[^>]*>([^]*?)<\/p>/)?.[1]
+      ?.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
+    test(copy && copy === copy.trim() && !/^["“]|["”]$/u.test(copy), 'clean collection copy');
+    test(copy?.startsWith(description?.replace(/[.!?]$/, '')), 'visible collection description');
     const list=graph.find(x=>x['@type']==='ItemList');
     test(list?.itemListElement.map(x=>x.url).join()===links.filter(l=>l.startsWith('/products/')).map(l=>origin+l).join(),'item order');
   }
@@ -90,7 +115,7 @@ for(const path of ['/admin','/checkout']){
   const r=await get(path), html=await r.text();
   check(r.status===200 && /name="robots" content="noindex/.test(html) && !html.includes('rel="canonical"'),path);
 }
-for(const path of ['/product/no-such-stellara-item','/products/no-such-stellara-item','/guides/care']) check((await get(path)).status===404,'404 '+path);
+for(const path of ['/product/no-such-stellara-item','/products/no-such-stellara-item','/guides/storage']) check((await get(path)).status===404,'404 '+path);
 for(const [stock,expected] of [[null,undefined],[0,'OutOfStock'],[1,'InStock']]){
   const offer=getProductSchema({name:'Test',slug:'test',price:100,stock}).offers;
   check(offer.availability?.split('/').pop()===expected,'stock '+stock);
