@@ -6,16 +6,19 @@ const Footer = () => {
       <div className="container footer-content">
         <div className="footer-brand">
           <Link href="/" style={{ textDecoration: 'none', color: 'inherit' }}>
-            <h3 style={{ fontFamily: 'var(--font-serif)', color: 'var(--brand-gold)' }}>Stellara Jewellery</h3>
+            <h3 id="footer-brand" style={{ fontFamily: 'var(--font-serif)', color: 'var(--brand-gold)' }}>Stellara Jewellery</h3>
           </Link>
           <p>&copy; {new Date().getFullYear()} Stellara Jewellery. All rights reserved.</p>
         </div>
         <div className="footer-links">
           <Link href="/collections">Zircon jewellery collections</Link>
+          <Link href="/about">About</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/guides/china-gold-jewellery">China Gold jewellery guide</Link>
           <Link href="/guides/buying">Jewellery buying guide</Link>
+          <Link href="/guides/earrings">Earring guide</Link>
+          <Link href="/guides/pendant-set">Pendant set guide</Link>
           <Link href="/shipping-policy">Shipping</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/refund-policy">Refund Policy</Link>

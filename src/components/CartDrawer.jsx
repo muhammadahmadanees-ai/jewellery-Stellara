@@ -39,7 +39,7 @@ const CartDrawer = () => {
       {/* Drawer */}
       <div ref={panel} inert={!isCartOpen} role="dialog" aria-modal="true" aria-label="Shopping cart" className={`cart-drawer ${isCartOpen ? 'open' : ''}`}>
         <div className="cart-drawer-header">
-          <h3>Your Cart ({cartCount})</h3>
+          <h3 id="cart-heading">Your Cart ({cartCount})</h3>
           <button aria-label="Close cart" className="cart-close-btn" onClick={() => setIsCartOpen(false)}>&times;</button>
         </div>
 

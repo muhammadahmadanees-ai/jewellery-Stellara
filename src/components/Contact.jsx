@@ -63,7 +63,7 @@ const Contact = ({ standalone = false }) => {
     <section id="contact" className="section">
       <div className="container contact-container">
         <div className="contact-info">
-          <Heading>Contact Us</Heading>
+          <Heading id="contact-us">Contact Us</Heading>
           <ul className="contact-details">
             <li><strong>Email:</strong> jewellerystellara@gmail.com</li>
             <li><strong>Phone:</strong> 03164934759</li>

@@ -1,18 +1,47 @@
 import Link from 'next/link';
-import { deliveryPKR } from '../lib/shipping';
 
-export default function JewelleryShoppingGuide() {
+const collections = [
+  ['zircon-earrings', 'Zircon earrings', 'Studs, huggies and drops', 'A pair of earrings'],
+  ['zircon-pendants', 'Zircon pendants', 'Halo, teardrop and geometric designs', 'A pendant with a chain'],
+  ['zircon-pendant-set', 'Zircon pendant sets', 'Matching designs', 'Pendant and earrings. Some sets include a ring; check the listing.'],
+];
+
+function startingPrice(products, slug) {
+  const prices = products.filter(p => p.collectionSlug === slug)
+    .map(p => p.discountPrice || p.price).filter(price => price > 0 && Number.isFinite(price));
+  return prices.length ? 'Rs. ' + Math.min(...prices).toLocaleString('en-PK') : 'See collection';
+}
+
+export default function JewelleryShoppingGuide({ products }) {
   return (
-    <section aria-labelledby="shopping-guide-heading" className="container" style={{ paddingBlock: '3rem', lineHeight: 1.7, color: '#444' }}>
-      <h2 id="shopping-guide-heading" style={{ fontFamily: 'var(--font-serif)', color: '#1a1a1c', marginBottom: '1rem' }}>Find artificial jewellery for your style and occasion</h2>
-      <p>Shopping for a family gathering, a wedding or everyday wear? Start with the pieces you need rather than buying a full set. Compare the photos, colour options, box contents and current price on each product page.</p>
-      <ul style={{ paddingInlineStart: '1.4rem', marginBlock: '1rem', display: 'grid', gap: '0.6rem' }}>
-        <li><Link href="/collections/zircon-earrings">Zircon earrings</Link> — browse studs, huggies and drops to suit your hairstyle and neckline.</li>
-        <li><Link href="/collections/zircon-pendants">Zircon pendants with chains</Link> — compare halo and teardrop shapes or a geometric design.</li>
-        <li><Link href="/collections/zircon-pendant-set">Zircon jewellery sets</Link> — find matching pendants and earrings, checking the individual listing for any included ring.</li>
-      </ul>
-      <p>Prices are listed in Pakistani rupees. Standard delivery is Rs. {deliveryPKR} per order across Pakistan, with an estimated 4–5 working days after confirmation. See our <Link href="/shipping-policy">shipping details</Link> and <Link href="/refund-policy">return conditions</Link> before ordering.</p>
-      <p style={{ marginTop: '0.8rem' }}>Explore <Link href="/collections">all zircon jewellery collections</Link>, or read our <Link href="/guides/buying">guide to buying artificial jewellery online in Pakistan</Link> and <Link href="/guides/china-gold-jewellery">China Gold jewellery guide</Link> to compare materials and finishes.</p>
+    <section className="container shopping-guide" aria-labelledby="shopping-guide-heading">
+      <h2 id="china-gold">What is China Gold jewellery?</h2>
+      <p>China Gold is the name STELLARA uses for artificial jewellery with a gold look. It is not solid gold. The name alone does not tell you the base metal or finish, so ask about the exact piece before you buy.</p>
+      <h2 id="shopping-guide-heading">Which artificial jewellery should you choose?</h2>
+      <div style={{ overflowX: 'auto' }} role="region" aria-label="Collection comparison" tabIndex={0}>
+        <table>
+          <caption>Compare STELLARA collections and starting prices in Pakistani rupees</caption>
+          <thead><tr>
+            <th scope="col">Collection</th><th scope="col">Styles</th>
+            <th scope="col">What's included</th><th scope="col">Starting price</th>
+          </tr></thead>
+          <tbody>{collections.map(([slug, name, styles, contents]) => (
+            <tr key={slug}>
+              <th scope="row"><Link href={'/collections/' + slug}>{name}</Link></th>
+              <td>{styles}</td><td>{contents}</td><td>{startingPrice(products, slug)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p>Explore <Link href="/collections">all collections</Link> or read our <Link href="/guides/buying">buying guide</Link> and <Link href="/guides/china-gold-jewellery">China Gold guide</Link>.</p>
+      <h2 id="how-to-order">How do I order from STELLARA?</h2>
+      <ol style={{ paddingInlineStart: '1.4rem' }}>
+        <li>Choose a piece, select any options and add it to your cart.</li>
+        <li>Open checkout, enter your contact and delivery details and review the total.</li>
+        <li>Only when secure checkout is available, pay in advance via SadaPay or bank transfer using the details shown.</li>
+        <li>Upload your payment receipt, select Place Order and keep your order number.</li>
+      </ol>
+      <p>Check the <Link href="/shipping-policy">shipping details</Link> and <Link href="/refund-policy">return conditions</Link> before ordering.</p>
     </section>
   );
 }

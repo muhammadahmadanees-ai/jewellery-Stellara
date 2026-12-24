@@ -25,6 +25,7 @@ export default async function CollectionsPage() {
     '@context': 'https://schema.org',
     '@graph': [
       getWebPageSchema({
+        breadcrumbs,
         title: metadata.title,
         description: metadata.description,
         url: `${SITE_URL}/collections`,
@@ -42,7 +43,7 @@ export default async function CollectionsPage() {
       />
       <Navbar />
 
-      <main style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '80px' }}>
+      <main id="main-content" tabIndex={-1} style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '80px' }}>
         <div className="container">
           {/* Visual Breadcrumb Trail */}
           <nav aria-label="Breadcrumb" style={{ marginBottom: '2rem' }}>

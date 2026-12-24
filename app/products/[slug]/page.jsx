@@ -60,8 +60,8 @@ export default async function ProductDetailPage({ params }) {
     '@graph': [
       getProductSchema(product),
       getWebPageSchema({
-        title: `${product.name} | Stellara Jewellery`,
-        description: product.desc,
+        breadcrumbs,
+        ...metadataFor('/products/' + product.slug, product.name),
         url: canonicalUrl,
         type: 'ItemPage',
         primaryImage: product.defaultImg || null,
@@ -78,7 +78,7 @@ export default async function ProductDetailPage({ params }) {
       />
       <Navbar />
 
-      <main style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '80px' }}>
+      <main id="main-content" tabIndex={-1} style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '80px' }}>
         <div className="container">
           {/* Visual Breadcrumb Trail */}
           <nav aria-label="Breadcrumb" style={{ marginBottom: '2rem' }}>

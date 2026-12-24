@@ -1,3 +1,4 @@
+import pages from './catalogue.json' with { type: 'json' };
 import { cache } from 'react';
 import { faqs } from './faq.js';
 import { deliveryPKR } from './shipping.js';
@@ -122,6 +123,7 @@ export const getProducts = cache(async function getProducts(collectionId = null,
       return {
         id: prod.id,
         slug,
+        stone: pages['/products/' + slug]?.stone,
         collectionId: prod.collection_id,
         collectionName: colName,
         collectionSlug: colSlug,
@@ -190,6 +192,9 @@ export function getOrganizationSchema() {
     '@id': `${SITE_URL}/#organization`,
     name: 'Stellara',
     alternateName: 'Stellara Jewellery',
+    foundingDate: '2026',
+    founder: { '@type': 'Person', name: 'Muhammad Ahmad Anees' },
+    areaServed: 'PK',
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -252,6 +257,7 @@ export function getBreadcrumbSchema(items) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': items.at(-1).url + '#breadcrumb',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -307,6 +313,14 @@ export function getProductSchema(product) {
     ];
   }
 
+  if (product.stone) {
+    schema.material = product.stone;
+    schema.additionalProperty = [
+      ...(schema.additionalProperty || []),
+      { '@type': 'PropertyValue', name: 'Stone', value: product.stone },
+    ];
+  }
+
   schema.offers = {
     '@type': 'Offer',
     url: productUrl,
@@ -329,12 +343,16 @@ export function getProductSchema(product) {
 /**
  * §3.7 WebPage Schema
  */
-export function getWebPageSchema({ title, description, url, type = 'WebPage', primaryImage = null }) {
+export function getWebPageSchema({ title, description, url, type = 'WebPage', primaryImage = null, breadcrumbs }) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': type,
     '@id': `${url}#${type.toLowerCase()}`,
-    url: url,
+    url,
+    inLanguage: 'en-PK',
+    author: { '@id': SITE_URL + '/#organization' },
+    publisher: { '@id': SITE_URL + '/#organization' },
+    breadcrumb: breadcrumbs ? { '@id': url + '#breadcrumb' } : undefined,
     name: title,
     description: description,
     isPartOf: {
@@ -349,8 +367,6 @@ export function getWebPageSchema({ title, description, url, type = 'WebPage', pr
     schema.primaryImageOfPage = {
       '@type': 'ImageObject',
       url: primaryImage,
-      width: 1200,
-      height: 630,
     };
   }
 

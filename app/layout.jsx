@@ -1,7 +1,10 @@
+import { Outfit } from 'next/font/google';
 import './globals.css';
 import './storefront.css';
 import { CartProvider } from '../src/components/CartContext';
 import { getOrganizationSchema, getWebSiteSchema } from '../src/lib/data';
+
+const outfit = Outfit({ subsets: ['latin'], display: 'swap', variable: '--font-outfit' });
 
 export const metadata = {
   metadataBase: new URL('https://www.jewellerystellara.com'),
@@ -34,15 +37,11 @@ const siteJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-PK">
+    <html lang="en-PK" className={outfit.variable}>
       <head>
         <link rel="icon" type="image/png" sizes="96x96" href="/stellara-icon/96" />
         <link rel="apple-touch-icon" sizes="180x180" href="/stellara-icon/180" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-        <link href="https://fonts.cdnfonts.com/css/blanka" rel="stylesheet" />
         {/* Sitewide JSON-LD Structured Data */}
         <script
           type="application/ld+json"
@@ -50,6 +49,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
+        <a className="skip-content" href="#main-content">Skip to content</a>
         <CartProvider>
           {children}
         </CartProvider>
