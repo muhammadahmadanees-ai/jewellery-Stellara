@@ -166,8 +166,8 @@ const CheckoutPage = () => {
     const firstName = orderInfo.name.split(' ')[0];
 
     return (
-      <div style={{
-        minHeight: '100vh', background: '#f5f5f5', fontFamily: "'Outfit', sans-serif",
+      <main id="main-content" tabIndex={-1} style={{
+        minHeight: '100vh', background: '#f5f5f5', fontFamily: "var(--font-primary)",
         paddingTop: '0', paddingBottom: '60px'
       }}>
         {/* Top Banner */}
@@ -463,13 +463,13 @@ const CheckoutPage = () => {
             }
           }
         `}</style>
-      </div>
+      </main>
     );
   }
 
   return (
-    <div role="main" style={{
-      minHeight: '100vh', background: '#fafafc', fontFamily: "'Outfit', sans-serif",
+    <main id="main-content" tabIndex={-1} style={{
+      minHeight: '100vh', background: '#fafafc', fontFamily: "var(--font-primary)",
       paddingTop: '40px', paddingBottom: '60px'
     }}>
       <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px' }}>
@@ -858,7 +858,7 @@ const CheckoutPage = () => {
           }
         }
       `}</style>
-    </div>
+    </main>
   );
 };
 
