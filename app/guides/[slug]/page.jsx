@@ -1,3 +1,4 @@
+import { slugify } from '../../../src/lib/slug';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -27,23 +28,31 @@ export async function generateMetadata({ params }) {
   return meta;
 }
 
+const chinaTopics = [
+  'Shop China Gold jewellery in Pakistan',
+  'How does it compare with solid gold?',
+  'Choosing a piece for your outfit',
+  'What to expect from the finish',
+  'Common questions',
+];
+
 function ChinaGold() {
   return <>
     <p>At STELLARA, China Gold describes artificial jewellery with a gold look. The name alone tells you neither the base metal nor how the surface was finished. If either matters to you, ask about the exact piece before buying.</p>
-    <h2>Shop China Gold jewellery in Pakistan</h2>
+    <h2 id={slugify(chinaTopics[0])}>{chinaTopics[0]}</h2>
     <p>To compare designs, browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants with chains</Link> and <Link href="/collections/zircon-pendant-set">matching pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
-    <h2>How does it compare with solid gold?</h2>
+    <h2 id={slugify(chinaTopics[1])}>{chinaTopics[1]}</h2>
     <p>A solid gold purchase usually starts with questions about karat and weight. Here you are choosing a design to wear. A gold colour in a photo tells you nothing about gold content or resale value.</p>
     <p>When comparing China Gold with other artificial jewellery, look past the label. Ask what touches your skin, whether the posts and backs use the same material and what care the finish needs. A stone description such as zircon describes a different part of the piece.</p>
-    <h2>Choosing a piece for your outfit</h2>
+    <h2 id={slugify(chinaTopics[2])}>{chinaTopics[2]}</h2>
     <p>Start with what you already wear. Compare a favourite pair with <Link href="/products/the-silver-halo-studs">the Silver Halo Studs</Link> by asking for the diameter in millimetres. For more movement, browse <Link href="/collections/zircon-earrings">drop earrings</Link> and check their length against your collar.</p>
     <p>For a pendant, measure a chain that sits comfortably above your neckline. Compare it with the chain supplied with <Link href="/collections/zircon-pendants">a single pendant</Link>. If you want matching earrings, open the <Link href="/collections/zircon-pendant-set">pendant sets</Link> and check the listed pieces. Ring inclusion varies by design.</p>
-    <h2>What to expect from the finish</h2>
+    <h2 id={slugify(chinaTopics[3])}>{chinaTopics[3]}</h2>
     <p>You can try a different shape or colour without buying solid gold. The trade-off is that a surface finish can change with wear. Apply perfume before putting on jewellery, wipe each piece with a dry soft cloth and store it separately away from moisture.</p>
-    <h2>Common questions</h2>
-    <h3>Can I wear it in the shower?</h3>
+    <h2 id={slugify(chinaTopics[4])}>{chinaTopics[4]}</h2>
+    <h3 id="can-i-wear-it-in-the-shower">Can I wear it in the shower?</h3>
     <p>Take it off before showering. The China Gold label does not guarantee water resistance.</p>
-    <h3>How can I compare the total cost?</h3>
+    <h3 id="how-can-i-compare-the-total-cost">How can I compare the total cost?</h3>
     <p>Add the <Link href="/shipping-policy">delivery charge</Link> to the listed price. Compare a set with the total for the individual pieces you actually want. Check sizing first because <Link href="/refund-policy">return eligibility depends on the issue</Link>.</p>
   </>;
 }
@@ -51,18 +60,25 @@ function ChinaGold() {
 export default async function Page({ params }) {
   const g = findGuide((await params).slug);
   if (!g) notFound();
+  const topics = g['Proposed path'] === '/guides/china-gold-jewellery' ? chinaTopics : g.sections.map(s => s.title);
   return <ReadingPage path={g['Proposed path']} title={g.H1} article={{
     headline: g.H1, image: new URL(g.image, origin).href,
     datePublished: g.published || undefined, dateModified: g.modified || undefined,
-    author: { '@type':'Organization', name:'STELLARA' },
+    description: (await generateMetadata({ params })).description,
   }}>
     {g.status === 'published' && <figure style={{margin:'20px 0'}}>
       <Link href={g.Product}><Image unoptimized src={g.image} alt={g.Example} width={640} height={640} style={{width:'100%',maxWidth:420,height:'auto'}} /></Link>
       <figcaption>{g.Example}</figcaption>
     </figure>}
-    {g.published && <time dateTime={g.published}>{g.published}</time>}
+    {g.published && <p>Published <time dateTime={g.published}>{g.published}</time></p>}
+    {g.modified && <p>Updated <time dateTime={g.modified}>{g.modified}</time></p>}
+    {topics.length >= 4 && <nav aria-label="In this guide" style={{ marginBlock: 20 }}>
+      <strong>In this guide</strong>
+      <ul style={{ paddingLeft: 20 }}>{topics.map(topic =>
+        <li key={topic}><a href={'#' + slugify(topic)}>{topic}</a></li>)}</ul>
+    </nav>}
     {g['Proposed path'] === '/guides/china-gold-jewellery' ? <ChinaGold /> :
-      g.sections.map(s => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}
+      g.sections.map(s => <section key={s.title}><h2 id={slugify(s.title)}>{s.title}</h2><p>{s.text}</p></section>)}
     <p><Link href={g.Hub}>Explore the collection</Link> · <Link href={g.Product}>{g.Example}</Link></p>
     <p><Link href="/shipping-policy">Delivery charges</Link> · <Link href="/refund-policy">Return conditions</Link> · <Link href="/contact">Ask about measurements</Link></p>
     {visible.filter(other => g.related.includes(other['Proposed path'])).map(other =>
