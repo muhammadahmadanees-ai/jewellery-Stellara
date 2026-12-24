@@ -70,13 +70,13 @@ export default async function CollectionsPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px,100%), 1fr))',
               gap: '2rem',
             }}
           >
             {collections.map((col) => (
               <Link
-                key={col.id}
+                className="rg-collection" key={col.id}
                 href={`/collections/${col.slug}`}
                 style={{
                   textDecoration: 'none',

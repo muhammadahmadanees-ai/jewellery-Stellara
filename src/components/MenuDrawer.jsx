@@ -323,6 +323,11 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
           <div className="drawer-section">
             <h4 className="drawer-section-title">Navigation</h4>
             <ul className="drawer-nav-list">
+              <li><Link href="/shop" onClick={onClose}>Shop all jewellery</Link></li>
+              <li><Link href="/shop?saved=1" onClick={onClose}>Saved pieces</Link></li>
+              <li><Link href="/shop?compare=1" onClick={onClose}>Compare pieces</Link></li>
+              <li><Link href="/#box" onClick={onClose}>My jewellery box</Link></li>
+              <li><Link href="/#guides" onClick={onClose}>Guides</Link></li>
               <li>
                 <Link href="/" onClick={() => onClose()}>
                   <i className="fas fa-home section-link-icon"></i> Home

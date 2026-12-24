@@ -1,5 +1,6 @@
 "use client";
 import StoreImage from './StoreImage';
+import {BoxButton} from './GardenBox';
 import SavePiece from './SavePiece';
 import {useSaved} from '../lib/saved';
 import {track} from '../lib/analytics';
@@ -10,7 +11,7 @@ import { useCart } from './cartStore';
 import { getColorHex, isLightColor } from './imageHelper';
 import { slugify } from '../lib/slug';
 
-export default function CollectionProductsGrid({ products = [] }) {
+export default function CollectionProductsGrid({ products = [], savedOnly=false }) {
   const router = useRouter();
   const seen = useRef(null);
   useEffect(()=>{
@@ -24,7 +25,7 @@ export default function CollectionProductsGrid({ products = [] }) {
 
   const [sort,setSort] = useState('');
   const [available,setAvailable] = useState(false);
-  const [favourites,setFavourites] = useState(false);
+  const [favourites,setFavourites] = useState(savedOnly);
   const [preview,setPreview] = useState(null);
   const saved = useSaved();
   const shown = products.filter(p=>(!available || p.stock>0) && (!favourites || saved.includes(p.id)));
@@ -116,7 +117,7 @@ export default function CollectionProductsGrid({ products = [] }) {
               cursor: 'pointer',
             }}
           >
-            <div className="piece-actions"><SavePiece id={prod.id}/><button className="save-piece" onClick={()=>setPreview(prod)}>Quick view</button></div>
+            <div className="piece-actions"><SavePiece id={prod.id}/><BoxButton id={prod.id}/><button className="save-piece" onClick={()=>setPreview(prod)}>Quick view</button></div>
             {prod.stock === 0 && (
               <div
                 style={{
@@ -220,7 +221,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                     display: 'inline-block',
                     transition: 'color 0.2s ease',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#8B1A1A')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#a53c58')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'inherit')}
                 >
                   {prod.name}{prod.slug === 'the-regal-marquise-drops' && ' · Stone-free'}
@@ -273,7 +274,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                           backgroundColor: hex,
                           display: 'inline-block',
                           cursor: 'pointer',
-                          border: isSelected ? '1.5px solid #8B1A1A' : isLightColor(color) ? '1px solid #ccc' : 'none',
+                          border: isSelected ? '1.5px solid #a53c58' : isLightColor(color) ? '1px solid #ccc' : 'none',
                           boxShadow: isSelected ? '0 0 3px rgba(139,26,26,0.5)' : 'none',
                           transform: isSelected ? 'scale(1.2)' : 'scale(1)',
                           transition: 'all 0.15s ease',
@@ -292,7 +293,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                     <span style={{ textDecoration: 'line-through', color: '#999', fontSize: '0.85rem' }}>
                       Rs. {prod.price.toLocaleString()}
                     </span>
-                    <span style={{ fontWeight: '700', color: '#8B1A1A', fontSize: '1.05rem' }}>
+                    <span style={{ fontWeight: '700', color: '#a53c58', fontSize: '1.05rem' }}>
                       Rs. {prod.discountPrice.toLocaleString()}
                     </span>
                     <span
@@ -310,7 +311,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                     </span>
                   </>
                 ) : (
-                  <span style={{ fontWeight: '700', color: '#8B1A1A', fontSize: '1.05rem' }}>
+                  <span style={{ fontWeight: '700', color: '#a53c58', fontSize: '1.05rem' }}>
                     Rs. {effectivePrice.toLocaleString()}
                   </span>
                 )}
@@ -334,7 +335,7 @@ export default function CollectionProductsGrid({ products = [] }) {
                   disabled={prod.stock === 0}
                   style={{
                     marginLeft: 'auto',
-                    background: prod.stock === 0 ? '#e5e7eb' : addedIds[prod.id] ? '#16a34a' : '#1a1a1a',
+                    background: prod.stock === 0 ? '#e5e7eb' : addedIds[prod.id] ? '#16a34a' : '#a53c58',
                     color: prod.stock === 0 ? '#999' : '#fff',
                     border: 'none',
                     borderRadius: '4px',

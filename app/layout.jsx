@@ -1,6 +1,7 @@
 import { Outfit } from 'next/font/google';
 import './globals.css';
 import './storefront.css';
+import './garden.css';
 import { CartProvider } from '../src/components/CartContext';
 import { getOrganizationSchema, getWebSiteSchema } from '../src/lib/data';
 

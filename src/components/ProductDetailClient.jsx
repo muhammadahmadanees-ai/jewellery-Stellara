@@ -2,6 +2,7 @@
 import {returnCourier} from '../lib/faq';
 import StoreImage from './StoreImage';
 import {track} from '../lib/analytics';
+import {BoxButton} from './GardenBox';
 import SavePiece from './SavePiece';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
@@ -114,7 +115,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%,320px), 1fr))',
           gap: '3rem',
           alignItems: 'start',
           marginBottom: '4rem',
@@ -210,7 +211,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                       height: '70px',
                       borderRadius: '8px',
                       overflow: 'hidden',
-                      border: isCurrent ? '2px solid #8B1A1A' : '1px solid #e5e5e5',
+                      border: isCurrent ? '2px solid #a53c58' : '1px solid #e5e5e5',
                       padding: '4px',
                       background: '#fff',
                       cursor: 'pointer',
@@ -241,7 +242,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                     fontSize: '0.8rem',
                     letterSpacing: '2px',
                     textTransform: 'uppercase',
-                    color: '#8B1A1A',
+                    color: '#a53c58',
                     fontWeight: '700',
                     textDecoration: 'none',
                   }}
@@ -278,7 +279,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               {product.name}
             </h1>
 
-            <SavePiece id={product.id} />
+            <SavePiece id={product.id} /> <BoxButton id={product.id}/>
             {/* Price section */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               {hasDiscount ? (
@@ -286,7 +287,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   <span style={{ textDecoration: 'line-through', color: '#656565', fontSize: '1.2rem' }}>
                     Rs. {product.price.toLocaleString()}
                   </span>
-                  <span style={{ fontWeight: '700', color: '#8B1A1A', fontSize: '1.8rem' }}>
+                  <span style={{ fontWeight: '700', color: '#a53c58', fontSize: '1.8rem' }}>
                     Rs. {product.discountPrice.toLocaleString()}
                   </span>
                   <span
@@ -304,7 +305,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   </span>
                 </>
               ) : (
-                <span style={{ fontWeight: '700', color: '#8B1A1A', fontSize: '1.8rem' }}>
+                <span style={{ fontWeight: '700', color: '#a53c58', fontSize: '1.8rem' }}>
                   Rs. {effectivePrice.toLocaleString()}
                 </span>
               )}
@@ -336,7 +337,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
           {product.colors && Object.keys(product.colors).length > 0 && (
             <div>
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', marginBottom: '0.5rem' }}>
-                Color: <span style={{ color: '#8B1A1A' }}>{selectedColor || 'Select a color'}</span>
+                Color: <span style={{ color: '#a53c58' }}>{selectedColor || 'Select a color'}</span>
               </label>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 {Object.keys(product.colors).map((colorName) => {
@@ -354,7 +355,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                         gap: '6px',
                         padding: '6px 12px',
                         borderRadius: '20px',
-                        border: isSelected ? '2px solid #8B1A1A' : '1px solid #d1d5db',
+                        border: isSelected ? '2px solid #a53c58' : '1px solid #d1d5db',
                         background: isSelected ? '#faf4f4' : '#fff',
                         cursor: 'pointer',
                         fontWeight: isSelected ? '700' : '500',
@@ -382,7 +383,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
           {product.showSizes && parsedSizes.length > 0 && (
             <div>
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', marginBottom: '0.5rem' }}>
-                Size: <span style={{ color: '#8B1A1A' }}>{selectedSize || 'Select a size'}</span>
+                Size: <span style={{ color: '#a53c58' }}>{selectedSize || 'Select a size'}</span>
               </label>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {parsedSizes.map((size) => {
@@ -395,8 +396,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                       style={{
                         padding: '8px 16px',
                         borderRadius: '8px',
-                        border: isSelected ? '2px solid #8B1A1A' : '1px solid #d1d5db',
-                        background: isSelected ? '#8B1A1A' : '#fff',
+                        border: isSelected ? '2px solid #a53c58' : '1px solid #d1d5db',
+                        background: isSelected ? '#a53c58' : '#fff',
                         color: isSelected ? '#fff' : '#1a1a1c',
                         fontWeight: '600',
                         cursor: 'pointer',
@@ -463,8 +464,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 style={{
                   flex: '1 1 200px',
                   padding: '14px 24px',
-                  borderRadius: '8px',
-                  background: isSoldOut ? '#e5e7eb' : isAdded ? '#16a34a' : '#8B1A1A',
+                  borderRadius: '32px',
+                  background: isSoldOut ? '#e5e7eb' : isAdded ? '#16a34a' : '#a53c58',
                   color: isSoldOut ? '#656565' : '#fff',
                   border: 'none',
                   fontSize: '1rem',
@@ -624,7 +625,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
       {relatedProducts && relatedProducts.length > 0 && (
         <div style={{ borderTop: '1px solid #e8e0d5', paddingTop: '3rem', marginTop: '3rem' }}>
           <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-            <p style={{ color: '#8B1A1A', fontSize: '0.8rem', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '600' }}>
+            <p style={{ color: '#a53c58', fontSize: '0.8rem', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: '600' }}>
               Complete Your Look
             </p>
             <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', fontWeight: '700', margin: '4px 0 0 0' }}>
@@ -682,7 +683,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                     <h3 style={{ fontSize: '0.95rem', fontWeight: '700', margin: '0 0 4px 0', lineHeight: '1.3' }}>
                       {rel.name}
                     </h3>
-                    <p style={{ margin: 'auto 0 0 0', fontWeight: '700', color: '#8B1A1A', fontSize: '0.95rem' }}>
+                    <p style={{ margin: 'auto 0 0 0', fontWeight: '700', color: '#a53c58', fontSize: '0.95rem' }}>
                       Rs. {relEffectivePrice.toLocaleString()}
                     </p>
                   </div>

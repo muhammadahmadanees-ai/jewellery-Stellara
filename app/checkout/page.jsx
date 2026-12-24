@@ -166,13 +166,13 @@ const CheckoutPage = () => {
     const firstName = orderInfo.name.split(' ')[0];
 
     return (
-      <main id="main-content" tabIndex={-1} style={{
-        minHeight: '100vh', background: '#f5f5f5', fontFamily: "var(--font-primary)",
+      <main className="rg-checkout" id="main-content" tabIndex={-1} style={{
+        minHeight: '100vh', background: '#fff6f5', fontFamily: "var(--font-primary)",
         paddingTop: '0', paddingBottom: '60px'
       }}>
         {/* Top Banner */}
         <div style={{
-          background: 'linear-gradient(135deg, #8B1A1A 0%, #a52525 50%, #8B1A1A 100%)',
+          background: 'linear-gradient(135deg, #a53c58 0%, #a52525 50%, #a53c58 100%)',
           padding: '24px 0', textAlign: 'center', marginBottom: '0'
         }}>
           <h1 style={{
@@ -234,14 +234,14 @@ const CheckoutPage = () => {
               borderBottom: '1px solid #eee'
             }}>
               <div style={{
-                border: '1.5px solid #c5a880', borderRadius: '10px', padding: '22px 24px',
+                border: '1.5px solid #a53c58', borderRadius: '10px', padding: '22px 24px',
                 background: 'rgba(197, 168, 128, 0.03)'
               }}>
                 <h3 style={{
-                  fontSize: '1.05rem', fontWeight: '700', color: '#8B1A1A',
+                  fontSize: '1.05rem', fontWeight: '700', color: '#a53c58',
                   marginBottom: '10px', margin: '0 0 10px 0'
                 }}>
-                  <i className="fas fa-receipt" style={{ marginRight: '8px', color: '#c5a880' }}></i>
+                  <i className="fas fa-receipt" style={{ marginRight: '8px', color: '#a53c58' }}></i>
                   Advance Payment Receipt Received
                 </h3>
                 <p style={{ color: '#555', fontSize: '0.92rem', lineHeight: '1.7', margin: 0 }}>
@@ -382,7 +382,7 @@ const CheckoutPage = () => {
                     }} />
                   ) : (
                     <div style={{
-                      width: '52px', height: '52px', borderRadius: '8px', background: '#f5f5f5',
+                      width: '52px', height: '52px', borderRadius: '8px', background: '#fff6f5',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '0.6rem', color: '#ccc'
                     }}>No Img</div>
@@ -423,7 +423,7 @@ const CheckoutPage = () => {
                 borderTop: '1px solid #eee', marginTop: '8px'
               }}>
                 <span style={{ fontWeight: '700', fontSize: '1.15rem', color: '#1a1a1a' }}>Total</span>
-                <span style={{ fontWeight: '700', fontSize: '1.15rem', color: '#8B1A1A' }}>
+                <span style={{ fontWeight: '700', fontSize: '1.15rem', color: '#a53c58' }}>
                   {formatPrice(orderInfo.total)}
                 </span>
               </div>
@@ -435,13 +435,13 @@ const CheckoutPage = () => {
             <button
               onClick={() => router.push('/')}
               style={{
-                width: '100%', padding: '16px', background: '#8B1A1A', color: '#fff',
+                width: '100%', padding: '16px', background: '#a53c58', color: '#fff',
                 border: 'none', borderRadius: '10px', fontSize: '0.95rem', fontWeight: '700',
                 letterSpacing: '2px', textTransform: 'uppercase', cursor: 'pointer',
                 transition: 'background 0.2s'
               }}
               onMouseOver={(e) => e.target.style.background = '#6d1414'}
-              onMouseOut={(e) => e.target.style.background = '#8B1A1A'}
+              onMouseOut={(e) => e.target.style.background = '#a53c58'}
             >
               Continue Shopping
             </button>
@@ -450,7 +450,7 @@ const CheckoutPage = () => {
           {/* Footer */}
           <div style={{ textAlign: 'center', padding: '24px 20px' }}>
             <p style={{ color: '#999', fontSize: '0.85rem', margin: 0 }}>
-              Need help? <a href="/#contact" style={{ color: '#8B1A1A', textDecoration: 'none', fontWeight: '500' }}>Contact us</a>
+              Need help? <a href="/#contact" style={{ color: '#a53c58', textDecoration: 'none', fontWeight: '500' }}>Contact us</a>
             </p>
           </div>
         </div>
@@ -468,8 +468,8 @@ const CheckoutPage = () => {
   }
 
   return (
-    <main id="main-content" tabIndex={-1} style={{
-      minHeight: '100vh', background: '#fafafc', fontFamily: "var(--font-primary)",
+    <main className="rg-checkout" id="main-content" tabIndex={-1} style={{
+      minHeight: '100vh', background: '#fff6f5', fontFamily: "var(--font-primary)",
       paddingTop: '40px', paddingBottom: '60px'
     }}>
       <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 24px' }}>
@@ -514,7 +514,7 @@ const CheckoutPage = () => {
             </button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '32px', alignItems: 'start' }}>
+          <div className="rg-payment" style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '32px', alignItems: 'start' }}>
 
             {/* Left — Customer Form */}
             <div style={{
@@ -535,7 +535,7 @@ const CheckoutPage = () => {
                       type="text" name="name" id="checkout-name" autoComplete="name" required value={formData.name} onChange={handleChange}
                       placeholder="Your full name"
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
-                      onFocus={(e) => e.target.style.borderColor = '#c5a880'}
+                      onFocus={(e) => e.target.style.borderColor = '#a53c58'}
                       onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                     />
                   </div>
@@ -545,7 +545,7 @@ const CheckoutPage = () => {
                       type="email" name="email" id="checkout-email" autoComplete="email" required value={formData.email} onChange={handleChange}
                       placeholder="your@email.com"
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
-                      onFocus={(e) => e.target.style.borderColor = '#c5a880'}
+                      onFocus={(e) => e.target.style.borderColor = '#a53c58'}
                       onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                     />
                   </div>
@@ -557,7 +557,7 @@ const CheckoutPage = () => {
                       type="tel" name="phone" id="checkout-phone" autoComplete="tel" required value={formData.phone} onChange={handleChange}
                       placeholder="+92 ..."
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
-                      onFocus={(e) => e.target.style.borderColor = '#c5a880'}
+                      onFocus={(e) => e.target.style.borderColor = '#a53c58'}
                       onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                     />
                   </div>
@@ -567,7 +567,7 @@ const CheckoutPage = () => {
                       type="text" name="city" id="checkout-city" autoComplete="address-level2" required value={formData.city} onChange={handleChange}
                       placeholder="Your city"
                       style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
-                      onFocus={(e) => e.target.style.borderColor = '#c5a880'}
+                      onFocus={(e) => e.target.style.borderColor = '#a53c58'}
                       onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                     />
                   </div>
@@ -578,7 +578,7 @@ const CheckoutPage = () => {
                     type="text" name="address" id="checkout-address" autoComplete="street-address" required value={formData.address} onChange={handleChange}
                     placeholder="Full street address"
                     style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', transition: 'border-color 0.2s', outline: 'none' }}
-                    onFocus={(e) => e.target.style.borderColor = '#c5a880'}
+                    onFocus={(e) => e.target.style.borderColor = '#a53c58'}
                     onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                   />
                 </div>
@@ -589,7 +589,7 @@ const CheckoutPage = () => {
                     <div
                       style={{
                         padding: '16px',
-                        border: '2px solid #c5a880',
+                        border: '2px solid #a53c58',
                         borderRadius: '12px',
                         display: 'flex',
                         flexDirection: 'column',
@@ -598,7 +598,7 @@ const CheckoutPage = () => {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: '600', fontSize: '0.9rem', color: '#1a1a1a' }}>
-                        <i className="far fa-credit-card" style={{ fontSize: '1.1rem', color: '#c5a880' }}></i>
+                        <i className="far fa-credit-card" style={{ fontSize: '1.1rem', color: '#a53c58' }}></i>
                         SadaPay / Bank Transfer
                       </div>
                       <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: '500' }}>Advance Payment (Delivery Charge: Rs. {deliveryPKR})</span>
@@ -609,7 +609,7 @@ const CheckoutPage = () => {
                     <div style={{
                       marginTop: '16px',
                       padding: '20px',
-                      border: '1px dashed #c5a880',
+                      border: '1px dashed #a53c58',
                       borderRadius: '12px',
                       backgroundColor: 'rgba(197, 168, 128, 0.02)',
                     }}>
@@ -640,7 +640,7 @@ const CheckoutPage = () => {
                         <div style={{ gridColumn: '1 / span 2', borderTop: '1px solid #f5f5f5', paddingTop: '10px' }}>
                           <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#888', fontWeight: '600' }}>Account Number / Phone</div>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: '2px' }}>
-                            <span style={{ fontSize: '1.05rem', fontWeight: '700', color: '#8B1A1A', letterSpacing: '1px' }}>03164934759</span>
+                            <span style={{ fontSize: '1.05rem', fontWeight: '700', color: '#a53c58', letterSpacing: '1px' }}>03164934759</span>
                             <button
                               type="button"
                               onClick={() => {
@@ -648,7 +648,7 @@ const CheckoutPage = () => {
                                 alert('Account number copied to clipboard!');
                               }}
                               style={{
-                                padding: '4px 8px', fontSize: '0.75rem', background: '#f5f5f5', border: '1px solid #ddd',
+                                padding: '4px 8px', fontSize: '0.75rem', background: '#fff6f5', border: '1px solid #ddd',
                                 borderRadius: '4px', cursor: 'pointer', color: '#555'
                               }}
                             >
@@ -746,7 +746,7 @@ const CheckoutPage = () => {
                     name="notes" id="checkout-notes" autoComplete="off" rows="3" value={formData.notes} onChange={handleChange}
                     placeholder="Any special requests or notes..."
                     style={{ width: '100%', padding: '12px 14px', border: '1.5px solid #e5e7eb', borderRadius: '8px', fontSize: '0.9rem', fontFamily: 'inherit', resize: 'vertical', transition: 'border-color 0.2s', outline: 'none' }}
-                    onFocus={(e) => e.target.style.borderColor = '#c5a880'}
+                    onFocus={(e) => e.target.style.borderColor = '#a53c58'}
                     onBlur={(e) => e.target.style.borderColor = '#e5e7eb'}
                   ></textarea>
                 </div>
@@ -754,7 +754,7 @@ const CheckoutPage = () => {
                   type="submit"
                   disabled={process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' || status === 'sending' || (paymentMethod === 'card' && !receiptFile)}
                   style={{
-                    width: '100%', padding: '16px', background: '#8B1A1A', color: '#fff',
+                    width: '100%', padding: '16px', background: '#a53c58', color: '#fff',
                     border: 'none', borderRadius: '10px', fontSize: '0.95rem', fontWeight: '700',
                     letterSpacing: '2px', textTransform: 'uppercase', cursor: (status === 'sending' || (paymentMethod === 'card' && !receiptFile)) ? 'not-allowed' : 'pointer',
                     opacity: (status === 'sending' || (paymentMethod === 'card' && !receiptFile)) ? 0.7 : 1, transition: 'all 0.2s'
@@ -802,7 +802,7 @@ const CheckoutPage = () => {
                           style={{ width: '56px', height: '56px', borderRadius: '8px', objectFit: 'cover', border: '1px solid #eee' }}
                         />
                       ) : (
-                        <div style={{ width: '56px', height: '56px', borderRadius: '8px', background: '#f5f5f5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ccc', fontSize: '0.65rem' }}>
+                        <div style={{ width: '56px', height: '56px', borderRadius: '8px', background: '#fff6f5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ccc', fontSize: '0.65rem' }}>
                           No Image
                         </div>
                       )}
@@ -815,7 +815,7 @@ const CheckoutPage = () => {
                         )}
                         <div style={{ fontSize: '0.75rem', color: '#888' }}>Qty: {item.quantity}</div>
                       </div>
-                      <div style={{ fontWeight: '600', fontSize: '0.85rem', color: '#8B1A1A', whiteSpace: 'nowrap' }}>
+                      <div style={{ fontWeight: '600', fontSize: '0.85rem', color: '#a53c58', whiteSpace: 'nowrap' }}>
                         {formatPrice(Number(item.product.discount_price ?? item.product.price) * item.quantity)}
                       </div>
                     </div>
@@ -837,7 +837,7 @@ const CheckoutPage = () => {
                   borderTop: '1px solid #eee', marginTop: '8px'
                 }}>
                   <span style={{ fontWeight: '700', fontSize: '1.1rem', color: '#1a1a1a' }}>Total</span>
-                  <span style={{ fontWeight: '700', fontSize: '1.1rem', color: '#8B1A1A' }}>
+                  <span style={{ fontWeight: '700', fontSize: '1.1rem', color: '#a53c58' }}>
                     {formatPrice(cartTotal + deliveryPKR)}
                   </span>
                 </div>

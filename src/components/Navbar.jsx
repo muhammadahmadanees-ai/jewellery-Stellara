@@ -1,162 +1,51 @@
 "use client";
-
 import {useState,useCallback} from 'react';
 import {useRouter} from 'next/navigation';
 import dynamic from 'next/dynamic';
-import {slugify} from '../lib/slug';
-const Browse = dynamic(()=>import('./MenuDrawer'),{ssr:false});
-import StoreImage from './StoreImage';
 import Link from 'next/link';
-import { useCart } from './cartStore';
+import {slugify} from '../lib/slug';
+import {deliveryPKR} from '../lib/shipping';
+import {useCart} from './cartStore';
+import {useBox} from '../lib/gardenBox';
 
-const Navbar = ({ onToggleDrawer, onGoHome, onGoCollections }) => {
+const icons={
+  menu:'M3 6h18M3 12h18M3 18h18',
+  search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
+  heart:'M12 21 3 12C-2 5 7-1 12 6 17-1 26 5 21 12Z',
+  gift:'M3 10v11h18V10M2 6h20v4H2zM12 6v15M12 6C4 6 4 1 7 1Q10 1 12 6Q14 1 17 1C20 1 20 6 12 6',
+  bag:'M4 7h16l1 15H3zM8 10V6a4 4 0 0 1 8 0v4'
+};
+function Icon({name}){
+  return <svg className={'rg-'+name} aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d={icons[name]}/></svg>;
+}
+const Browse = dynamic(()=>import('./MenuDrawer'),{ssr:false});
+export default function Navbar({onToggleDrawer}) {
   const [open,setOpen]=useState(false);
   const close=useCallback(()=>setOpen(false),[]);
   const router=useRouter();
-  const { cartCount, setIsCartOpen } = useCart();
-
-  const handleHomeClick = (e) => {
-    if (onGoHome) {
-      e.preventDefault();
-      onGoHome();
-    }
-  };
-
-  const handleCollectionsClick = (e) => {
-    if (onGoCollections) {
-      e.preventDefault();
-      onGoCollections();
-    }
-  };
-
-  return (
-    <>
-    <header id="navbar">
-      <div className="container nav-container mobile-nav-layout">
-        <div className="nav-logo-group">
-          {onToggleDrawer && (
-            <button
-              id="nav-menu-toggle-btn"
-              className="menu-toggle-btn nav-mobile-left"
-              onClick={onToggleDrawer}
-              aria-label="Toggle Menu"
-              style={{
-                display: 'flex',
-                background: 'none',
-                border: 'none',
-                fontSize: '1.5rem',
-                cursor: 'pointer',
-                marginRight: '15px',
-                color: 'var(--text-color)',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '4px',
-                transition: 'color 0.2s',
-              }}
-            >
-              <i className="fas fa-bars"></i>
-            </button>
-          )}
-          <Link
-            href="/"
-            onClick={handleHomeClick}
-            className="logo nav-mobile-center"
-            style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
-          >
-            <StoreImage loading="eager" slot={240} width={240} height={240}
-              src="/brand-240.webp"
-              alt="Stellara Jewellery Logo"
-              className="logo-img"
-              style={{ height: '40px', width: 'auto', borderRadius: '4px' }}
-            />
-            <span
-              className="logo-text"
-              style={{ fontFamily: 'var(--font-serif)', fontWeight: 'bold', fontSize: '1.4rem', letterSpacing: '2px' }}
-            >
-              <span style={{ color: 'var(--brand-gold)' }}>STELLARA</span>
-            </span>
-          </Link>
-        </div>
-
-        <nav aria-label="Main navigation">
-          <ul className="nav-links pc-only-flex">
-            <li>
-              <Link href="/" id="nav-home-btn" onClick={handleHomeClick}>
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link href="/collections" id="nav-collections-btn" onClick={handleCollectionsClick}>
-                Collections
-              </Link>
-            </li>
-            <li>
-              <Link href="/about">About</Link>
-            </li>
-            <li>
-              <Link href="/faq">FAQ</Link>
-            </li>
-            <li>
-              <Link href="/contact">Contact</Link>
-            </li>
-          </ul>
+  const {cartCount,setIsCartOpen}=useCart();
+  const count=useBox().length;
+  return <>
+    <header id="navbar" className="rg-header">
+      <Link href="/shipping-policy" className="rg-delivery">Delivery Rs. {deliveryPKR} per order across Pakistan, 4–5 working days after confirmation</Link>
+      <div className="rg-wrap rg-nav">
+        <nav aria-label="Shop">
+          <button aria-label="Shop menu" onClick={onToggleDrawer || (()=>setOpen(true))}><span>Shop ⌄</span><Icon name="menu"/></button>
+          <Link href="/collections">Collections</Link>
+          <Link href="/#guides">Guides</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
-
-        <div className="nav-actions nav-mobile-right">
-          <button className="search-trigger" aria-label="Search jewellery" onClick={()=>setOpen(true)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          </button>
-          <button
-            className="cart-icon-btn"
-            onClick={() => setIsCartOpen(true)}
-            aria-label="Cart"
-            style={{
-              background: 'none',
-              border: 'none',
-              fontSize: '1.35rem',
-              cursor: 'pointer',
-              color: 'var(--text-color)',
-              position: 'relative',
-              padding: '4px 8px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              transition: 'color 0.2s',
-            }}
-          >
-            <i className="fas fa-shopping-bag"></i>
-            {cartCount > 0 && (
-              <span
-                style={{
-                  position: 'absolute',
-                  top: '-2px',
-                  right: '0px',
-                  background: '#8B1A1A',
-                  color: '#fff',
-                  fontSize: '0.6rem',
-                  fontWeight: '700',
-                  width: '18px',
-                  height: '18px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  lineHeight: '1',
-                  boxShadow: '0 1px 4px rgba(139,26,26,0.4)',
-                }}
-              >
-                {cartCount > 9 ? '9+' : cartCount}
-              </span>
-            )}
-          </button>
-        </div>
+        <Link href="/" className="rg-word">STELLARA<em>Stellar Jewellery, Starry Nights.</em></Link>
+        <nav aria-label="Shopping tools">
+          <button aria-label="Search jewellery" onClick={()=>setOpen(true)}><Icon name="search"/></button>
+          <Link aria-label="Saved pieces" href="/shop?saved=1"><Icon name="heart"/></Link>
+          <Link aria-label="My box" href="/#box"><Icon name="gift"/><span>My box</span>{count>0 && <sup>{count}</sup>}</Link>
+          <button aria-label="Shopping bag" onClick={()=>setIsCartOpen(true)}><Icon name="bag"/>{cartCount>0 && <sup>{cartCount}</sup>}</button>
+        </nav>
       </div>
     </header>
     {open && <Browse isOpen onClose={close}
-      onSelectCollection={c=>router.push('/collections/'+slugify(c.name))}
-      onOpenProduct={p=>router.push('/products/'+slugify(p.name))}/>}
-    </>
-  );
-};
-
-export default Navbar;
+      onSelectCollection={c=>router.push('/collections/'+(c.slug||slugify(c.name)))}
+      onOpenProduct={p=>router.push('/products/'+(p.slug||slugify(p.name)))}/>}
+  </>;
+}

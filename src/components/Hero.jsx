@@ -1,46 +1,46 @@
-"use client";
-import StoreImage from './StoreImage';
 import Link from 'next/link';
+import StoreImage from './StoreImage';
 
-const Hero = () => {
-  return (
-    <section className="hero" style={{ minHeight: '100vh', overflow: 'hidden', paddingTop: '90px', paddingBottom: '30px' }}>
-      <div className="hero-overlay"></div>
-      <div className="container hero-split-container" style={{ minHeight: 'calc(100vh - 150px)', alignItems: 'stretch' }}>
-        <div className="hero-content" style={{ paddingRight: '2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-          <span className="atelier-label">STELLARA &nbsp; / &nbsp; CHINA GOLD</span>
-          <h1 className="fade-in-up hero-title" style={{
-            fontFamily: "var(--font-serif)",
-            letterSpacing: '1px',
-            fontSize: '2.5rem',
-            lineHeight: '1.2',
-            fontWeight: '800',
-            textTransform: 'uppercase',
-            marginBottom: '0.8rem',
-            background: 'none',
-            WebkitTextFillColor: 'initial',
-            backgroundClip: 'unset'
-          }}>
-            <span style={{ color: 'var(--brand-gold)' }}>Artificial Jewellery</span>{' '}
-            <br />
-            <span style={{ color: '#1a1a1c' }}>in Pakistan</span>
-          </h1>
-          <div className="hero-text-body fade-in-up delay-1" style={{ fontSize: '0.9rem', lineHeight: '1.55', color: '#444', fontFamily: "var(--font-primary)", marginBottom: '1.2rem', textAlign: 'left' }}>
-            <p>STELLARA is an online store for artificial jewellery in Pakistan. Shop zircon studs, pendants with chains and matching sets for everyday wear and weddings, with prices in Pakistani rupees.</p>
-            <strong style={{ display: "block", marginBlock: 16 }}>Stellar Jewellery, Starry Nights.</strong>
-            <Link href="/guides/china-gold-jewellery">Read the China Gold jewellery buying guide</Link>
-          </div>
-          <div className="hero-ctas fade-in-up delay-2" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-            <a href="#collections" className="btn btn-primary" style={{ padding: '0.7rem 1.8rem', fontSize: '0.85rem', fontWeight: '600' }}>Shop collections</a>
-            <Link className="edit-link" href="/collections/zircon-earrings">Explore earrings ↗</Link>
-          </div>
-        </div>
-        <div className="hero-video-wrapper" style={{ height: 'auto', alignSelf: 'stretch', display: 'flex' }}>
-          <StoreImage slot={1280} fetchPriority="high" loading="eager" width={1024} height={1024} src="/hero.png" alt="STELLARA artificial jewellery collection" style={ { width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' } } />
+const featured = ['golden-solstice-suite', 'the-silver-halo-studs'];
+const money = p => 'Rs. ' + (p.discountPrice || p.price).toLocaleString('en-PK');
+
+export default function Hero({ products, collections }) {
+  const [suite, studs] = featured.map(slug => products.find(p => p.slug === slug));
+  const lead = suite || products.find(p => p.defaultImg && p !== studs);
+  const groups = collections.filter(c => !c.parentId);
+  return <>
+    <section className="rg-intro rg-wrap">
+      <div>
+        <h1 className="rg-label">Artificial Jewellery in Pakistan</h1>
+        <div className="rg-tagline">Stellar<br/>jewellery,<br/><em>starry nights.</em></div>
+        <p>Explore zircon earrings, China Gold pendants and matching sets. Gather your favourites in a jewellery box. We deliver across Pakistan.</p>
+        <div className="rg-row">
+          <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
+          <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
         </div>
       </div>
+      <div className="rg-scene">
+        <svg viewBox="0 0 100 100" aria-hidden="true">{Array.from({length:8},(_,i)=>
+          <ellipse key={i} cx="50" cy="26" rx="10" ry="23" transform={`rotate(${45*i} 50 50)`}/>)}</svg>
+        {lead && <Link href={'/products/'+lead.slug} className="rg-arch">
+          <StoreImage src={suite ? '/garden/worn-golden-solstice-suite-640.webp' : lead.defaultImg} alt={lead.name+' styling preview'} loading="eager" fetchPriority="high"/>
+          <span>{suite?'Featured suite':lead.name}<b>{money(lead)}</b></span>
+        </Link>}
+        {studs && <Link className="rg-cameo" href={'/products/'+studs.slug}>
+          <StoreImage src="/garden/worn-the-silver-halo-studs-640.webp" alt="Silver Halo styling preview" loading="eager"/>
+          {studs.name}<b>{money(studs)}</b>
+        </Link>}
+      </div>
     </section>
-  );
-};
-
-export default Hero;
+    <section id="collections" className="rg-wrap rg-gardens">
+      <h2 id="our-collections">{groups.length===3?'Three':'Our'} little <em>gardens</em></h2>
+      <div className="rg-grid">{groups.map(c=>{
+        const image = products.find(p=>p.collectionId===c.id && p.defaultImg)?.defaultImg || c.img;
+        return <Link key={c.id} href={'/collections/'+c.slug}>
+          {image && <StoreImage src={image} alt=""/>}
+          <h3>{c.name} →</h3>{({'zircon-earrings':'Studs, huggies and drops','zircon-pendants':'Pendants with chains','zircon-pendant-set':'Matching pendants and earrings'})[c.slug] || c.desc}
+        </Link>;
+      })}</div>
+    </section>
+  </>;
+}
