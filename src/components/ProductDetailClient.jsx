@@ -542,6 +542,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               </button>
               {openSection === 'description' && (
                 <div style={{ paddingBottom: '14px', color: '#555', fontSize: '0.95rem', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
+                  {product.stone && <p>Stone: {product.stone}</p>}
                   {product.desc || 'Contact us for details about this piece.'}
                 </div>
               )}

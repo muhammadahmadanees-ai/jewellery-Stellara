@@ -1,26 +1,15 @@
 "use client";
 import StoreImage from './StoreImage';
-import React, { useEffect, useState } from 'react';
-import { fetchCollectionsCached, getCollectionsCache, fetchBestSellers } from '../supabase';
+import Link from 'next/link';
+import { recordRecentlyViewed } from '../lib/recentlyViewed';
+import { useEffect, useState } from 'react';
+import { fetchCollectionsCached, getCollectionsCache } from '../supabase';
 import RecentlyViewed from './RecentlyViewed';
 
-const slugify = (text) =>
-  String(text || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+import { slugify } from '../lib/slug';
 
 // Inline compact best sellers widget for sidebar
-const SidebarBestSellers = ({ onOpenProduct }) => {
-  const [items, setItems] = React.useState([]);
-
-  React.useEffect(() => {
-    fetchBestSellers()
-      .then(data => { if (data && data.length) setItems(data.slice(0, 3)); })
-      .catch(() => {});
-  }, []);
-
+const SidebarBestSellers = ({ items }) => {
   if (items.length === 0) return null;
 
   const getImg = (imgField) => {
@@ -42,13 +31,14 @@ const SidebarBestSellers = ({ onOpenProduct }) => {
           const hasDiscount = item.discount_price && Number(item.discount_price) > 0;
           const price = hasDiscount ? Number(item.discount_price) : Number(item.price);
           return (
-            <div
+            <Link
               key={item.id}
-              onClick={() => onOpenProduct(item)}
+              href={"/products/" + slugify(item.name)}
+              onClick={() => recordRecentlyViewed(item)}
               style={{
                 display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer',
                 padding: '8px', borderRadius: '8px', transition: 'background 0.2s',
-                border: '1px solid transparent'
+                textDecoration: 'none', border: '1px solid transparent'
               }}
               onMouseEnter={e => { e.currentTarget.style.background = '#faf8f5'; e.currentTarget.style.borderColor = '#e8dcc8'; }}
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.borderColor = 'transparent'; }}
@@ -73,15 +63,15 @@ const SidebarBestSellers = ({ onOpenProduct }) => {
                   {item.name}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: '#d97706', fontWeight: '600', marginTop: '2px' }}>
-                  Rs. {price.toLocaleString()}
+                  Rs. {price.toLocaleString('en-PK')}
                   {hasDiscount && (
                     <span style={{ color: '#aaa', fontWeight: '400', textDecoration: 'line-through', marginLeft: '6px', fontSize: '0.7rem' }}>
-                      Rs. {Number(item.price).toLocaleString()}
+                      Rs. {Number(item.price).toLocaleString('en-PK')}
                     </span>
                   )}
                 </div>
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
@@ -154,7 +144,7 @@ const SidebarBestSellers = ({ onOpenProduct }) => {
   };
 
 
-const Collections = ({ initialCollections = null, onSelectCollection, onOpenProduct }) => {
+const Collections = ({ bestSellers = [], initialCollections = null, onSelectCollection, onOpenProduct }) => {
 
   const cachedSnapshot = initialCollections || getCollectionsCache();
   const initialData = cachedSnapshot ? processCollectionsData(cachedSnapshot) : null;
@@ -296,7 +286,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
     <section id="collections" className="section bg-dark">
       <div className="container">
         <div className="section-header">
-          <h2>Our Collections</h2>
+          <h2 id="our-collections">Our Collections</h2>
           <p>Compare zircon studs and drops, pendants with chains and matching sets.</p>
         </div>
 
@@ -318,7 +308,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
             <div style={{ fontSize: '3rem', color: 'var(--brand-gold)', marginBottom: '1.2rem' }}>
               <i className="fas fa-wifi"></i>
             </div>
-            <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.8rem', color: '#1a1a1c' }}>
+            <h3 id="connection-issue" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.8rem', color: '#1a1a1c' }}>
               Connection Issue Detected
             </h3>
             <p style={{ fontSize: '0.95rem', color: '#666', lineHeight: '1.6', marginBottom: '1.5rem' }}>
@@ -366,7 +356,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
             
             {/* Left Column: Interactive Tree Navigation */}
             <aside className="explorer-sidebar">
-              <h3 className="sidebar-title">Catalog Explorer</h3>
+              <h3 id="catalog-explorer" className="sidebar-title">Catalog Explorer</h3>
               <div className="tree-container">
                 <div 
                   className={`tree-node-header root-header ${!activeNode ? 'active' : ''}`}
@@ -378,7 +368,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
                 {renderTreeNodes(treeRoots)}
               </div>
               <RecentlyViewed onOpenProduct={onOpenProduct} />
-              <SidebarBestSellers onOpenProduct={onOpenProduct} />
+              <SidebarBestSellers items={bestSellers} />
             </aside>
 
             {/* Right Column: Active Category Content */}
@@ -403,7 +393,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
 
               {/* Title & Description of Current Category */}
               <div className="category-info-panel">
-                <h3 style={{ fontWeight: 'bold' }}>{activeNode ? activeNode.name : 'Collections Home'}</h3>
+                <h3 id="collection-selection" style={{ fontWeight: 'bold' }}>{activeNode ? activeNode.name : 'Collections Home'}</h3>
                 <p>{activeNode ? activeNode.desc : 'Browse our premium jewellery collections, designed to capture starlight and luxury.'}</p>
               </div>
 
@@ -458,7 +448,7 @@ const Collections = ({ initialCollections = null, onSelectCollection, onOpenProd
                               {isCategory ? 'Category' : 'Collection'}
                             </span>
                           </div>
-                          <h3 style={{ fontWeight: 'bold' }}>{item.name}</h3>
+                          <h3 id={"collection-" + slugify(item.name)} style={{ fontWeight: 'bold' }}>{item.name}</h3>
                           <p className="card-desc">{item.desc}</p>
                           <a 
                             href={isCategory ? '#' : `/collections/${slugify(item.name)}`} 

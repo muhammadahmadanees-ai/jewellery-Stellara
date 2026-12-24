@@ -5,6 +5,7 @@ import {useRouter} from 'next/navigation';
 import dynamic from 'next/dynamic';
 import {slugify} from '../lib/slug';
 const Browse = dynamic(()=>import('./MenuDrawer'),{ssr:false});
+import StoreImage from './StoreImage';
 import Link from 'next/link';
 import { useCart } from './cartStore';
 
@@ -62,7 +63,7 @@ const Navbar = ({ onToggleDrawer, onGoHome, onGoCollections }) => {
             className="logo nav-mobile-center"
             style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}
           >
-            <img
+            <StoreImage loading="eager" slot={240} width={240} height={240}
               src="/brand-240.webp"
               alt="Stellara Jewellery Logo"
               className="logo-img"
@@ -88,6 +89,9 @@ const Navbar = ({ onToggleDrawer, onGoHome, onGoCollections }) => {
               <Link href="/collections" id="nav-collections-btn" onClick={handleCollectionsClick}>
                 Collections
               </Link>
+            </li>
+            <li>
+              <Link href="/about">About</Link>
             </li>
             <li>
               <Link href="/faq">FAQ</Link>

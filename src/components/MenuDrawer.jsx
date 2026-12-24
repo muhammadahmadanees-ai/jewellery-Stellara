@@ -214,7 +214,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
       >
         {/* Header / Close button */}
         <div className="drawer-header">
-          <h3>Menu</h3>
+          <h3 id="menu-heading">Menu</h3>
           <button className="drawer-close-btn" onClick={onClose} aria-label="Close Menu">
             &times;
           </button>
@@ -331,6 +331,11 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
               <li>
                 <Link href="/collections" onClick={() => onClose()}>
                   <i className="fas fa-cubes section-link-icon"></i> Collections
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" onClick={() => onClose()}>
+                  <i className="fas fa-info-circle section-link-icon"></i> About
                 </Link>
               </li>
               <li>

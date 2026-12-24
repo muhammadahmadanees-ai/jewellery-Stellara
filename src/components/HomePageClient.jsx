@@ -16,7 +16,6 @@ import Lightbox from './Lightbox';
 import ScrollToTop from './ScrollToTop';
 import WhatsAppButton from './WhatsAppButton';
 import CartDrawer from './CartDrawer';
-import JewelleryShoppingGuide from './JewelleryShoppingGuide';
 import { recordRecentlyViewed } from '../lib/recentlyViewed';
 
 const slugify = (text) =>
@@ -26,7 +25,7 @@ const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-export default function HomePageClient({ initialCollections = [] }) {
+export default function HomePageClient({ initialCollections = [], bestSellers, children }) {
   const router = useRouter();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -112,72 +111,71 @@ export default function HomePageClient({ initialCollections = [] }) {
 
   return (
     <div className="home-page">
-      <main>
-        <Navbar
-          onOrderSamples={() => setIsOrderModalOpen(true)}
-          onToggleDrawer={() => setIsDrawerOpen(true)}
-          onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          onGoCollections={handleGoCollections}
-        />
+      <Navbar
+        onOrderSamples={() => setIsOrderModalOpen(true)}
+        onToggleDrawer={() => setIsDrawerOpen(true)}
+        onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onGoCollections={handleGoCollections}
+      />
 
-        <MenuDrawer
-          isOpen={isDrawerOpen}
-          onClose={() => setIsDrawerOpen(false)}
-          onSelectCollection={handleSelectCollection}
-          onOpenProduct={handleOpenProduct}
-        />
+      <MenuDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        onSelectCollection={handleSelectCollection}
+        onOpenProduct={handleOpenProduct}
+      />
 
+      <main id="main-content" tabIndex={-1}>
         <div>
           <Hero />
           <Collections
+            bestSellers={bestSellers}
             initialCollections={initialCollections}
             onSelectCollection={handleSelectCollection}
             onOpenProduct={handleOpenProduct}
           />
         </div>
 
-        <JewelleryShoppingGuide />
+        {children}
         <FAQ />
         <Contact />
-        <Footer />
-
-        {/* Cart Drawer */}
-        <CartDrawer />
-
-        {/* Modals */}
-        {isOrderModalOpen && (
-          <OrderModal
-            onClose={() => setIsOrderModalOpen(false)}
-            onOpenSampleForm={() => {
-              setIsOrderModalOpen(false);
-              setSampleProduct(null);
-              setIsSampleFormOpen(true);
-            }}
-          />
-        )}
-
-        {isSampleFormOpen && (
-          <SampleFormModal
-            onClose={() => setIsSampleFormOpen(false)}
-            initialProduct={sampleProduct}
-          />
-        )}
-
-
-
-        {lightboxImg && (
-          <Lightbox
-            img={lightboxImg}
-            images={lightboxImages}
-            onClose={() => {
-              setLightboxImg(null);
-              setLightboxImages([]);
-            }}
-          />
-        )}
-        <ScrollToTop />
-        <WhatsAppButton />
       </main>
+      <Footer />
+
+      {/* Cart Drawer */}
+      <CartDrawer />
+
+      {/* Modals */}
+      {isOrderModalOpen && (
+        <OrderModal
+          onClose={() => setIsOrderModalOpen(false)}
+          onOpenSampleForm={() => {
+            setIsOrderModalOpen(false);
+            setSampleProduct(null);
+            setIsSampleFormOpen(true);
+          }}
+        />
+      )}
+
+      {isSampleFormOpen && (
+        <SampleFormModal
+          onClose={() => setIsSampleFormOpen(false)}
+          initialProduct={sampleProduct}
+        />
+      )}
+
+      {lightboxImg && (
+        <Lightbox
+          img={lightboxImg}
+          images={lightboxImages}
+          onClose={() => {
+            setLightboxImg(null);
+            setLightboxImages([]);
+          }}
+        />
+      )}
+      <ScrollToTop />
+      <WhatsAppButton />
     </div>
   );
 }
