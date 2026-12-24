@@ -66,8 +66,8 @@ export default async function CollectionDetailPage({ params }) {
         })),
       },
       getWebPageSchema({
-        title: `${collection.name} | Stellara`,
-        description: collection.desc,
+        breadcrumbs,
+        ...metadataFor('/collections/' + collection.slug, collection.name),
         url: canonicalUrl,
         type: 'CollectionPage',
         primaryImage: collection.img || null,
@@ -84,7 +84,7 @@ export default async function CollectionDetailPage({ params }) {
       />
       <Navbar />
 
-      <main style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '80px' }}>
+      <main id="main-content" tabIndex={-1} style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '80px' }}>
         <div className="container">
           {/* Visual Breadcrumb Trail */}
           <nav aria-label="Breadcrumb" style={{ marginBottom: '1.5rem' }}>
@@ -268,6 +268,10 @@ export default async function CollectionDetailPage({ params }) {
             </div>
           )}
         </div>
+        <p style={{textAlign:'center', marginTop:24}}>
+          {slug === 'zircon-earrings' ? <Link href="/guides/earrings">Choosing earrings to wear with a dupatta</Link> :
+            <Link href="/guides/pendant-set">Measuring a chain and styling a pendant</Link>}
+        </p>
         <p style={{textAlign:'center', marginTop:32}}><Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
       </main>
 
