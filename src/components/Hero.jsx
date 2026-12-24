@@ -23,11 +23,11 @@ export default function Hero({ products, collections }) {
         <svg viewBox="0 0 100 100" aria-hidden="true">{Array.from({length:8},(_,i)=>
           <ellipse key={i} cx="50" cy="26" rx="10" ry="23" transform={`rotate(${45*i} 50 50)`}/>)}</svg>
         {lead && <Link href={'/products/'+lead.slug} className="rg-arch">
-          <StoreImage src={suite ? '/garden/worn-golden-solstice-suite-640.webp' : lead.defaultImg} alt={lead.name+' styling preview'} loading="eager" fetchPriority="high"/>
+          <StoreImage src={suite ? '/garden/golden-solstice-7730563e.webp' : lead.defaultImg} alt={suite ? 'Golden Solstice pendant worn with a silk top' : lead.name} loading="eager" fetchPriority="high"/>
           <span>{suite?'Featured suite':lead.name}<b>{money(lead)}</b></span>
         </Link>}
         {studs && <Link className="rg-cameo" href={'/products/'+studs.slug}>
-          <StoreImage src="/garden/worn-the-silver-halo-studs-640.webp" alt="Silver Halo styling preview" loading="eager"/>
+          <StoreImage src="/garden/silver-halo-3e752711.webp" alt="Red Silver Halo stud worn on the ear" loading="eager"/>
           {studs.name}<b>{money(studs)}</b>
         </Link>}
       </div>
