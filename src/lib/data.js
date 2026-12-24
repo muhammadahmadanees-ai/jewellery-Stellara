@@ -1,4 +1,5 @@
 import pages from './catalogue.json' with { type: 'json' };
+import { cleanCollectionDescription } from './collectionDescription.js';
 import { cache } from 'react';
 import { faqs } from './faq.js';
 import { deliveryPKR } from './shipping.js';
@@ -75,7 +76,7 @@ export const getCollections = cache(async function getCollections() {
         id: col.id,
         slug,
         name: col.name || col.title || 'Unnamed',
-        desc: col.description || col.desc || '',
+        desc: cleanCollectionDescription(col.description || col.desc),
         img: col.img || col.imageurl || col.image || '',
         parentId: col.parent_id || col.parentId || '',
         type: col.type || 'collection',

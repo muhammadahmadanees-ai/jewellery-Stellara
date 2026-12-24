@@ -1,6 +1,6 @@
 "use client";
 import {useDialog} from './useDialog';
-import {variant} from '../lib/variant';
+import StoreImage from './StoreImage';
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { fetchCollectionsCached, fetchSearchIndex } from '../supabase';
@@ -257,7 +257,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
                         }
                         return imgField;
                       };
-                      const displayImg = variant(getDisplayImg(prod.img),160);
+                      const displayImg = getDisplayImg(prod.img);
                       return (
                       <div 
                         key={prod.id} 
@@ -269,10 +269,10 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
                           setSearchQuery('');
                         }}
                       >
-                        <div 
-                          className="search-result-thumb" 
-                          style={displayImg ? { backgroundImage: `url('${displayImg}')` } : {}}
-                        />
+                        <div className="search-result-thumb" style={{ overflow: 'hidden' }}>
+                          {displayImg && <StoreImage slot={160} src={displayImg} alt=""
+                            style={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+                        </div>
                         <div className="search-result-info">
                           <div className="search-result-name-row">
                             <span className="search-result-name">{prod.name}</span>

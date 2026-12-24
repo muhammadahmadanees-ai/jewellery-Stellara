@@ -1,4 +1,5 @@
 "use client";
+import { cleanCollectionDescription } from '../lib/collectionDescription';
 import StoreImage from './StoreImage';
 import Link from 'next/link';
 import { recordRecentlyViewed } from '../lib/recentlyViewed';
@@ -122,7 +123,7 @@ const SidebarBestSellers = ({ items }) => {
       cols.push({
         id: rawData.id,
         name: catName,
-        desc: data.description || data.desc || data.detail || '',
+        desc: cleanCollectionDescription(data.description || data.desc || data.detail),
         img: imgUrl,
         parentId: data.parentid || data.parent_id || '',
         type: data.type || 'collection', // default to collection
@@ -394,7 +395,7 @@ const Collections = ({ bestSellers = [], initialCollections = null, onSelectColl
               {/* Title & Description of Current Category */}
               <div className="category-info-panel">
                 <h3 id="collection-selection" style={{ fontWeight: 'bold' }}>{activeNode ? activeNode.name : 'Collections Home'}</h3>
-                <p>{activeNode ? activeNode.desc : 'Browse our premium jewellery collections, designed to capture starlight and luxury.'}</p>
+                <p>{activeNode ? activeNode.desc : 'Browse earrings, pendants and matching sets.'}</p>
               </div>
 
               {/* Grid content */}

@@ -66,6 +66,7 @@ export default async function Page({ params }) {
     datePublished: g.published || undefined, dateModified: g.modified || undefined,
     description: (await generateMetadata({ params })).description,
   }}>
+    {g.intro && <p>{g.intro}</p>}
     {g.status === 'published' && <figure style={{margin:'20px 0'}}>
       <Link href={g.Product}><Image unoptimized src={g.image} alt={g.Example} width={640} height={640} style={{width:'100%',maxWidth:420,height:'auto'}} /></Link>
       <figcaption>{g.Example}</figcaption>
@@ -79,7 +80,9 @@ export default async function Page({ params }) {
     </nav>}
     {g['Proposed path'] === '/guides/china-gold-jewellery' ? <ChinaGold /> :
       g.sections.map(s => <section key={s.title}><h2 id={slugify(s.title)}>{s.title}</h2><p>{s.text}</p></section>)}
-    <p><Link href={g.Hub}>Explore the collection</Link> · <Link href={g.Product}>{g.Example}</Link></p>
+    {g['Proposed path'] === '/guides/care' ? (
+      <p>Browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants</Link> and <Link href="/collections/zircon-pendant-set">matching sets</Link>.</p>
+    ) : <p><Link href={g.Hub}>Explore the collection</Link> · <Link href={g.Product}>{g.Example}</Link></p>}
     <p><Link href="/shipping-policy">Delivery charges</Link> · <Link href="/refund-policy">Return conditions</Link> · <Link href="/contact">Ask about measurements</Link></p>
     {visible.filter(other => g.related.includes(other['Proposed path'])).map(other =>
       <p key={other.H1}><Link href={other['Proposed path']}>{other.H1}</Link></p>)}

@@ -17,8 +17,8 @@
     "Product": "/products/the-silver-halo-studs",
     "Words": "900–1200",
     "status": "ready",
-    "published": null,
-    "modified": null,
+    "published": "2026-12-18",
+    "modified": "2026-12-24",
     "image": "/hero.png",
     "related": [
       "/guides/buying",
@@ -43,8 +43,8 @@
     "Product": "/products/midnight-eclipse-suite",
     "Words": "700–950",
     "status": "published",
-    "published": null,
-    "modified": null,
+    "published": "2026-12-22",
+    "modified": "2026-12-24",
     "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/bf8e9ae66fe7f6c1decba8416d162cd3501bbe1f35ecb24a998650367c2fd1f0/640.webp",
     "related": [
       "/guides/earrings",
@@ -123,12 +123,13 @@
     "Product": "/products/the-amour-heart-huggies",
     "Words": "700–950",
     "status": "published",
-    "published": null,
-    "modified": null,
+    "published": "2026-12-22",
+    "modified": "2026-12-24",
     "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/886ae75ae4815847919c0592c514f0520030c80eb3db143c50a8a3010eaea5a9/640.webp",
     "related": [
       "/guides/pendant-set",
-      "/guides/buying"
+      "/guides/buying",
+      "/guides/care"
     ],
     "sections": [
       {
@@ -226,36 +227,40 @@
     "Priority": "P2",
     "Query": "How to care for artificial jewellery",
     "Intent": "Learn",
-    "Title": "How to care for artificial jewellery | STELLARA",
-    "Description draft": "Before wearing. When to apply perfume. After wearing. Explore The Papillon Charm Drops as a practical example from STELLARA Pakistan before choosing your jewellery.",
+    "Title": "How to Care for Artificial Jewellery | STELLARA",
+    "Description draft": "Learn how to care for artificial jewellery before and after wearing it, from applying perfume to cleaning and storing each piece.",
     "Proposed path": "/guides/care",
     "H1": "How to care for artificial jewellery",
-    "H2 A": "Before wearing",
-    "H3 A": "When to apply perfume",
-    "H2 B": "After wearing",
-    "H3 B": "Use a dry cloth",
-    "Hub": "/",
+    "Hub": "/collections/zircon-earrings",
     "Example": "The Papillon Charm Drops",
     "Product": "/products/the-papillon-charm-drops",
-    "Words": "900–1200",
-    "status": "draft",
+    "status": "published",
     "published": null,
     "modified": null,
-    "image": "/hero.png",
+    "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/8e8395a8240deb3a2c2cb727a229ecb97cf84d5a617c72f6c3d211f9d69d3305/640.webp",
     "related": [
-      "/guides/storage",
-      "/guides/china-gold-jewellery"
+      "/guides/earrings",
+      "/guides/pendant-set"
     ],
     "sections": [
       {
-        "title": "Before wearing",
-        "text": "Apply perfume and lotion first. Once they have dried, put on the jewellery. Remove pieces before showering or handling cleaning sprays."
+        "title": "Daily wear",
+        "text": "Put your jewellery on after applying perfume. When you take it off, give each piece a gentle wipe before putting it away."
       },
       {
-        "title": "After wearing",
-        "text": "After wearing, use a soft dry cloth. Store each piece separately so hooks and chains cannot scratch or catch on one another."
+        "title": "Perfume and water",
+        "text": "Keep perfume, lotion and chemical sprays off your jewellery. Keep your pieces away from moisture when you store them."
+      },
+      {
+        "title": "Cleaning",
+        "text": "Use a soft, dry cloth to wipe each piece gently after every wear."
+      },
+      {
+        "title": "Storage",
+        "text": "Choose a pouch or box and keep it in a dry spot out of direct sunlight."
       }
-    ]
+    ],
+    "intro": "Apply perfume before you put on your jewellery. Keep lotion and sprays off your pieces while you wear them. After each wear, gently wipe them with a soft, dry cloth. Store them in a pouch or box in a dry place away from direct sunlight."
   },
   {
     "Month": "4",
@@ -455,13 +460,14 @@
     "Product": "/products/luminous-petal-suite",
     "Words": "900–1200",
     "status": "published",
-    "published": null,
-    "modified": null,
+    "published": "2026-12-22",
+    "modified": "2026-12-24",
     "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/8cf79337fefc2dfa752272bdaa5a574cf7fa9b78641f46e4eedd9304dba3dbe0/640.webp",
     "related": [
       "/guides/china-gold-jewellery",
       "/guides/pendant-set",
-      "/guides/earrings"
+      "/guides/earrings",
+      "/guides/care"
     ],
     "sections": [
       {
