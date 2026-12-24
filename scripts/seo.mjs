@@ -1,3 +1,4 @@
+import {faqs} from '../src/lib/faq.js';
 import {writeFileSync} from 'node:fs';
 import {origin, metadataFor} from '../src/lib/seo.js';
 import pages from '../src/lib/catalogue.json' with {type:'json'};
@@ -11,6 +12,7 @@ const get = path => fetch(base + path, {redirect:'manual', headers:{'user-agent'
 const xml = await (await get('/sitemap.xml')).text();
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 check(urls.length === new Set(urls).size, 'duplicate sitemap entries');
+check(urls.includes(origin+'/about'), 'About page absent from sitemap');
 for (const path in pages) check(urls.includes(origin+path), 'missing '+path);
 const robots = await (await get('/robots.txt')).text();
 check(robots.includes(origin+'/sitemap.xml') && !/Disallow: \/(admin|checkout)/.test(robots),'robots');
@@ -37,6 +39,29 @@ for (const url of urls) {
     const data=JSON.parse(m[1]); return data['@graph'] || data;
   });
   test(graph.length>0,'schema');
+  const markup = html.replace(/<script\b[^>]*>[^]*?<\/script>/gi, '');
+  const main = markup.match(/<main\b[^>]*>[^]*?<\/main>/)?.[0] || '';
+  test(main.includes('id="main-content"') && markup.includes('href="#main-content"'), 'skip link');
+  test(/<\/header>[^]*<main\b[^]*<\/main>[^]*<footer\b/.test(markup) && !/<(?:header|footer)\b/.test(main), 'landmarks');
+  if (path === '/') {
+    const heading = main.match(/<h1\b[^>]*>([^]*?)<\/h1>/)?.[1];
+    test(heading?.replace(/<[^>]+>/g,'').trim() === 'Artificial Jewellery in Pakistan', 'H1 spacing');
+    test(/<a\b[^>]*href="\/products\/[a-z0-9-]+"/.test(main), 'crawlable product links');
+  }
+  if (path === '/' || path === '/faq') {
+    const level = path === '/' ? 'h3' : 'h2';
+    const questions = [...main.matchAll(/<(h[23])\b[^>]*id="([^"]+)"[^>]*>\s*<button\b([^>]*)>([^]*?)<\/button>\s*<\/\1>/g)];
+    test(questions.length === faqs.length && questions.every(([ , tag, id, attrs, text], i) =>
+      tag === level && text.includes(faqs[i].question) && attr(attrs,'aria-controls') === id+'-answer' &&
+      main.includes('id="'+id+'-answer"')), 'FAQ headings and answers');
+  }
+  const page = graph.find(node => ['WebPage', 'ItemPage', 'CollectionPage', 'ContactPage', 'AboutPage'].includes(node['@type']));
+  const crumbs = graph.find(node => node['@type'] === 'BreadcrumbList');
+  if (crumbs) test(crumbs['@id'] && page?.breadcrumb?.['@id'] === crumbs['@id'], 'breadcrumb link');
+  if (path === '/about') test(page?.['@type'] === 'AboutPage' && crumbs && description?.length >= 120 && description.length <= 160, 'about');
+  if (path.startsWith('/products/') || path.startsWith('/collections')) {
+    test(page?.name === title && page?.description === description, 'metadata parity');
+  }
   if(path.startsWith('/collections/')){
     const list=graph.find(x=>x['@type']==='ItemList');
     test(list?.itemListElement.map(x=>x.url).join()===links.filter(l=>l.startsWith('/products/')).map(l=>origin+l).join(),'item order');
@@ -44,6 +69,9 @@ for (const url of urls) {
   if(path.startsWith('/products/')){
     const product=graph.find(x=>x['@type']==='Product');
     const offer=product?.offers;
+    const stone = pages[path]?.stone;
+    if (stone) test(main.includes(stone) && product?.additionalProperty?.some(p => p.name === 'Stone' && p.value === stone), 'stone specification');
+    if (path === '/products/the-regal-marquise-drops') test(!product?.material && !main.includes('AAA-grade zircon'), 'stone exception');
     test(offer?.url===url && offer.priceCurrency==='PKR' && Number(offer.price)>0 && html.includes(product.name),'offer');
     test(offer?.shippingDetails.shippingRate.value===deliveryPKR && offer.shippingDetails.shippingDestination.addressCountry==='PK' && !offer.hasMerchantReturnPolicy,'shipping');
     const alias=await get(path.replace('/products/','/product/')+'?utm_source=test');
