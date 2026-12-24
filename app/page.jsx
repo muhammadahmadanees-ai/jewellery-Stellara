@@ -2,12 +2,15 @@ import { metadataFor } from '../src/lib/seo';
 import { permanentRedirect } from 'next/navigation';
 import {
   getCollections,
+  getProducts,
+  getBestSellers,
   getProductBySlugOrId,
   getCollectionBySlug,
   getWebPageSchema,
   getFAQSchema,
   SITE_URL,
 } from '../src/lib/data';
+import JewelleryShoppingGuide from '../src/components/JewelleryShoppingGuide';
 import HomePageClient from '../src/components/HomePageClient';
 
 export const revalidate = 3600; // ISR: revalidate at most once per hour
@@ -32,7 +35,11 @@ export default async function Page({ searchParams }) {
     }
   }
 
-  const collections = await getCollections();
+  const [collections, products, ranked] = await Promise.all([
+    getCollections(), getProducts(), getBestSellers(),
+  ]);
+  const bestSellers = ranked.slice(0, 3).map(({ id, name, img, price, discount_price }) =>
+    ({ id, name, img, price, discount_price }));
 
   const homeJsonLd = {
     '@context': 'https://schema.org',
@@ -53,7 +60,9 @@ export default async function Page({ searchParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replaceAll('<', '\\u003c') }}
       />
-      <HomePageClient initialCollections={collections} />
+      <HomePageClient initialCollections={collections} bestSellers={bestSellers}>
+        <JewelleryShoppingGuide products={products} />
+      </HomePageClient>
     </>
   );
 }
