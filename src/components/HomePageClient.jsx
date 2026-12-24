@@ -3,7 +3,10 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Navbar from './Navbar';
 import Hero from './Hero';
-import Collections from './Collections';
+import GardenBox from './GardenBox';
+import RecentlyViewed from './RecentlyViewed';
+import {gardenTarget} from '../lib/gardenRoutes.mjs';
+import {useCart} from './cartStore';
 import Contact from './Contact';
 import FAQ from './FAQ';
 import Footer from './Footer';
@@ -25,8 +28,9 @@ const slugify = (text) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-export default function HomePageClient({ initialCollections = [], bestSellers, children }) {
+export default function HomePageClient({ initialCollections = [], products, bestSellers, children }) {
   const router = useRouter();
+  const {setIsCartOpen}=useCart();
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   // Modal states
@@ -55,35 +59,27 @@ export default function HomePageClient({ initialCollections = [], bestSellers, c
       }
     }
 
-    const scrollToTarget = (selectorOrId) => {
-      const target =
-        document.querySelector(selectorOrId) ||
-        document.getElementById(selectorOrId.replace(/^#/, ''));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return true;
+    const navigate = () => {
+      const hash=window.location.hash;
+      const target=gardenTarget(hash);
+      if(target){
+        if(target.startsWith('/#')) window.location.replace(target.slice(1));
+        else router.replace(target);
+        return;
       }
-      return false;
-    };
-
-    const rawHash = window.location.hash;
-    if (rawHash) {
-      const normalised = rawHash === '#collection' ? '#collections' : rawHash;
-      [200, 500, 1000].forEach((delay) => setTimeout(() => scrollToTarget(normalised), delay));
-    }
-
-    const navbar = document.getElementById('navbar');
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        navbar?.classList.add('scrolled');
-      } else {
-        navbar?.classList.remove('scrolled');
+      if(hash==='#bag' || hash==='#search'){
+        if(hash==='#bag')setIsCartOpen(true);
+        else setIsDrawerOpen(true);
+        history.replaceState(null,'',window.location.pathname+window.location.search);
+        return;
       }
+      const id=hash==='#collection'?'collections':hash.slice(1);
+      if(id) document.getElementById(id)?.scrollIntoView({block:'start'});
     };
-    window.addEventListener('scroll', handleScroll);
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [router]);
+    navigate();
+    window.addEventListener('hashchange',navigate);
+    return ()=>window.removeEventListener('hashchange',navigate);
+  }, [router,setIsCartOpen]);
 
   // Navigate to canonical product route
   const handleOpenProduct = (prod) => {
@@ -100,22 +96,12 @@ export default function HomePageClient({ initialCollections = [], bestSellers, c
     router.push(`/collections/${slug}`);
   };
 
-  const handleGoCollections = () => {
-    const el = document.getElementById('collections');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      router.push('/collections');
-    }
-  };
-
   return (
     <div className="home-page">
       <Navbar
         onOrderSamples={() => setIsOrderModalOpen(true)}
         onToggleDrawer={() => setIsDrawerOpen(true)}
         onGoHome={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        onGoCollections={handleGoCollections}
       />
 
       <MenuDrawer
@@ -126,17 +112,10 @@ export default function HomePageClient({ initialCollections = [], bestSellers, c
       />
 
       <main id="main-content" tabIndex={-1}>
-        <div>
-          <Hero />
-          <Collections
-            bestSellers={bestSellers}
-            initialCollections={initialCollections}
-            onSelectCollection={handleSelectCollection}
-            onOpenProduct={handleOpenProduct}
-          />
-        </div>
-
-        {children}
+        <Hero products={products} collections={initialCollections}/>
+        <GardenBox products={products} bestSellers={products.filter(p=>bestSellers.some(b=>b.id===p.id))}/>
+        <div className="rg-wrap"><RecentlyViewed onOpenProduct={handleOpenProduct}/></div>
+        <div id="guides">{children}</div>
         <FAQ />
         <Contact />
       </main>

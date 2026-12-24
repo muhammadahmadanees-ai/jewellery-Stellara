@@ -60,7 +60,7 @@ export default async function Page({ searchParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd).replaceAll('<', '\\u003c') }}
       />
-      <HomePageClient initialCollections={collections} bestSellers={bestSellers}>
+      <HomePageClient initialCollections={collections} products={products} bestSellers={bestSellers}>
         <JewelleryShoppingGuide products={products} />
       </HomePageClient>
     </>

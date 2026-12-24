@@ -1,5 +1,15 @@
+import {aliases,pages} from './src/lib/gardenRoutes.mjs';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects(){
+    const routes={...aliases,...Object.fromEntries(pages.map(p=>[p,'/'+p]))};
+    return [
+      {source:'/garden',destination:'/',permanent:false},
+      ...Object.entries(routes).map(([path,destination])=>({source:'/garden/'+path,destination,permanent:false})),
+      ...['products','collections','guides'].map(group=>({source:'/garden/'+group+'/:slug',destination:'/'+group+'/:slug',permanent:false})),
+    ];
+  },
   async headers() {
     return [{
       source: '/stellara-variants/v1/:hash/:file',
