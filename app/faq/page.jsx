@@ -22,6 +22,7 @@ export default function FAQPage() {
     '@context': 'https://schema.org',
     '@graph': [
       getWebPageSchema({
+        breadcrumbs,
         title: metadata.title,
         description: metadata.description,
         url: `${SITE_URL}/faq`,
@@ -39,7 +40,7 @@ export default function FAQPage() {
       />
       <Navbar />
 
-      <main style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '60px' }}>
+      <main id="main-content" tabIndex={-1} style={{ minHeight: '80vh', paddingTop: '100px', paddingBottom: '60px' }}>
         <div className="container">
           <nav aria-label="Breadcrumb" style={{ marginBottom: '1.5rem' }}>
             <ol style={{ display: 'flex', gap: '8px', listStyle: 'none', padding: 0, margin: 0, fontSize: '0.9rem', color: '#666' }}>
