@@ -26,13 +26,13 @@ export function PolicyBody() {
           <p>By accessing our website or placing an order with STELLARA, you agree to the following Terms of Service. Please read them carefully.</p>
 
           <h2 id="about-our-products" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>About Our Products</h2>
-          <p>STELLARA jewellery is crafted with a <strong>premium China gold finish</strong> — a durable, high-shine gold-polish alloy that captures the timeless elegance of gold, without the weight, upkeep, or cost of solid gold. Each piece is finished with care, so slight variations in colour and shine are completely natural, and actual tones may appear marginally different from website images due to screen display and lighting.</p>
+          <p>China Gold is the name STELLARA uses for artificial jewellery with a gold look. It is not solid gold. The name alone does not tell you the base metal or finish, so ask about the exact piece before you buy. Product colours may appear different depending on lighting and screen display.</p>
 
           <h2 id="pricing-payment" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>Pricing & Payment</h2>
           <ul style={{ paddingLeft: '20px', marginBottom: '1rem' }}>
             <li>All prices are listed in PKR and are subject to change without prior notice</li>
-            <li>We accept Cash on Delivery (COD) and online card/bank payment</li>
-            <li>Orders are confirmed only after successful payment or COD order verification</li>
+            <li>Payment is advance only via SadaPay or bank transfer when secure checkout is available. Do not send payment if checkout is unavailable.</li>
+            <li>Orders are confirmed after verification of advance payment.</li>
           </ul>
 
           <h2 id="order-processing-delivery" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>Order Processing & Delivery</h2>

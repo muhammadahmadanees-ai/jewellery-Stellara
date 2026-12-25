@@ -36,7 +36,7 @@ export default async function Page({ searchParams }) {
   }
 
   const [collections, products, ranked] = await Promise.all([
-    getCollections(), getProducts(), getBestSellers(),
+    getCollections(), getProducts(null, true), getBestSellers(),
   ]);
   const bestSellers = ranked.slice(0, 3).map(({ id, name, img, price, discount_price }) =>
     ({ id, name, img, price, discount_price }));

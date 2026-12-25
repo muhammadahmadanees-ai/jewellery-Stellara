@@ -13,11 +13,12 @@ export default function Hero({ products, collections }) {
       <div>
         <h1 className="rg-label">Artificial Jewellery in Pakistan</h1>
         <div className="rg-tagline">Stellar<br/>jewellery,<br/><em>starry nights.</em></div>
-        <p>Explore zircon earrings, China Gold pendants and matching sets. Gather your favourites in a jewellery box. We deliver across Pakistan.</p>
+        <p>Explore zircon earrings, China Gold pendants and matching sets. Gather your favourites in a jewellery box. We ship from Lahore across Pakistan.</p>
         <div className="rg-row">
           <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
           <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
         </div>
+        <p><Link href="/artificial-jewellery-lahore">Shopping from Lahore or Punjab?</Link> Payment is in advance via SadaPay or bank transfer when secure checkout is available.</p>
       </div>
       <div className="rg-scene">
         <svg viewBox="0 0 100 100" aria-hidden="true">{Array.from({length:8},(_,i)=>

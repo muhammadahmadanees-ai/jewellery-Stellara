@@ -2,6 +2,7 @@ import { Outfit } from 'next/font/google';
 import './globals.css';
 import './storefront.css';
 import './garden.css';
+import AnalyticsConsent from '../src/components/AnalyticsConsent';
 import { CartProvider } from '../src/components/CartContext';
 import { getOrganizationSchema, getWebSiteSchema } from '../src/lib/data';
 
@@ -25,6 +26,7 @@ export const metadata = {
     },
   },
   category: 'shopping',
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
 };
 
 // Sitewide JSON-LD (@graph containing Organization and WebSite)
@@ -53,6 +55,7 @@ export default function RootLayout({ children }) {
         <a className="skip-content" href="#main-content">Skip to content</a>
         <CartProvider>
           {children}
+          <AnalyticsConsent />
         </CartProvider>
       </body>
     </html>

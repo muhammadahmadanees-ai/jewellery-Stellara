@@ -1,0 +1,8 @@
+# Verified buyer reviews — proposal only
+No database migration, policy or frontend rating implemented. No fabricated reviews.
+
+1. After delivery/closure, send a single-use opaque invitation associated with order line(s), not a public email or order ID. Verify that order is delivered and contains the product; allow one review per order line and later updates moderated. Owner chooses invitation channel and timing; no automatic outreach yet.
+2. Proposed tables (not applied): review_invites (invite_hash, order_id, product_id, expiry, redeemed_at); product_reviews (id, product_id, order_id, order_line_id, rating 1–5, title, body, display_name, moderation status, created/updated timestamps). Confirm actual checkout schema/line IDs and retention first; never expose order identifiers or contact details.
+3. Server-only token creation/validation, uniqueness and rate limits; anonymous read only via a public approved-reviews view containing product ID, display alias, rating, text and date. RLS denies direct public writes and personal data access; moderated by authorised staff, no positive-only filter. Permit genuine critical feedback, reject abuse/PII, record moderation decisions.
+4. Render approved reviews visibly on their respective product pages. Compute aggregate count and rating from those same approved reviews, no Organization rating; omit markup entirely when zero. Ensure structured data matches visible reviews.
+5. Test expired/reused tokens, access control, deleted reviews, duplicate line IDs, public PII exposure and aggregate consistency. Obtain owner approval for schema/RLS, moderation, retention, copy and rollout before any database write.

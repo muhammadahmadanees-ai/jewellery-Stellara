@@ -4,7 +4,7 @@
     "description": "Shop artificial jewellery online in Pakistan at STELLARA. Explore China Gold earrings, pendants with chains and matching sets for everyday wear and weddings."
   },
   "/about": {
-    "title": "About STELLARA | Artificial Jewellery in Pakistan",
+    "title": "About STELLARA | Online Jewellery Store",
     "description": "Learn about STELLARA jewellery, delivery across Pakistan and return conditions. Contact us by email, WhatsApp or Instagram."
   },
   "/collections": {
@@ -21,99 +21,119 @@
   },
   "/collections/zircon-earrings": {
     "title": "Zircon Earrings in Pakistan | Studs & Drops | STELLARA",
-    "description": "Shop zircon earrings in Pakistan, from halo studs to butterfly drops and heart huggies. Compare shapes, colours and prices in rupees at STELLARA."
+    "description": "Shop zircon earrings in Pakistan, from halo studs to butterfly drops and heart huggies. Compare shapes, colours and prices in rupees at STELLARA.",
+    "copy": "Compare halo studs, star studs, huggie hoops and drop earrings by shape and colour. China Gold describes the gold look, not the base metal; ask about fastening and measurements before choosing a design."
   },
   "/collections/zircon-pendants": {
     "title": "Zircon Pendants with Chains in Pakistan | STELLARA",
-    "description": "Compare zircon pendants with chains at STELLARA Pakistan. Choose a round halo, a teardrop or a geometric arch and check current prices in rupees."
+    "description": "Compare zircon pendants with chains at STELLARA Pakistan. Choose a round halo, a teardrop or a geometric arch and check current prices in rupees.",
+    "copy": "Explore halo, teardrop, sunburst and geometric pendants with chains. Compare the pendant shape with your neckline and ask about chain length and pendant dimensions before ordering."
   },
   "/collections/zircon-pendant-set": {
     "title": "Zircon Pendant Sets in Pakistan | STELLARA Jewellery",
-    "description": "Shop matching zircon pendant and earring sets in Pakistan. Compare floral and oval designs and see which STELLARA suites include a matching ring."
+    "description": "Shop matching zircon pendant and earring sets in Pakistan. Compare floral and oval designs and see which STELLARA suites include a matching ring.",
+    "copy": "Compare coordinated pendants and earrings by shape, colour and price. Some sets also include a ring; check the individual listing and confirm ring size before choosing."
   },
   "/products/the-empress-rhombus-drops": {
     "stone": "AAA-grade zircon",
     "title": "The Empress Rhombus Drops – Zircon Earrings | STELLARA",
-    "description": "Shop The Empress Rhombus Drops at STELLARA Pakistan. Discover rhombus drops with a teardrop centre. Check the current price in PKR and delivery details."
+    "description": "Shop The Empress Rhombus Drops at STELLARA Pakistan. Discover rhombus drops with a teardrop centre. Check the current price in PKR and delivery details.",
+    "copy": "Geometric rhombus drops with a faceted teardrop centre. Includes one pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-silver-halo-studs": {
     "stone": "AAA-grade zircon",
     "title": "The Silver Halo Studs – Zircon Earrings | STELLARA",
-    "description": "Shop The Silver Halo Studs at STELLARA Pakistan. Discover round halo studs with a faceted centre. Check the current price in PKR and delivery details."
+    "description": "Shop The Silver Halo Studs at STELLARA Pakistan. Discover round halo studs with a faceted centre. Check the current price in PKR and delivery details.",
+    "copy": "Circular studs with a double halo around the round centre. Includes one pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-golden-halo-studs": {
     "stone": "AAA-grade zircon",
     "title": "The Golden Halo Studs – Zircon Earrings | STELLARA",
-    "description": "Shop The Golden Halo Studs at STELLARA Pakistan. Discover gold-tone circular halo studs. Check the current price in PKR and delivery details."
+    "description": "Shop The Golden Halo Studs at STELLARA Pakistan. Discover gold-tone circular halo studs. Check the current price in PKR and delivery details.",
+    "copy": "Gold-tone circular studs with a double halo around the round centre. Includes one pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-celestial-star-studs": {
     "stone": "AAA-grade zircon",
     "title": "The Celestial Star Studs – Zircon Earrings | STELLARA",
-    "description": "Shop The Celestial Star Studs at STELLARA Pakistan. Discover eight-point star stud earrings. Check the current price in PKR and delivery details."
+    "description": "Shop The Celestial Star Studs at STELLARA Pakistan. Discover eight-point star stud earrings. Check the current price in PKR and delivery details.",
+    "copy": "Eight-point star studs with a round centre and tapered rays. Includes one pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-papillon-charm-drops": {
     "stone": "AAA-grade zircon",
     "title": "The Papillon Charm Drops – Zircon Earrings | STELLARA",
-    "description": "Shop The Papillon Charm Drops at STELLARA Pakistan. Discover butterfly wing drop earrings. Check the current price in PKR and delivery details."
+    "description": "Shop The Papillon Charm Drops at STELLARA Pakistan. Discover butterfly wing drop earrings. Check the current price in PKR and delivery details.",
+    "copy": "Butterfly-wing drops with a smooth gold-tone droplet charm. Includes one pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-regal-marquise-drops": {
     "title": "The Regal Marquise Drops – China Gold Earrings | STELLARA",
-    "description": "Shop The Regal Marquise Drops at STELLARA Pakistan. Discover textured marquise drops with a smooth cone. Check the current price in PKR and delivery details."
+    "description": "Shop The Regal Marquise Drops at STELLARA Pakistan. Discover textured marquise drops with a smooth cone. Check the current price in PKR and delivery details.",
+    "copy": "Textured marquise-shaped drops with smooth gold-tone conical charms. This design has no stones. Includes one pair of earrings. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-amour-heart-huggies": {
     "stone": "AAA-grade zircon",
     "title": "The Amour Heart Huggies – Zircon Earrings | STELLARA",
-    "description": "Shop The Amour Heart Huggies at STELLARA Pakistan. Discover heart huggie hoop earrings. Check the current price in PKR and delivery details."
+    "description": "Shop The Amour Heart Huggies at STELLARA Pakistan. Discover heart huggie hoop earrings. Check the current price in PKR and delivery details.",
+    "copy": "Small curved huggie hoops with heart-shaped stations and a smooth ball accent. Includes one pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-sunburst-pendant": {
     "stone": "AAA-grade zircon",
     "title": "The Sunburst Pendant – China Gold | STELLARA",
-    "description": "Shop The Sunburst Pendant at STELLARA Pakistan. Discover vintage-style sunburst medallion with a chain. Check the current price in PKR and delivery details."
+    "description": "Shop The Sunburst Pendant at STELLARA Pakistan. Discover vintage-style sunburst medallion with a chain. Check the current price in PKR and delivery details.",
+    "copy": "Oval-centred sunburst medallion with a radiating double halo. Includes a pendant and chain. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-eternal-halo-pendant": {
     "stone": "AAA-grade zircon",
     "title": "The Eternal Halo Pendant – China Gold | STELLARA",
-    "description": "Shop The Eternal Halo Pendant at STELLARA Pakistan. Discover a round halo pendant with a chain. Check the current price in PKR and delivery details."
+    "description": "Shop The Eternal Halo Pendant at STELLARA Pakistan. Discover a round halo pendant with a chain. Check the current price in PKR and delivery details.",
+    "copy": "Round halo pendant with a faceted centre and stone-accented loop. Includes a pendant and chain. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-royal-teardrop-pendant": {
     "stone": "AAA-grade zircon",
     "title": "The Royal Teardrop Pendant – China Gold | STELLARA",
-    "description": "Shop The Royal Teardrop Pendant at STELLARA Pakistan. Discover teardrop statement pendant with a chain. Check the current price in PKR and delivery details."
+    "description": "Shop The Royal Teardrop Pendant at STELLARA Pakistan. Discover teardrop statement pendant with a chain. Check the current price in PKR and delivery details.",
+    "copy": "Oval halo pendant with a dangling teardrop accent. Includes a pendant and chain. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-radiant-sphere-pendant": {
     "stone": "AAA-grade zircon",
     "title": "The Radiant Sphere Pendant – China Gold | STELLARA",
-    "description": "Shop The Radiant Sphere Pendant at STELLARA Pakistan. Discover spherical orb pendant with a chain. Check the current price in PKR and delivery details."
+    "description": "Shop The Radiant Sphere Pendant at STELLARA Pakistan. Discover spherical orb pendant with a chain. Check the current price in PKR and delivery details.",
+    "copy": "Spherical pendant with alternating red and clear accents and gold-tone beading. Includes a pendant and chain. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/the-princess-arch-pendant": {
     "stone": "AAA-grade zircon",
     "title": "The Princess Arch Pendant – China Gold | STELLARA",
-    "description": "Shop The Princess Arch Pendant at STELLARA Pakistan. Discover geometric arch pendant with a chain. Check the current price in PKR and delivery details."
+    "description": "Shop The Princess Arch Pendant at STELLARA Pakistan. Discover geometric arch pendant with a chain. Check the current price in PKR and delivery details.",
+    "copy": "Curved geometric arch with rectangular and square centre accents and a dangling droplet. Includes a pendant and chain. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/crimson-solaris-suite": {
     "stone": "AAA-grade zircon",
     "title": "Crimson Solaris Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Crimson Solaris Suite at STELLARA Pakistan. Discover crimson oval sunburst pendant and earrings. Check the current price in PKR and delivery details."
+    "description": "Shop Crimson Solaris Suite at STELLARA Pakistan. Discover crimson oval sunburst pendant and earrings. Check the current price in PKR and delivery details.",
+    "copy": "Crimson oval sunburst pendant with a dangling teardrop and matching drop earrings. Includes a pendant, chain and pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/midnight-eclipse-suite": {
     "stone": "AAA-grade zircon",
     "title": "Midnight Eclipse Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Midnight Eclipse Suite at STELLARA Pakistan. Discover black oval pendant, earrings and ring. Check the current price in PKR and delivery details."
+    "description": "Shop Midnight Eclipse Suite at STELLARA Pakistan. Discover black oval pendant, earrings and ring. Check the current price in PKR and delivery details.",
+    "copy": "Black oval halo pendant with matching studs and a split-shank ring. Includes a pendant, chain, pair of earrings and ring. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/cosmic-mesh-suite": {
     "stone": "AAA-grade zircon",
     "title": "Cosmic Mesh Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Cosmic Mesh Suite at STELLARA Pakistan. Discover round lattice pendant and earrings. Check the current price in PKR and delivery details."
+    "description": "Shop Cosmic Mesh Suite at STELLARA Pakistan. Discover round lattice pendant and earrings. Check the current price in PKR and delivery details.",
+    "copy": "Circular lattice medallion with a geometric border and matching stud earrings. Includes a pendant, chain and pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/golden-solstice-suite": {
     "stone": "AAA-grade zircon",
     "title": "Golden Solstice Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Golden Solstice Suite at STELLARA Pakistan. Discover amber-tone oval pendant, earrings and ring. Check the current price in PKR and delivery details."
+    "description": "Shop Golden Solstice Suite at STELLARA Pakistan. Discover amber-tone oval pendant, earrings and ring. Check the current price in PKR and delivery details.",
+    "copy": "Amber-tone oval halo pendant with matching two-tier drops and ring. Includes a pendant, chain, pair of earrings and ring. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/products/luminous-petal-suite": {
     "stone": "AAA-grade zircon",
     "title": "Luminous Petal Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Luminous Petal Suite at STELLARA Pakistan. Discover white floral medallion and earrings. Check the current price in PKR and delivery details."
+    "description": "Shop Luminous Petal Suite at STELLARA Pakistan. Discover white floral medallion and earrings. Check the current price in PKR and delivery details.",
+    "copy": "White pearl-look floral medallion with round and baguette-shaped accents and matching studs. Includes a pendant, chain and pair of earrings. The zircon designs use AAA-grade zircon. Ask about base metal, finish and measurements before ordering."
   },
   "/privacy-policy": {
     "title": "Privacy Policy | STELLARA",
@@ -132,7 +152,11 @@
     "description": "Read the terms for ordering jewellery from STELLARA in Pakistan, including payment, delivery, cancellations, product care and claims for defective items."
   },
   "/guides/china-gold-jewellery": {
-    "title": "What Is China Gold Jewellery? Buying Guide | STELLARA",
+    "title": "China Gold Jewellery in Pakistan: Buying Guide | STELLARA",
     "description": "Learn what China Gold means when shopping for artificial jewellery in Pakistan, how to compare earrings and pendant sets, and how to care for your pieces."
+  },
+  "/artificial-jewellery-lahore": {
+    "title": "Artificial Jewellery in Lahore | STELLARA",
+    "description": "Shop artificial jewellery online from Lahore with STELLARA. Compare zircon earrings, pendants and sets, and check delivery, payment and returns across Punjab."
   }
 }

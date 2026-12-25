@@ -114,7 +114,7 @@ export default async function ProductDetailPage({ params }) {
 
           <ProductDetailClient product={product} relatedProducts={relatedProducts} />
         </div>
-        <p style={{textAlign:'center', marginTop:32}}><Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
+        <p style={{textAlign:'center', marginTop:32}}><Link href={product.collectionSlug === "zircon-earrings" ? "/guides/earrings" : "/guides/pendant-set"}>{product.collectionSlug === "zircon-earrings" ? "Choosing earrings for your outfit" : "Choosing a pendant and chain"}</Link> · <Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
       </main>
 
       <Footer />

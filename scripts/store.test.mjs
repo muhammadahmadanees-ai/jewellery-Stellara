@@ -72,6 +72,10 @@ test('analytics requires consent and excludes customer information',()=>{
   track('add_to_cart',cart);
   assert.equal(events.length,1);
   assert.ok(!JSON.stringify(events).includes('redacted'));
+  track('purchase',cart,{shipping:100,transaction_id:'private-order',email:'private-email',receipt:'private-receipt'});
+  assert.equal(events.length,2);
+  assert.equal(events[1][2].shipping,100);
+  assert.doesNotMatch(JSON.stringify(events),/private-/);
   delete global.window;
 });
 test('guide publication state, links and slug uniqueness',()=>{

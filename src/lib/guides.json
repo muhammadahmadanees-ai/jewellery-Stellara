@@ -66,6 +66,10 @@
       {
         "title": "Choose which piece draws attention",
         "text": "With a wide embroidered dupatta border beside your face, try the pendant with small studs first. For an open neckline and hair pulled back, try the full matching set. Photograph both combinations in the same light so that the outfit, rather than the camera exposure, guides the choice."
+      },
+      {
+        "title": "Compare the overall cost",
+        "text": "Check the set price against the current price of separate pieces you would use. Confirm which pieces are included, ask about dimensions and ring size, and add delivery before deciding."
       }
     ]
   },
@@ -147,6 +151,10 @@
       {
         "title": "Try a movement check",
         "text": "Use a pair you already own as a size reference. Turn your head, sit down and lift the dupatta once. If you find yourself freeing the earring each time, use the measurements of a shorter pair when you shop. For a head covering that fully conceals the ear, choose for comfort under the fabric."
+      },
+      {
+        "title": "Compare the fastening and fit",
+        "text": "Ask about the post, clasp or hoop opening, and compare the length and width with a pair you already own. If you wear a dupatta all day, turn your head and test the drape with a similar pair before selecting drops."
       }
     ]
   },
@@ -240,7 +248,9 @@
     "image": "https://demctbygmsrlycyaewwy.supabase.co/storage/v1/object/public/stellara-variants/v1/8e8395a8240deb3a2c2cb727a229ecb97cf84d5a617c72f6c3d211f9d69d3305/640.webp",
     "related": [
       "/guides/earrings",
-      "/guides/pendant-set"
+      "/guides/pendant-set",
+      "/guides/buying",
+      "/guides/china-gold-jewellery"
     ],
     "sections": [
       {
@@ -489,6 +499,10 @@
       {
         "title": "Before opening a gift order",
         "text": "Read the return window before ordering, especially if the gift will stay wrapped. Check the parcel promptly against the order details. At STELLARA, for an approved defective or incorrect item, the customer pays the return courier first and STELLARA reimburses that charge. Contact support before sending anything back."
+      },
+      {
+        "title": "Check the full order cost before paying",
+        "text": "Add the Rs. 100 delivery fee to your item total. Orders ship from Lahore across Pakistan, typically within 4–5 working days after confirmation. Pay in advance only through SadaPay or bank transfer when secure checkout is available. Keep your order number and check the return conditions before ordering."
       }
     ]
   },

@@ -3,6 +3,7 @@ import { cleanCollectionDescription } from './collectionDescription.js';
 import { cache } from 'react';
 import { faqs } from './faq.js';
 import { deliveryPKR } from './shipping.js';
+import { availability, effectivePrice } from './merchandising.js';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://demctbygmsrlycyaewwy.supabase.co';
@@ -76,7 +77,7 @@ export const getCollections = cache(async function getCollections() {
         id: col.id,
         slug,
         name: col.name || col.title || 'Unnamed',
-        desc: cleanCollectionDescription(col.description || col.desc),
+        desc: pages['/collections/' + slug]?.copy || cleanCollectionDescription(col.description || col.desc),
         img: col.img || col.imageurl || col.image || '',
         parentId: col.parent_id || col.parentId || '',
         type: col.type || 'collection',
@@ -129,7 +130,7 @@ export const getProducts = cache(async function getProducts(collectionId = null,
         collectionName: colName,
         collectionSlug: colSlug,
         name: prod.name || 'Unnamed Product',
-        desc: prod.description || '',
+        desc: pages['/products/' + slug]?.copy || 'See the product photos and current options. Ask STELLARA about materials, measurements and included pieces before ordering.',
         img: prod.img || '',
         parsedImg: parsed,
         defaultImg: parsed.defaultImg,
@@ -203,7 +204,7 @@ export function getOrganizationSchema() {
     },
     image: `${SITE_URL}/hero.png`,
     description:
-      'Stellara is an online destination for artificial and China gold jewellery, offering earrings, pendants and matching sets across Pakistan.',
+      'Stellara is an online destination for artificial and China gold jewellery, offering earrings, pendants and matching sets shipped from Lahore across Pakistan.',
     email: 'jewellerystellara@gmail.com',
     telephone: '+923164934759',
     contactPoint: [
@@ -273,10 +274,8 @@ export function getBreadcrumbSchema(items) {
  */
 export function getProductSchema(product) {
   const productUrl = `${SITE_URL}/products/${product.slug}`;
-  const effectivePrice = product.discountPrice || product.price;
-  const variants = Object.values(product.parsedImg?.colorStock || {});
-  const uncertain = product.stock == null || !Number.isInteger(Number(product.stock)) || Number(product.stock)<0 || String(product.stock).trim()==="" || (product.stock > 0 && variants.length && !variants.some(n => Number(n) > 0));
-  const inStock = product.stock > 0;
+  const price = effectivePrice(product);
+  const stock = availability(product);
 
   const images = product.images && product.images.length > 0 
     ? product.images 
@@ -290,7 +289,7 @@ export function getProductSchema(product) {
     '@type': 'Product',
     '@id': `${productUrl}#product`,
     name: product.name,
-    image: images,
+    image: images.map(img => new URL(img, SITE_URL).href),
     description:
       product.desc ||
       product.name,
@@ -315,7 +314,6 @@ export function getProductSchema(product) {
   }
 
   if (product.stone) {
-    schema.material = product.stone;
     schema.additionalProperty = [
       ...(schema.additionalProperty || []),
       { '@type': 'PropertyValue', name: 'Stone', value: product.stone },
@@ -326,8 +324,8 @@ export function getProductSchema(product) {
     '@type': 'Offer',
     url: productUrl,
     priceCurrency: 'PKR',
-    price: String(effectivePrice),
-    availability: uncertain ? undefined : inStock
+    price: String(price),
+    availability: stock === null ? undefined : stock === 'in_stock'
       ? 'https://schema.org/InStock'
       : 'https://schema.org/OutOfStock',
     itemCondition: 'https://schema.org/NewCondition',

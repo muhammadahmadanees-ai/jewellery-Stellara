@@ -23,7 +23,7 @@ export function PolicyBody() {
         <div style={{ fontSize: '0.95rem', lineHeight: '1.6', color: '#444' }}>
           <p style={{ fontStyle: 'italic', color: '#777', marginBottom: '1.5rem' }}>Last updated: July 19, 2026</p>
           
-          <p>At STELLARA, we strive to ensure our high-shine, premium China gold finish jewellery exceeds your expectations. Please review our policy on returns, exchanges, and refunds below.</p>
+          <p>This policy explains returns, exchanges and refunds for STELLARA jewellery. New orders use advance payment via SadaPay or bank transfer only.</p>
 
           <h2 id="eligibility-for-returns-exchanges" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>1. Eligibility for Returns & Exchanges</h2>
           <p>We accept requests for returns or exchanges <strong>only</strong> under the following circumstances:</p>
@@ -60,8 +60,8 @@ export function PolicyBody() {
             <li><strong>Replacement:</strong> We will ship a brand-new replacement of the same item to you free of charge.</li>
             <li><strong>Refund:</strong> If the item is out of stock or you prefer a refund:
               <ul style={{ paddingLeft: '20px', marginTop: '0.5rem' }}>
-                <li>For Cash on Delivery (COD) orders, the refund will be sent via bank transfer or digital wallet (JazzCash/Easypaisa).</li>
-                <li>For online prepaid orders, the refund will be credited back to your original payment method.</li>
+                <li>For past Cash on Delivery (COD) orders only, the refund will be sent via bank transfer or digital wallet (JazzCash/Easypaisa).</li>
+                <li>For advance payments, the refund will be credited back to your original payment method.</li>
               </ul>
               Please allow <strong>5 to 7 working days</strong> for the refunded amount to reflect in your account.
             </li>
