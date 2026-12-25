@@ -28,7 +28,7 @@ export function PolicyBody() {
           <ul style={{ paddingLeft: '20px', marginBottom: '1rem' }}>
             <li><strong>Personal details:</strong> name, phone number, email address, and delivery address</li>
             <li><strong>Order details:</strong> items purchased, order value, and payment method selected</li>
-            <li><strong>Payment information:</strong> processed securely through our payment partner; STELLARA does not store your full card or banking details</li>
+            <li><strong>Payment information:</strong> advance transfer receipt submitted at checkout for verification; access is restricted to authorised staff</li>
             <li><strong>Technical data:</strong> IP address, browser type, and device information collected automatically when you browse our website</li>
           </ul>
 
@@ -46,9 +46,9 @@ export function PolicyBody() {
           <p>We share your information only where necessary to fulfill your order:</p>
           <ul style={{ paddingLeft: '20px', marginBottom: '1rem' }}>
             <li>With our courier/delivery partners, to deliver your order to you</li>
-            <li>With our payment gateway provider, to process payments securely</li>
+            <li>With service providers necessary to operate checkout and deliver order notifications</li>
           </ul>
-          <p>We do not sell, rent, or trade your personal information to third parties.</p>
+          <p>We do not sell, rent, or trade your personal information to third parties. If you opt in, Google Analytics measures site usage and shopping events; we do not send contact, delivery or receipt information. You can change your choice in Cookie settings.</p>
 
           <h2 id="data-security" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>Data Security</h2>
           <p>We take reasonable measures to protect your personal information from unauthorized access or disclosure. However, no method of online transmission or storage is 100% secure, and we cannot guarantee absolute security.</p>

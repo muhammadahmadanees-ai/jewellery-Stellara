@@ -208,27 +208,6 @@ const CheckoutPage = () => {
           </div>
 
           {/* Confirmation Call / Payment Message */}
-          {orderInfo.paymentMethod === 'cod' ? (
-            <div style={{
-              background: '#fff', padding: '24px 28px',
-              borderBottom: '1px solid #eee'
-            }}>
-              <div style={{
-                border: '1.5px solid #e5e7eb', borderRadius: '10px', padding: '22px 24px'
-              }}>
-                <h3 style={{
-                  fontSize: '1.05rem', fontWeight: '700', color: '#1a1a1a',
-                  marginBottom: '10px', margin: '0 0 10px 0'
-                }}>
-                  Please Confirm Your Order
-                </h3>
-                <p style={{ color: '#555', fontSize: '0.92rem', lineHeight: '1.7', margin: 0 }}>
-                  Dear customer, we will send you an order confirmation message on your WhatsApp number.
-                  Kindly reply with <strong>Yes</strong> to confirm your order and get faster delivery.
-                </p>
-              </div>
-            </div>
-          ) : (
             <div style={{
               background: '#fff', padding: '24px 28px',
               borderBottom: '1px solid #eee'
@@ -246,24 +225,21 @@ const CheckoutPage = () => {
                 </h3>
                 <p style={{ color: '#555', fontSize: '0.92rem', lineHeight: '1.7', margin: 0 }}>
                   Dear customer, we have received your payment receipt screenshot.
-                  Our team will verify the transfer in our SadaPay account shortly.
+                  Our team will verify your SadaPay or bank transfer.
                   Once verified, your order status will be updated to <strong>Confirmed</strong>, and you will receive a confirmation email.
                   Thank you for your patience!
                 </p>
               </div>
             </div>
-          )}
 
           {/* Order Confirmed / Updates */}
           <div style={{ background: '#fff', padding: '0 28px', borderBottom: '1px solid #eee' }}>
             <div style={{ padding: '20px 0', borderBottom: '1px solid #f0f0f0' }}>
               <h4 style={{ fontSize: '0.95rem', fontWeight: '700', color: '#1a1a1a', margin: '0 0 4px 0' }}>
-                {orderInfo.paymentMethod === 'cod' ? 'Your order is being processed' : 'Your order is pending payment'}
+                Your payment receipt is awaiting verification
               </h4>
               <p style={{ color: '#666', fontSize: '0.88rem', margin: 0 }}>
-                {orderInfo.paymentMethod === 'cod'
-                  ? 'You will receive a confirmation text soon'
-                  : 'Complete payment to get your order confirmed'}
+                We will confirm the order after verifying the transfer.
               </p>
             </div>
             <div style={{ padding: '20px 0' }}>
@@ -309,7 +285,7 @@ const CheckoutPage = () => {
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: '0.8rem', color: '#0284c7'
                   }}>
-                    <i className="far fa-credit-card"></i>
+                    <i className="fas fa-university"></i>
                   </div>
                   <span style={{ color: '#555', fontSize: '0.88rem' }}>
                     SadaPay / Bank Transfer (Advance Payment) · {formatPrice(orderInfo.total)}
@@ -352,9 +328,7 @@ const CheckoutPage = () => {
                 Shipping method
               </h4>
               <p style={{ color: '#555', fontSize: '0.88rem', margin: 0 }}>
-                {orderInfo.paymentMethod === 'cod'
-                  ? 'Standard Delivery · Rs. 200'
-                  : 'Standard Delivery · Free'}
+                Standard Delivery · Rs. {deliveryPKR}
               </p>
             </div>
           </div>
@@ -450,7 +424,7 @@ const CheckoutPage = () => {
           {/* Footer */}
           <div style={{ textAlign: 'center', padding: '24px 20px' }}>
             <p style={{ color: '#999', fontSize: '0.85rem', margin: 0 }}>
-              Need help? <a href="/#contact" style={{ color: '#a53c58', textDecoration: 'none', fontWeight: '500' }}>Contact us</a>
+              Need help? <a href="/contact" style={{ color: '#a53c58', textDecoration: 'none', fontWeight: '500' }}>Contact us</a>
             </p>
           </div>
         </div>
@@ -598,7 +572,7 @@ const CheckoutPage = () => {
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: '600', fontSize: '0.9rem', color: '#1a1a1a' }}>
-                        <i className="far fa-credit-card" style={{ fontSize: '1.1rem', color: '#a53c58' }}></i>
+                        <i className="fas fa-university" style={{ fontSize: '1.1rem', color: '#a53c58' }}></i>
                         SadaPay / Bank Transfer
                       </div>
                       <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: '500' }}>Advance Payment (Delivery Charge: Rs. {deliveryPKR})</span>

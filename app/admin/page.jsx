@@ -1,5 +1,6 @@
 "use client";
 import { uploadOriginal } from '../../src/lib/adminUpload';
+import { confirmationPaymentLabel } from '../../src/lib/paymentLabel';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '../../src/supabase';
 import { parseProductImages, buildProductImgField, deductProductStock } from '../../src/components/imageHelper';
@@ -740,10 +741,7 @@ const Admin = () => {
           confirmNum = '#' + (order.id ? (order.id.includes('-') ? order.id.split('-')[0].toUpperCase() : order.id.substring(0, 8).toUpperCase()) : 'N/A');
         }
 
-        let paymentMethodText = 'Cash on Delivery (COD)';
-        if (order.message && order.message.includes('Card Payment')) {
-          paymentMethodText = 'Card Payment (Paid in Advance)';
-        }
+        const paymentMethodText = confirmationPaymentLabel(order.message);
         const qty = parseInt(order.quantity) || 1;
         const price = Number(order.selling_price) || 0;
         const totalVal = price * qty;
@@ -765,7 +763,7 @@ Thank you for your order, ${order.name || 'Customer'}! Your order has been confi
 • Email: ${order.email || 'N/A'}
 • Payment Method: ${paymentMethodText}
 
-We will notify you once your order is dispatched. Delivery usually takes 4-5 working days.
+We will notify you once your order is dispatched. Delivery usually takes 4-5 working days after confirmation.
 
 Regards,
 STELLARA`;

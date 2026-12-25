@@ -1,0 +1,15 @@
+// Same price and conservative availability rules as the storefront.
+export function effectivePrice(product) {
+  return Number(product.discountPrice || product.price);
+}
+export function availability(product) {
+  const stock = product.stock;
+  const variants = Object.values(product.parsedImg?.colorStock || product.colorStock || {});
+  if (stock == null || String(stock).trim() === '' || !Number.isInteger(Number(stock)) || Number(stock) < 0) return null;
+  if (Number(stock) > 0 && variants.length && !variants.some(n => Number(n) > 0)) return null;
+  return Number(stock) > 0 ? 'in_stock' : 'out_of_stock';
+}
+export const affordablePath = '/artificial-jewellery-under-2000';
+export function affordableProducts(products) {
+  return products.filter(p => availability(p) === 'in_stock' && effectivePrice(p) > 0 && effectivePrice(p) < 2000).sort((a,b) => effectivePrice(a)-effectivePrice(b));
+}

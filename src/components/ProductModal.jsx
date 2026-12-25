@@ -241,7 +241,7 @@ const ProductBody = ({ product, onClose, onOpenLightbox }) => {
           )}
 
           <div className="pm-caption">
-            * Premium Zircon Stones · China Gold Metal · Handcrafted Finish.
+            Ask about the material, finish and measurements of this design before ordering.
           </div>
         </div>
 

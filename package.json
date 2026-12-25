@@ -9,13 +9,14 @@
     "start": "next start",
     "lint": "eslint app src",
     "worker:media": "node --env-file-if-exists=.env.local scripts/worker.mjs",
-    "test": "node --test scripts/store.test.mjs scripts/media.test.mjs scripts/pipeline.test.mjs scripts/receipts.test.mjs",
+    "test": "node --test scripts/store.test.mjs scripts/media.test.mjs scripts/pipeline.test.mjs scripts/receipts.test.mjs scripts/merchandising.test.mjs",
     "test:seo": "node scripts/seo.mjs",
     "media:hero": "node scripts/hero-media.mjs",
     "media:check": "node --env-file-if-exists=.env.local scripts/check-media.mjs",
     "media:plan": "node --env-file-if-exists=.env.local scripts/migrate-images.mjs",
     "media:verify": "node --env-file-if-exists=.env.local scripts/publish-media-map.mjs",
-    "media:map": "node --env-file-if-exists=.env.local scripts/publish-media-map.mjs --write"
+    "media:map": "node --env-file-if-exists=.env.local scripts/publish-media-map.mjs --write",
+    "test:links": "node scripts/links.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

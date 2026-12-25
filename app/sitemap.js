@@ -1,4 +1,5 @@
 import { connection } from 'next/server';
+import { affordablePath, affordableProducts } from '../src/lib/merchandising';
 import guides from '../src/lib/guides.json';
 import pages from '../src/lib/catalogue.json';
 import { getCollections, getProducts, SITE_URL } from '../src/lib/data';
@@ -8,7 +9,7 @@ export default async function sitemap() {
   await connection();
   const [collections, products] = await Promise.all([
     getCollections(),
-    getProducts(),
+    getProducts(null, true),
   ]);
 
   if (!collections.length || !products.length) throw new Error('Catalogue unavailable for sitemap');
@@ -32,5 +33,5 @@ export default async function sitemap() {
     priority: 0.8,
   }));
 
-  return [...articles, ...staticRoutes, ...collectionRoutes, ...productRoutes];
+  return [...articles, ...staticRoutes, ...collectionRoutes, ...productRoutes, ...(affordableProducts(products).length >= 4 ? [{ url: SITE_URL + affordablePath }] : [])];
 }

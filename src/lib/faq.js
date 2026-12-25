@@ -1,9 +1,10 @@
 export const returnCourier='For approved returns of defective or incorrect jewellery, you pay the return courier charge first and STELLARA reimburses you.';
 export const faqs = [
+  {question: "How do I pay for my order?", answer: "Payment is advance only via SadaPay or bank transfer when secure checkout is available. Do not send payment if checkout is unavailable. Your order is confirmed after payment verification."},
   {question:'Who pays the return courier charge?',answer:returnCourier},
   {
     question: 'How long does delivery take?',
-    answer: 'Orders are delivered within <strong>4 to 5 working days</strong> from the date of order confirmation.'
+    answer: 'Orders ship from Lahore across Pakistan for Rs. 100 per order and are delivered within <strong>4 to 5 working days</strong> from the date of order confirmation.'
   },
   {
     question: 'What is your return policy for breakage or defects?',
@@ -15,7 +16,7 @@ export const faqs = [
   },
   {
     question: 'What is STELLARA jewellery made of?',
-    answer: 'STELLARA uses the name <strong>China Gold</strong> for artificial jewellery. Ask us about the metal and finish of a specific design before ordering.'
+    answer: 'China Gold is the name STELLARA uses for artificial jewellery with a gold look. It is not solid gold. The name alone does not tell you the base metal or finish, so ask about the exact piece before you buy.'
   },
   {
     question: 'How do I take care of my jewellery?',
