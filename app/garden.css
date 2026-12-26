@@ -61,7 +61,8 @@
 .rg-gather p{max-width:600px}
 .rg-builder{grid-template-columns:1.3fr 1fr;align-items:start;gap:40px;margin:40px 0}
 .rg-builder .rg-grid{gap:18px;margin:0}
-.rg-builder article:nth-child(3n+2){margin-top:32px}
+.rg-builder .rg-grid>article{display:flex;flex-direction:column;min-width:0}
+.rg-builder .rg-grid>article>a{display:flex;flex-direction:column;flex:1}
 .rg-builder h3{font-size:22px}
 .rg-drop{position:sticky;top:135px;background:white;font-size:15px;border:2px dashed #dfc2bc;border-radius:32px;padding:24px;max-height:calc(100dvh - 155px);overflow:auto}
 .rg-drop h3{font-size:30px}
@@ -100,7 +101,6 @@
   .rg-scene{width:min(100%,480px);margin:auto}
   .rg-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .rg-gardens .rg-grid{grid-template-columns:1fr;max-width:390px;margin:25px auto}
-  .rg-builder article:nth-child(3n+2){margin:0}
   .rg-cameo{font-size:15px;padding:6px 6px 10px}
   .rg-primary,.rg-outline{padding:11px 15px;font-size:14px}
   .rg-tagline{font-size:clamp(52px,14vw,68px)}
