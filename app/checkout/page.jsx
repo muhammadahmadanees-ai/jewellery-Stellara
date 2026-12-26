@@ -61,8 +61,13 @@ const CheckoutPage = () => {
     const shippingCharge = deliveryPKR;
     const finalTotal = cartTotal + shippingCharge;
 
-    if(process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'||!receiptFile){
-      alert('Secure checkout is unavailable. Please contact STELLARA before sending payment.');
+    if(process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'){
+      alert('Checkout is temporarily unavailable. Please contact STELLARA before sending payment.');
+      setStatus('idle');
+      return;
+    }
+    if(!receiptFile){
+      alert('Please upload your payment receipt before placing your order.');
       setStatus('idle');
       return;
     }
@@ -579,7 +584,7 @@ const CheckoutPage = () => {
                     </div>
                   </div>
 
-                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? <p role="alert">Secure checkout is temporarily unavailable. Please do not send payment.</p> : paymentMethod === 'card' && (
+                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? <p role="alert">Ordering is temporarily paused. Please do not send payment. <a href="/contact">Contact STELLARA for help.</a></p> : paymentMethod === 'card' && (
                     <div style={{
                       marginTop: '16px',
                       padding: '20px',
@@ -588,10 +593,10 @@ const CheckoutPage = () => {
                       backgroundColor: 'rgba(197, 168, 128, 0.02)',
                     }}>
                       <h4 style={{ margin: '0 0 12px 0', fontSize: '0.95rem', fontWeight: '700', color: '#1a1a1a' }}>
-                        Advance Payment via SadaPay
+                        Advance Payment via SadaPay or Bank Transfer
                       </h4>
                       <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#555', lineHeight: '1.6' }}>
-                        Please transfer the total amount of <strong>{formatPrice(cartTotal + deliveryPKR)}</strong> (Items: {formatPrice(cartTotal)} + Delivery: Rs. {deliveryPKR}) to our SadaPay account below, and upload the screenshot of the receipt:
+                        Please transfer the total amount of <strong>{formatPrice(cartTotal + deliveryPKR)}</strong> (Items: {formatPrice(cartTotal)} + Delivery: Rs. {deliveryPKR}) to the SadaPay account below. Upload your payment receipt and select Place Order. Our team confirms your order after verifying the payment.
                       </p>
                       <div style={{
                         display: 'grid',
@@ -734,7 +739,7 @@ const CheckoutPage = () => {
                     opacity: (status === 'sending' || (paymentMethod === 'card' && !receiptFile)) ? 0.7 : 1, transition: 'all 0.2s'
                   }}
                 >
-                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? 'Secure checkout unavailable' : status === 'sending' ? 'Placing Order...' : (paymentMethod === 'card' && !receiptFile) ? 'Upload Receipt to Place Order' : status === 'error' ? 'Try Again' : 'Place Order'}
+                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? 'Ordering temporarily paused' : status === 'sending' ? 'Placing Order...' : (paymentMethod === 'card' && !receiptFile) ? 'Upload Receipt to Place Order' : status === 'error' ? 'Try Again' : 'Place Order'}
                 </button>
                 {status === 'error' && (
                   <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem', marginTop: '12px', textAlign: 'center' }}>

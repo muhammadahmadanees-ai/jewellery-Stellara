@@ -38,7 +38,7 @@ export default async function LahorePage() {
     <section aria-labelledby="ordering-faq">
       <h2 id="ordering-faq">Ordering questions</h2>
       <div className="landing-faq">
-        <div><h3 id="payment">How do I pay?</h3><p>Payment is advance only via SadaPay or bank transfer when secure checkout is available. Upload the payment receipt in checkout and wait for verification. Do not send payment if checkout is unavailable.</p></div>
+        <div><h3 id="payment">How do I pay?</h3><p>Pay in advance via SadaPay or bank transfer using the details displayed at checkout. Upload your receipt and place your order. We confirm your order after verifying your payment.</p></div>
         <div><h3 id="returns">What if my item arrives damaged?</h3><p>Report a broken, defective or incorrect piece within seven days with the order details and required evidence. Change-of-mind returns are not accepted. Read the <Link href="/refund-policy">return and refund conditions</Link> for the claim process.</p></div>
         <div><h3 id="store-location">Can I shop online from Lahore?</h3><p>Yes. Choose pieces online and enter your delivery details at checkout. If you need measurements or have an order question, <Link href="/contact">contact STELLARA</Link>.</p></div>
       </div>

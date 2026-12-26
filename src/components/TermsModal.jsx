@@ -31,7 +31,7 @@ export function PolicyBody() {
           <h2 id="pricing-payment" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>Pricing & Payment</h2>
           <ul style={{ paddingLeft: '20px', marginBottom: '1rem' }}>
             <li>All prices are listed in PKR and are subject to change without prior notice</li>
-            <li>Payment is advance only via SadaPay or bank transfer when secure checkout is available. Do not send payment if checkout is unavailable.</li>
+            <li>Advance payment is required via SadaPay or bank transfer using the payment details displayed at checkout. If you cannot access the payment instructions, contact STELLARA before sending money.</li>
             <li>Orders are confirmed after verification of advance payment.</li>
           </ul>
 

@@ -111,3 +111,18 @@ test('collection copy trims pasted quotes and preserves internal punctuation', a
   assert.equal(clean("A jeweller’s choice."), "A jeweller’s choice.");
   assert.equal(clean(null), '');
 });
+
+
+test('payment instructions are clear while checkout stays fail-closed',()=>{
+  const copyPaths=['src/components/JewelleryShoppingGuide.jsx','src/components/Hero.jsx','src/lib/faq.js','src/components/TermsModal.jsx','app/artificial-jewellery-lahore/page.jsx','src/lib/guides.json'];
+  for(const path of copyPaths){
+    const content=readFileSync(path,'utf8');
+    assert.doesNotMatch(content,/when secure checkout is available/i);
+    assert.match(content,/SadaPay or bank transfer/i);
+  }
+  const checkout=readFileSync('app/checkout/page.jsx','utf8');
+  assert.match(checkout,/Ordering is temporarily paused/);
+  assert.match(checkout,/Please upload your payment receipt before placing your order/);
+  assert.match(checkout,/disabled=\{process\.env\.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'/);
+  assert.match(readFileSync('app/api/checkout/route.js','utf8'),/NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'\)return new Response\(null,\{status:503\}\)/);
+});

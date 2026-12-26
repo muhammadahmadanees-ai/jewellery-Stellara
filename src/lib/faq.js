@@ -1,6 +1,6 @@
 export const returnCourier='For approved returns of defective or incorrect jewellery, you pay the return courier charge first and STELLARA reimburses you.';
 export const faqs = [
-  {question: "How do I pay for my order?", answer: "Payment is advance only via SadaPay or bank transfer when secure checkout is available. Do not send payment if checkout is unavailable. Your order is confirmed after payment verification."},
+  {question: "How do I pay for my order?", answer: "Pay in advance via SadaPay or bank transfer using the payment details shown at checkout. Upload your receipt and place your order. We confirm your order after verifying payment."},
   {question:'Who pays the return courier charge?',answer:returnCourier},
   {
     question: 'How long does delivery take?',
