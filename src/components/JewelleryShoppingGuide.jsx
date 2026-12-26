@@ -41,8 +41,8 @@ export default function JewelleryShoppingGuide({ products }) {
       <ol style={{ paddingInlineStart: '1.4rem' }}>
         <li>Choose a piece, select any options and add it to your cart.</li>
         <li>Open checkout, enter your contact and delivery details and review the total.</li>
-        <li>Only when secure checkout is available, pay in advance via SadaPay or bank transfer using the details shown.</li>
-        <li>Upload your payment receipt, select Place Order and keep your order number.</li>
+        <li>Pay in advance via SadaPay or bank transfer using the payment details shown at checkout.</li>
+        <li>Upload your payment receipt, select Place Order and keep your order number. Our team confirms your order after verifying your payment.</li>
       </ol>
       <p>Check the <Link href="/shipping-policy">shipping details</Link> and <Link href="/refund-policy">return conditions</Link> before ordering.</p>
     </section>

@@ -18,7 +18,7 @@ export default function Hero({ products, collections }) {
           <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
           <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
         </div>
-        <p><Link href="/artificial-jewellery-lahore">Shopping from Lahore or Punjab?</Link> Payment is in advance via SadaPay or bank transfer when secure checkout is available.</p>
+        <p><Link href="/artificial-jewellery-lahore">Shopping from Lahore or Punjab?</Link> Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
       </div>
       <div className="rg-scene">
         <svg viewBox="0 0 100 100" aria-hidden="true">{Array.from({length:8},(_,i)=>
