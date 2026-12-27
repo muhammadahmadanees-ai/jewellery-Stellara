@@ -44,6 +44,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="icon" type="image/png" sizes="96x96" href="/stellara-icon/96" />
         <link rel="apple-touch-icon" sizes="180x180" href="/stellara-icon/180" />
+        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
         {/* Sitewide JSON-LD Structured Data */}
         <script

@@ -2,7 +2,8 @@
 import StoreImage from '../../src/components/StoreImage';
 import {track} from '../../src/lib/analytics';
 import { deliveryPKR } from '../../src/lib/shipping';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { cartQuoteKey, requestCartQuote, QUOTE_TTL } from '../../src/lib/checkoutQuote';
 import { useCart } from '../../src/components/cartStore';
 import { useRouter } from 'next/navigation';
 import { parseProductImages } from '../../src/components/imageHelper';
@@ -16,7 +17,34 @@ const CheckoutPage = () => {
   const [paymentMethod] = useState('card'); // card (Advance Payment)
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [receiptFile, setReceiptFile] = useState(null);
+  const [receiptQuoteKey,setReceiptQuoteKey]=useState(null);
   const [receiptPreview, setReceiptPreview] = useState('');
+  const quoteKey=cartQuoteKey(cart);
+  const total=cartTotal+deliveryPKR;
+  const enabled=process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT==='enabled';
+  const [quote,setQuote]=useState(null);
+  const [quoteAttempt,setQuoteAttempt]=useState(0);
+  const [previousQuoteKey,setPreviousQuoteKey]=useState(quoteKey);
+  if(previousQuoteKey!==quoteKey){
+    setPreviousQuoteKey(quoteKey);setQuote(null);setQuoteAttempt(n=>n+1);
+    setReceiptFile(null);setReceiptPreview('');setReceiptQuoteKey(null);
+  }
+  const confirmed=enabled && quote?.key===quoteKey && quote?.total===total && quote?.attempt===quoteAttempt && quote?.state==='confirmed';
+  useEffect(()=>{
+    if(!enabled || quoteKey==='[]') return;
+    const controller=new AbortController();
+    let timer;
+    requestCartQuote(quoteKey,total,{signal:AbortSignal.any([controller.signal,AbortSignal.timeout(15000)])}).then(()=>{
+      if(controller.signal.aborted) return;
+      setQuote({key:quoteKey,total,attempt:quoteAttempt,state:'confirmed'});
+      timer=setTimeout(()=>setQuote({key:quoteKey,total,attempt:quoteAttempt,state:'expired'}),QUOTE_TTL);
+    }).catch(()=>{
+      if(!controller.signal.aborted) setQuote({key:quoteKey,total,attempt:quoteAttempt,state:'error'});
+    });
+    return ()=>{controller.abort();clearTimeout(timer)};
+  },[enabled,quoteKey,total,quoteAttempt]);
+  const quoteForCart=quote?.key===quoteKey && quote?.attempt===quoteAttempt;
+
 
   const handleReceiptChange = (file) => {
     if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) { alert("Choose a JPEG, PNG or WebP receipt."); return; }
@@ -25,7 +53,9 @@ const CheckoutPage = () => {
       return;
     }
     pending.current=null;
+    setAttemptSignature(null);
     setReceiptFile(file);
+    setReceiptQuoteKey(quoteKey);
     const reader = new FileReader();
     reader.onloadend = () => {
       setReceiptPreview(reader.result);
@@ -47,7 +77,10 @@ const CheckoutPage = () => {
   const [orderInfo, setOrderInfo] = useState(null);
 
   const pending = useRef(null);
+  const [attemptSignature,setAttemptSignature]=useState(null);
   const busy = useRef(false);
+  const retryExisting=status==='error' && attemptSignature===JSON.stringify([formData,cart,total]);
+  const canSubmit=(confirmed || retryExisting) && receiptFile && receiptQuoteKey===quoteKey;
   const handlePlaceOrder = async e => {
     e.preventDefault();
     if(busy.current) return;
@@ -66,26 +99,24 @@ const CheckoutPage = () => {
       setStatus('idle');
       return;
     }
-    if(!receiptFile){
-      alert('Please upload your payment receipt before placing your order.');
+    if(!canSubmit){
+      alert('Confirm your cart and upload the matching receipt before placing your order. If you have already paid, contact STELLARA before sending any further payment.');
       setStatus('idle');
       return;
     }
     const signature=JSON.stringify([formData,cart,finalTotal]);
     if(pending.current?.signature!==signature) try {
-      const res = await fetch('/api/quote', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cart.map(({product,size,quantity}) => ({id:product.id,size,quantity}))),
-      });
-      if (!res.ok || (await res.json()).total !== finalTotal) throw Error();
+      await requestCartQuote(quoteKey,finalTotal,{signal:AbortSignal.timeout(15000)});
     } catch {
       setStatus('idle');
-      alert('We could not confirm your current prices or stock. Please review your selections before trying again.');
+      setQuote({key:quoteKey,total,attempt:quoteAttempt,state:'error'});
+      alert('We could not confirm current prices or stock. If you already paid, contact STELLARA before sending any further payment.');
       return;
     }
 
     if(pending.current?.signature!==signature) pending.current={signature,id:crypto.randomUUID()};
     const attempt = pending.current;
+    setAttemptSignature(signature);
     // Generate a confirmation number
     const confirmationNum = '#' + attempt.id.slice(0,8).toUpperCase();
 
@@ -157,7 +188,7 @@ const CheckoutPage = () => {
         console.warn('Email notification failed:', emailErr);
       }
 
-      if(notify) track('purchase',cart,{transaction_id:confirmationNum,shipping:shippingCharge});
+      if(notify) track('order_submitted',cart,{transaction_id:attempt.id,shipping:shippingCharge});
       setOrderInfo(savedOrderInfo);
       setStatus('success');
       clearCart();
@@ -584,7 +615,10 @@ const CheckoutPage = () => {
                     </div>
                   </div>
 
-                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? <p role="alert">Ordering is temporarily paused. Please do not send payment. <a href="/contact">Contact STELLARA for help.</a></p> : paymentMethod === 'card' && (
+                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? <p role="alert">Ordering is temporarily paused. Please do not send payment. <a href="/contact">Contact STELLARA for help.</a></p> : !confirmed ? <div role="status" style={{marginBlock:12}}>
+                    <p>{quoteForCart && ['error','expired'].includes(quote.state) ? 'Current prices or stock could not be confirmed, or the confirmation has expired. Do not send another payment. If you have already paid, contact STELLARA.' : 'Confirming current stock and prices before showing payment details…'}</p>
+                    {quoteForCart && ['error','expired'].includes(quote.state) && <button type="button" className="rg-outline" onClick={()=>setQuoteAttempt(n=>n+1)}>Check cart again</button>} <a href="/contact">Contact STELLARA</a>
+                  </div> : paymentMethod === 'card' && (
                     <div style={{
                       marginTop: '16px',
                       padding: '20px',
@@ -596,7 +630,7 @@ const CheckoutPage = () => {
                         Advance Payment via SadaPay or Bank Transfer
                       </h4>
                       <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: '#555', lineHeight: '1.6' }}>
-                        Please transfer the total amount of <strong>{formatPrice(cartTotal + deliveryPKR)}</strong> (Items: {formatPrice(cartTotal)} + Delivery: Rs. {deliveryPKR}) to the SadaPay account below. Upload your payment receipt and select Place Order. Our team confirms your order after verifying the payment.
+                        Please transfer the total amount of <strong>{formatPrice(cartTotal + deliveryPKR)}</strong> (Items: {formatPrice(cartTotal)} + Delivery: Rs. {deliveryPKR}) to the SadaPay account below. Upload your payment receipt and select Place Order. Stock and prices are checked now but are not reserved until order submission. Our team confirms your order after verifying the payment. If you already paid, do not send a second payment.
                       </p>
                       <div style={{
                         display: 'grid',
@@ -731,19 +765,19 @@ const CheckoutPage = () => {
                 </div>
                 <button
                   type="submit"
-                  disabled={process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' || status === 'sending' || (paymentMethod === 'card' && !receiptFile)}
+                  disabled={!enabled || status === 'sending' || !canSubmit}
                   style={{
                     width: '100%', padding: '16px', background: '#a53c58', color: '#fff',
                     border: 'none', borderRadius: '10px', fontSize: '0.95rem', fontWeight: '700',
-                    letterSpacing: '2px', textTransform: 'uppercase', cursor: (status === 'sending' || (paymentMethod === 'card' && !receiptFile)) ? 'not-allowed' : 'pointer',
-                    opacity: (status === 'sending' || (paymentMethod === 'card' && !receiptFile)) ? 0.7 : 1, transition: 'all 0.2s'
+                    letterSpacing: '2px', textTransform: 'uppercase', cursor: (status === 'sending' || !canSubmit) ? 'not-allowed' : 'pointer',
+                    opacity: (status === 'sending' || !canSubmit) ? 0.7 : 1, transition: 'all 0.2s'
                   }}
                 >
-                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? 'Ordering temporarily paused' : status === 'sending' ? 'Placing Order...' : (paymentMethod === 'card' && !receiptFile) ? 'Upload Receipt to Place Order' : status === 'error' ? 'Try Again' : 'Place Order'}
+                  {process.env.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled' ? 'Ordering temporarily paused' : status === 'sending' ? 'Placing Order...' : !confirmed && !retryExisting ? 'Confirm cart before payment' : !receiptFile || receiptQuoteKey!==quoteKey ? 'Upload Receipt to Place Order' : status === 'error' ? 'Try Again' : 'Place Order'}
                 </button>
                 {status === 'error' && (
                   <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem', marginTop: '12px', textAlign: 'center' }}>
-                    Something went wrong. Please try again.
+                    We could not confirm submission. Retry the same order without sending another payment, or contact STELLARA if the issue persists.
                   </p>
                 )}
               </form>

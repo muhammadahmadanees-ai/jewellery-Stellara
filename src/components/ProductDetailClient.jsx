@@ -545,6 +545,12 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                 <div style={{ paddingBottom: '14px', color: '#555', fontSize: '0.95rem', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
                   {product.stone && <p>Stone: {product.stone}</p>}
                   {product.desc || 'Contact us for details about this piece.'}
+                  <dl style={{marginTop:12}}>
+                    {product.specs?.included && <><dt><strong>Box contents</strong></dt><dd>{product.specs.included}</dd></>}
+                    {product.specs?.stone && <><dt><strong>Stone</strong></dt><dd>{product.specs.stone}</dd></>}
+                    <dt><strong>Base metal, surface finish and dimensions</strong></dt>
+                    <dd>Not yet specified for this piece. <a href="/contact">Ask STELLARA</a> before ordering.</dd>
+                  </dl>
                 </div>
               )}
             </div>

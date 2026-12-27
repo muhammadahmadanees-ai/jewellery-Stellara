@@ -2,7 +2,8 @@ import { connection } from 'next/server';
 import StoreImage from '../../src/components/StoreImage';
 import { metadataFor } from '../../src/lib/seo';
 import Link from 'next/link';
-import { getCollections, getWebPageSchema, getBreadcrumbSchema, SITE_URL } from '../../src/lib/data';
+import { getCollections, getProducts, getWebPageSchema, getBreadcrumbSchema, SITE_URL } from '../../src/lib/data';
+import {availability,effectivePrice,affordableProducts,affordablePath} from "../../src/lib/merchandising";
 import Navbar from '../../src/components/Navbar';
 import Footer from '../../src/components/Footer';
 import CartDrawer from '../../src/components/CartDrawer';
@@ -14,7 +15,9 @@ export const metadata = metadataFor('/collections');
 
 export default async function CollectionsPage() {
   await connection();
-  const collections = await getCollections();
+  const [collections,products] = await Promise.all([getCollections(),getProducts(null,true)]);
+  const selection=collections.flatMap(c=>products.filter(p=>p.collectionId===c.id && availability(p)==='in_stock' && effectivePrice(p)>0).slice(0,3));
+  const budget=affordableProducts(products).length>=4;
 
   const breadcrumbs = [
     { name: 'Home', url: `${SITE_URL}/` },
@@ -173,6 +176,24 @@ export default async function CollectionsPage() {
                 </div>
               </Link>
             ))}
+          </div>
+          <section aria-labelledby="available-designs" style={{marginTop:'3rem'}}>
+            <h2 id="available-designs">Available designs</h2>
+            {selection.length ? <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(180px,100%),1fr))',gap:'1rem',marginTop:'1rem'}}>
+              {selection.map(p=><Link key={p.id} href={'/products/'+p.slug} style={{textDecoration:'none',color:'inherit',border:'1px solid #eee',borderRadius:12,padding:12}}>
+                {p.defaultImg && <StoreImage src={p.defaultImg} alt={p.name} slot={400} style={{width:'100%',aspectRatio:'1',objectFit:'contain'}}/>}
+                <h3 style={{fontSize:'1rem',marginTop:8}}>{p.name}</h3>
+                <p>Rs. {effectivePrice(p).toLocaleString('en-PK')}</p>
+                <p style={{fontSize:'.85rem'}}>{p.specs?.included ? 'Includes '+p.specs.included : p.collectionName}{p.specs?.stone ? ' · '+p.specs.stone : ''}</p>
+              </Link>)}
+            </div>:<p>Current stock is unavailable. Browse the collections or contact STELLARA for availability.</p>}
+            {budget && <p style={{marginTop:'1rem'}}><Link href={affordablePath}>Artificial jewellery under Rs. 2,000</Link></p>}
+          </section>
+          <div style={{marginTop:'2rem',overflowX:'auto'}}>
+            <table style={{width:'100%',textAlign:'left',borderCollapse:'collapse'}}><caption>How to choose a design</caption>
+              <thead><tr><th scope="col">Type</th><th scope="col">Check before ordering</th></tr></thead>
+              <tbody><tr><td>Earrings</td><td>Pair and fastening details</td></tr><tr><td>Pendant</td><td>Chain, pendant and necklace length</td></tr><tr><td>Matching set</td><td>Exact included pieces; ring inclusion varies</td></tr></tbody>
+            </table>
           </div>
           <section aria-labelledby="zircon-buying-heading" style={{ maxWidth: '800px', margin: '3rem auto 0', lineHeight: 1.7, color: '#444' }}>
             <h2 id="zircon-buying-heading" style={{ fontFamily: 'var(--font-serif)', color: '#1a1a1c', marginBottom: '1rem' }}>Choosing zircon jewellery online</h2>

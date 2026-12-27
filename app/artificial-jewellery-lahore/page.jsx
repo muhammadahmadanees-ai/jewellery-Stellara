@@ -2,6 +2,7 @@ import Link from 'next/link';
 import CatalogueLanding from '../../src/components/CatalogueLanding';
 import { getProducts } from '../../src/lib/data';
 import { metadataFor } from '../../src/lib/seo';
+import {affordableProducts,affordablePath} from "../../src/lib/merchandising";
 import { deliveryPKR } from '../../src/lib/shipping';
 
 export const dynamic = 'force-dynamic';
@@ -33,6 +34,7 @@ export default async function LahorePage() {
     <section aria-labelledby="buying-advice">
       <h2 id="buying-advice">What to check before buying</h2>
       <p>Choose studs or drops by comparing their size against your outfit. For pendants, measure a chain you already wear; for matching sets, confirm the pieces included and ring size if applicable. Our <Link href="/guides/earrings">earring styling guide</Link> and <Link href="/guides/pendant-set">pendant set guide</Link> explain how.</p>
+      {affordableProducts(products).length>=4 && <p><Link href={affordablePath}>Artificial jewellery under Rs. 2,000</Link></p>}
       <p>China Gold is a name for artificial jewellery with a gold look, not solid gold. Ask about the metal and finish before buying; see the <Link href="/guides/china-gold-jewellery">China Gold buying guide</Link>.</p>
     </section>
     <section aria-labelledby="ordering-faq">

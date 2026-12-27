@@ -7,7 +7,6 @@ import {
   getProductBySlugOrId,
   getCollectionBySlug,
   getWebPageSchema,
-  getFAQSchema,
   SITE_URL,
 } from '../src/lib/data';
 import JewelleryShoppingGuide from '../src/components/JewelleryShoppingGuide';
@@ -50,7 +49,6 @@ export default async function Page({ searchParams }) {
         url: `${SITE_URL}/`,
         primaryImage: `${SITE_URL}/hero.png`,
       }),
-      getFAQSchema(),
     ],
   };
 

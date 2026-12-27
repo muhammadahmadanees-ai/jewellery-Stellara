@@ -126,6 +126,7 @@ export const getProducts = cache(async function getProducts(collectionId = null,
         id: prod.id,
         slug,
         stone: pages['/products/' + slug]?.stone,
+        specs: pages['/products/' + slug]?.specs,
         collectionId: prod.collection_id,
         collectionName: colName,
         collectionSlug: colSlug,
@@ -218,6 +219,7 @@ export function getOrganizationSchema() {
       },
     ],
     sameAs: ['https://www.instagram.com/jewellerystellara'],
+    hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', merchantReturnLink: SITE_URL + '/refund-policy' },
   };
 }
 
