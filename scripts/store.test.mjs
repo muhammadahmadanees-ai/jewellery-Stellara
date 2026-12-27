@@ -72,7 +72,9 @@ test('analytics requires consent and excludes customer information',()=>{
   track('add_to_cart',cart);
   assert.equal(events.length,1);
   assert.ok(!JSON.stringify(events).includes('redacted'));
-  track('purchase',cart,{shipping:100,transaction_id:'private-order',email:'private-email',receipt:'private-receipt'});
+  track('purchase',cart,{shipping:100,transaction_id:'12345678-1234-1234-1234-123456789abc'});
+  assert.equal(events.length,1);
+  track('order_submitted',cart,{shipping:100,transaction_id:'12345678-1234-1234-1234-123456789abc',email:'private-email',receipt:'private-receipt'});
   assert.equal(events.length,2);
   assert.equal(events[1][2].shipping,100);
   assert.doesNotMatch(JSON.stringify(events),/private-/);
@@ -122,7 +124,8 @@ test('payment instructions are clear while checkout stays fail-closed',()=>{
   }
   const checkout=readFileSync('app/checkout/page.jsx','utf8');
   assert.match(checkout,/Ordering is temporarily paused/);
-  assert.match(checkout,/Please upload your payment receipt before placing your order/);
-  assert.match(checkout,/disabled=\{process\.env\.NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'/);
+  assert.match(checkout,/Confirm your cart and upload the matching receipt/);
+  assert.match(checkout,/!confirmed \?/);
+  assert.match(checkout,/disabled=\{!enabled \|\| status === 'sending' \|\| !canSubmit\}/);
   assert.match(readFileSync('app/api/checkout/route.js','utf8'),/NEXT_PUBLIC_ATOMIC_CHECKOUT!=='enabled'\)return new Response\(null,\{status:503\}\)/);
 });

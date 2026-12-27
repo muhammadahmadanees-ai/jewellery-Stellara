@@ -3,6 +3,10 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import ReadingPage from '../../../src/components/ReadingPage';
+import {getProducts} from '../../../src/lib/data';
+import {availability,effectivePrice,affordableProducts,affordablePath} from '../../../src/lib/merchandising';
+import catalogue from '../../../src/lib/catalogue.json';
+import {connection} from 'next/server';
 import guides from '../../../src/lib/guides.json';
 import { metadataFor, origin } from '../../../src/lib/seo';
 
@@ -36,11 +40,16 @@ const chinaTopics = [
   'Common questions',
 ];
 
-function ChinaGold() {
+function ChinaGold({products}) {
   return <>
     <p>At STELLARA, China Gold describes artificial jewellery with a gold look. The name alone tells you neither the base metal nor how the surface was finished. If either matters to you, ask about the exact piece before buying.</p>
     <h2 id={slugify(chinaTopics[0])}>{chinaTopics[0]}</h2>
     <p>To compare designs, browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants with chains</Link> and <Link href="/collections/zircon-pendant-set">matching pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
+    {products.length>0 && <section aria-label="Gold-look designs">
+      <h3>Gold-look designs currently listed</h3>
+      <ul style={{paddingLeft:20}}>{products.map(p=><li key={p.id}><Link href={'/products/'+p.slug}>{p.name}</Link> — Rs. {effectivePrice(p).toLocaleString('en-PK')}</li>)}</ul>
+      <p>These designs are listed as China Gold or gold-tone; the label does not verify metal composition or plating. Ask about the actual material before ordering.</p>
+    </section>}
     <h2 id={slugify(chinaTopics[1])}>{chinaTopics[1]}</h2>
     <p>A solid gold purchase usually starts with questions about karat and weight. Here you are choosing a design to wear. A gold colour in a photo tells you nothing about gold content or resale value.</p>
     <p>When comparing China Gold with other artificial jewellery, look past the label. Ask what touches your skin, whether the posts and backs use the same material and what care the finish needs. A stone description such as zircon describes a different part of the piece.</p>
@@ -60,6 +69,11 @@ function ChinaGold() {
 export default async function Page({ params }) {
   const g = findGuide((await params).slug);
   if (!g) notFound();
+  const china=g['Proposed path']==='/guides/china-gold-jewellery';
+  const buying=g['Proposed path']==='/guides/buying';
+  let products=[];
+  if(china||buying){await connection();products=await getProducts(null,true).catch(()=>[]);}
+  const gold=products.filter(p=>availability(p)==='in_stock' && effectivePrice(p)>0 && /China Gold/.test(catalogue['/products/'+p.slug]?.title||'')).slice(0,6);
   const topics = g['Proposed path'] === '/guides/china-gold-jewellery' ? chinaTopics : g.sections.map(s => s.title);
   return <ReadingPage path={g['Proposed path']} title={g.H1} article={{
     headline: g.H1, image: new URL(g.image, origin).href,
@@ -67,6 +81,7 @@ export default async function Page({ params }) {
     description: (await generateMetadata({ params })).description,
   }}>
     {g.intro && <p>{g.intro}</p>}
+    <p style={{fontSize:'.9rem'}}>By <Link href="/about">STELLARA</Link></p>
     {g.status === 'published' && <figure style={{margin:'20px 0'}}>
       <Link href={g.Product}><Image unoptimized src={g.image} alt={g.Example} width={640} height={640} style={{width:'100%',maxWidth:420,height:'auto'}} /></Link>
       <figcaption>{g.Example}</figcaption>
@@ -78,8 +93,9 @@ export default async function Page({ params }) {
       <ul style={{ paddingLeft: 20 }}>{topics.map(topic =>
         <li key={topic}><a href={'#' + slugify(topic)}>{topic}</a></li>)}</ul>
     </nav>}
-    {g['Proposed path'] === '/guides/china-gold-jewellery' ? <ChinaGold /> :
+    {g['Proposed path'] === '/guides/china-gold-jewellery' ? <ChinaGold products={gold} /> :
       g.sections.map(s => <section key={s.title}><h2 id={slugify(s.title)}>{s.title}</h2><p>{s.text}</p></section>)}
+    {buying && affordableProducts(products).length>=4 && <p>Compare <Link href={affordablePath}>artificial jewellery under Rs. 2,000</Link> before adding delivery.</p>}
     {g['Proposed path'] === '/guides/care' ? (
       <p>Browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants</Link> and <Link href="/collections/zircon-pendant-set">matching sets</Link>.</p>
     ) : <p><Link href={g.Hub}>Explore the collection</Link> · <Link href={g.Product}>{g.Example}</Link></p>}

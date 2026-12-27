@@ -2,6 +2,7 @@ import {aliases,pages} from './src/lib/gardenRoutes.mjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader:false,
   async redirects(){
     const routes={...aliases,...Object.fromEntries(pages.map(p=>[p,'/'+p]))};
     return [
@@ -12,6 +13,14 @@ const nextConfig = {
   },
   async headers() {
     return [{
+      source:'/:path*',
+      headers:[
+        {key:'Content-Security-Policy-Report-Only',value:"base-uri 'self'; object-src 'none'; frame-ancestors 'self'"},
+        {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},
+        {key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=()'},
+        {key:'X-Frame-Options',value:'SAMEORIGIN'},
+      ],
+    },{
       source: '/stellara-variants/v1/:hash/:file',
       headers: [{key:'Cache-Control',value:'public, max-age=31536000, immutable'}],
     }];

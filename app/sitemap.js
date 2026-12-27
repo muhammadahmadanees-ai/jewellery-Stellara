@@ -17,7 +17,7 @@ export default async function sitemap() {
     .map(g => ({ url: SITE_URL + g['Proposed path'], lastModified: g.modified || undefined }));
   const staticRoutes = Object.keys(pages)
     .filter(path => !/^\/(products|collections|guides)\//.test(path))
-    .map(path => ({ url: SITE_URL + path }));
+    .map(path => ({ url: SITE_URL + path, lastModified: pages[path].modified || undefined }));
 
   // Dynamic collection routes
   const collectionRoutes = collections.map((col) => ({
@@ -29,6 +29,7 @@ export default async function sitemap() {
   // Dynamic product routes
   const productRoutes = products.map((prod) => ({
     url: `${SITE_URL}/products/${prod.slug}`,
+    lastModified: pages['/products/'+prod.slug]?.modified || undefined,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));

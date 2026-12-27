@@ -2,6 +2,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import {contactChannel,trackContact} from '../lib/analytics';
 
 const KEY = 'stellara-analytics-choice';
 const EVENT = 'stellara-consent-change';
@@ -39,6 +40,16 @@ export default function AnalyticsConsent() {
   const choice=useSyncExternalStore(subscribe,snapshot,serverSnapshot);
   const path=usePathname();
   const [editing,setEditing]=useState(false);
+  useEffect(()=>{
+    const click=e=>{
+      const target=e.target instanceof Element ? e.target.closest('a[href]') : null;
+      if(!target) return;
+      const channel=contactChannel(target.href);
+      if(channel) trackContact(channel);
+    };
+    document.addEventListener('click',click);
+    return ()=>document.removeEventListener('click',click);
+  },[]);
   const publicPage=!/^\/(admin|checkout)(\/|$)/.test(path);
   useEffect(()=>{
     if(!valid) return;

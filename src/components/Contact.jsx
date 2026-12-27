@@ -1,62 +1,34 @@
 "use client";
 
 import { supabase } from '../supabase';
+import {useRef,useState} from 'react';
+import {submitInquiry} from '../lib/inquiry';
+import {trackLead} from '../lib/analytics';
 
 const Contact = ({ standalone = false }) => {
   const Heading = standalone ? 'h1' : 'h2';
-  const handleSubmit = async (e) => {
+  const busy=useRef(false);
+  const [status,setStatus]=useState('idle');
+  const handleSubmit=async e=>{
     e.preventDefault();
-    const form = e.target;
-    const btn = form.querySelector('button[type="submit"]');
-    btn.textContent = 'Sending...';
-    btn.style.opacity = '0.8';
-
-    const formData = new FormData(form);
-    formData.append("access_key", "c4577e68-950f-4baf-970c-f2149c69a47a");
-    formData.append("subject", "New General Inquiry - STELLARA");
-
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData
-      });
-      const json = await response.json();
-
-      // Save to Supabase Orders Table (Non-blocking)
-      try {
-        await supabase.from('orders').insert([{
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-          type: 'General Inquiry',
-          status: 'new'
-        }]);
-      } catch (dbError) {
-        console.warn("Database logging failed:", dbError);
-      }
-
-      if (response.status === 200) {
-        btn.textContent = 'Sent Successfully!';
-        btn.style.backgroundColor = '#4caf50';
-        btn.style.color = 'white';
-        form.reset();
-        setTimeout(() => {
-          btn.textContent = 'Send Inquiry';
-          btn.style.backgroundColor = '';
-          btn.style.color = '';
-          btn.style.opacity = '1';
-        }, 3000);
-      } else {
-        alert(json.message);
-        btn.textContent = 'Send Inquiry';
-        btn.style.opacity = '1';
-      }
-    } catch (error) {
-      console.error(error);
-      alert("Something went wrong!");
-      btn.textContent = 'Send Inquiry';
-      btn.style.opacity = '1';
-    }
+    if(busy.current) return;
+    busy.current=true;
+    setStatus('sending');
+    const form=e.currentTarget;
+    const formData=new FormData(form);
+    formData.append('access_key','c4577e68-950f-4baf-970c-f2149c69a47a');
+    formData.append('subject','New General Inquiry - STELLARA');
+    try{
+      const {copySaved}=await submitInquiry(formData,{saveCopy:()=>supabase.from('orders').insert([{
+        name:formData.get('name'),email:formData.get('email'),message:formData.get('message'),type:'General Inquiry',status:'new'
+      }])});
+      if(!copySaved) console.warn('Inquiry email sent; admin copy not confirmed.');
+      trackLead();
+      form.reset();
+      setStatus('success');
+    }catch{
+      setStatus('error');
+    } finally{busy.current=false;}
   };
 
   return (
@@ -65,8 +37,8 @@ const Contact = ({ standalone = false }) => {
         <div className="contact-info">
           <Heading id="contact-us">Contact Us</Heading>
           <ul className="contact-details">
-            <li><strong>Email:</strong> jewellerystellara@gmail.com</li>
-            <li><strong>Phone:</strong> 03164934759</li>
+            <li><strong>Email:</strong> <a href="mailto:jewellerystellara@gmail.com">jewellerystellara@gmail.com</a></li>
+            <li><strong>Phone:</strong> <a href="tel:+923164934759">03164934759</a></li>
           </ul>
           <div className="about-stats" style={{ marginTop: '20px', justifyContent: 'flex-start' }}>
             <a href={`https://wa.me/923164934759?text=${encodeURIComponent("Hello Stellara Jewellery! 👋 I visited your website and I'm interested in placing an order. Could you please help me with your jewellery collections, pricing, and availability? Thank you!")}`} target="_blank" rel="noreferrer" className="social-icon whatsapp" aria-label="Chat on WhatsApp">
@@ -75,7 +47,7 @@ const Contact = ({ standalone = false }) => {
             <a href="https://www.instagram.com/jewellerystellara" target="_blank" rel="noreferrer" className="social-icon instagram" aria-label="STELLARA on Instagram">
               <i className="fab fa-instagram"></i>
             </a>
-            <a href={`https://mail.google.com/mail/?view=cm&to=jewellerystellara@gmail.com&su=${encodeURIComponent("Inquiry about Stellara Jewellery")}&body=${encodeURIComponent("Hello Stellara Jewellery! 👋\n\nI visited your website and I am interested in inquiring about your jewellery collections, pricing, and availability.\n\nThank you!")}`} target="_blank" rel="noreferrer" className="social-icon gmail" aria-label="Email STELLARA">
+            <a href="mailto:jewellerystellara@gmail.com" className="social-icon gmail" aria-label="Email STELLARA">
               <i className="fas fa-envelope"></i>
             </a>
           </div>
@@ -94,7 +66,8 @@ const Contact = ({ standalone = false }) => {
               <label htmlFor="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
             </div>
-            <button type="submit" className="btn btn-primary btn-block">Send Inquiry</button>
+            <button type="submit" className="btn btn-primary btn-block" disabled={status==='sending'}>{status==='sending'?'Sending…':'Send Inquiry'}</button>
+            <p role="status" aria-live="polite">{status==='success'?'Your inquiry was sent.':status==='error'?'We could not confirm delivery. Please try again or contact us by WhatsApp. If a timeout occurred, your message may already have arrived.':''}</p>
           </form>
         </div>
       </div>
