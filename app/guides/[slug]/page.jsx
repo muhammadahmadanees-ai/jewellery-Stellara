@@ -42,13 +42,13 @@ const chinaTopics = [
 
 function ChinaGold({products}) {
   return <>
-    <p>At STELLARA, China Gold describes artificial jewellery with a gold look. The name alone tells you neither the base metal nor how the surface was finished. If either matters to you, ask about the exact piece before buying.</p>
+    <p>At STELLARA, China Gold describes artificial jewellery with a gold look. Our pieces have a metal base. If you have a sensitivity, check the exact alloy and finish with us before ordering.</p>
     <h2 id={slugify(chinaTopics[0])}>{chinaTopics[0]}</h2>
     <p>To compare designs, browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants with chains</Link> and <Link href="/collections/zircon-pendant-set">matching pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
     {products.length>0 && <section aria-label="Gold-look designs">
       <h3>Gold-look designs currently listed</h3>
       <ul style={{paddingLeft:20}}>{products.map(p=><li key={p.id}><Link href={'/products/'+p.slug}>{p.name}</Link> — Rs. {effectivePrice(p).toLocaleString('en-PK')}</li>)}</ul>
-      <p>These designs are listed as China Gold or gold-tone; the label does not verify metal composition or plating. Ask about the actual material before ordering.</p>
+      <p>The gold tone describes the colour. It does not specify the alloy or the plating process.</p>
     </section>}
     <h2 id={slugify(chinaTopics[1])}>{chinaTopics[1]}</h2>
     <p>A solid gold purchase usually starts with questions about karat and weight. Here you are choosing a design to wear. A gold colour in a photo tells you nothing about gold content or resale value.</p>
@@ -57,7 +57,7 @@ function ChinaGold({products}) {
     <p>Start with what you already wear. Compare a favourite pair with <Link href="/products/the-silver-halo-studs">the Silver Halo Studs</Link> by asking for the diameter in millimetres. For more movement, browse <Link href="/collections/zircon-earrings">drop earrings</Link> and check their length against your collar.</p>
     <p>For a pendant, measure a chain that sits comfortably above your neckline. Compare it with the chain supplied with <Link href="/collections/zircon-pendants">a single pendant</Link>. If you want matching earrings, open the <Link href="/collections/zircon-pendant-set">pendant sets</Link> and check the listed pieces. Ring inclusion varies by design.</p>
     <h2 id={slugify(chinaTopics[3])}>{chinaTopics[3]}</h2>
-    <p>You can try a different shape or colour without buying solid gold. The trade-off is that a surface finish can change with wear. Apply perfume before putting on jewellery, wipe each piece with a dry soft cloth and store it separately away from moisture.</p>
+    <p>The colour should hold up with everyday wear. Let perfume, hairspray and makeup setting spray dry before putting on jewellery. Direct contact can cause fading. See our <Link href="/guides/care">jewellery care guide</Link> for cleaning and storage tips.</p>
     <h2 id={slugify(chinaTopics[4])}>{chinaTopics[4]}</h2>
     <h3 id="can-i-wear-it-in-the-shower">Can I wear it in the shower?</h3>
     <p>Take it off before showering. The China Gold label does not guarantee water resistance.</p>

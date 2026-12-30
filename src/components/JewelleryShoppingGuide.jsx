@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { affordablePath, affordableProducts } from '../lib/merchandising';
+import { availability, effectivePrice, affordablePath, affordableProducts } from '../lib/merchandising';
 
 const collections = [
   ['zircon-earrings', 'Zircon earrings', 'Studs, huggies and drops', 'A pair of earrings'],
@@ -8,8 +8,8 @@ const collections = [
 ];
 
 function startingPrice(products, slug) {
-  const prices = products.filter(p => p.collectionSlug === slug)
-    .map(p => p.discountPrice || p.price).filter(price => price > 0 && Number.isFinite(price));
+  const prices = products.filter(p => p.collectionSlug === slug && availability(p) === 'in_stock')
+    .map(effectivePrice).filter(price => price > 0 && Number.isFinite(price));
   return prices.length ? 'Rs. ' + Math.min(...prices).toLocaleString('en-PK') : 'See collection';
 }
 
@@ -17,7 +17,7 @@ export default function JewelleryShoppingGuide({ products }) {
   return (
     <section className="container shopping-guide" aria-labelledby="shopping-guide-heading">
       <h2 id="china-gold">What is China Gold jewellery?</h2>
-      <p>China Gold is the name STELLARA uses for artificial jewellery with a gold look. It is not solid gold. The name alone does not tell you the base metal or finish, so ask about the exact piece before you buy.</p>
+      <p>STELLARA jewellery has a metal base. China Gold describes a gold look. It is not solid gold. Ask us about the specific alloy or finish if you have a metal sensitivity.</p>
       <h2 id="shopping-guide-heading">Which artificial jewellery should you choose?</h2>
       <div style={{ overflowX: 'auto' }} role="region" aria-label="Collection comparison" tabIndex={0}>
         <table>

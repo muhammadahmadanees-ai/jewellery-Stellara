@@ -2,7 +2,7 @@ import Link from 'next/link';
 import CatalogueLanding from '../../src/components/CatalogueLanding';
 import { getProducts } from '../../src/lib/data';
 import { metadataFor } from '../../src/lib/seo';
-import {affordableProducts,affordablePath} from "../../src/lib/merchandising";
+import { affordableProducts, affordablePath, availability, effectivePrice } from "../../src/lib/merchandising";
 import { deliveryPKR } from '../../src/lib/shipping';
 
 export const dynamic = 'force-dynamic';
@@ -10,16 +10,16 @@ export const metadata = metadataFor('/artificial-jewellery-lahore');
 
 export default async function LahorePage() {
   const products = await getProducts(null, true);
-  const picks = ['zircon-earrings', 'zircon-pendants', 'zircon-pendant-set']
-    .map(slug => products.find(p => p.collectionSlug === slug && p.stock > 0 && p.defaultImg))
-    .filter(Boolean);
+  const picks = products.filter(p => p.defaultImg && availability(p) === 'in_stock' && Number.isFinite(effectivePrice(p)) && effectivePrice(p) > 0);
+  const prices = picks.map(effectivePrice);
+  const priceNote = prices.length ? ` In-stock designs start at Rs. ${Math.min(...prices).toLocaleString('en-PK')}.` : '';
   return <CatalogueLanding
     title="Artificial Jewellery in Lahore"
     path="/artificial-jewellery-lahore"
     metadata={metadata}
-    intro="STELLARA is an online jewellery store shipping from Lahore. Browse zircon earrings, pendants with chains and matching sets for everyday outfits or special occasions. We deliver across Pakistan; this page is for online ordering, not a physical shop address."
+    intro={`STELLARA Jewellery is an online-only store based in Lahore. Compare earrings, pendants with chains and matching sets.${priceNote} Delivery costs Rs. ${deliveryPKR} per order across Pakistan and takes 4–5 working days after confirmation.`}
     products={picks}
-    productHeading="Choose a piece online"
+    productHeading={picks.length ? 'In-stock jewellery and prices' : 'Browse our collections'}
     productSectionId="shop-lahore"
     collectionLinks={[
       { href: '/collections/zircon-earrings', label: 'Shop earrings' },
@@ -35,7 +35,7 @@ export default async function LahorePage() {
       <h2 id="buying-advice">What to check before buying</h2>
       <p>Choose studs or drops by comparing their size against your outfit. For pendants, measure a chain you already wear; for matching sets, confirm the pieces included and ring size if applicable. Our <Link href="/guides/earrings">earring styling guide</Link> and <Link href="/guides/pendant-set">pendant set guide</Link> explain how.</p>
       {affordableProducts(products).length>=4 && <p><Link href={affordablePath}>Artificial jewellery under Rs. 2,000</Link></p>}
-      <p>China Gold is a name for artificial jewellery with a gold look, not solid gold. Ask about the metal and finish before buying; see the <Link href="/guides/china-gold-jewellery">China Gold buying guide</Link>.</p>
+      <p>China Gold is a name for artificial jewellery with a gold look, not solid gold. Our pieces have a metal base. Learn how to compare finishes in the <Link href="/guides/china-gold-jewellery">China Gold buying guide</Link>.</p>
     </section>
     <section aria-labelledby="ordering-faq">
       <h2 id="ordering-faq">Ordering questions</h2>

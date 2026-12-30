@@ -548,7 +548,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
                   <dl style={{marginTop:12}}>
                     {product.specs?.included && <><dt><strong>Box contents</strong></dt><dd>{product.specs.included}</dd></>}
                     {product.specs?.stone && <><dt><strong>Stone</strong></dt><dd>{product.specs.stone}</dd></>}
-                    <dt><strong>Base metal, surface finish and dimensions</strong></dt>
+                    {product.specs?.material && <><dt><strong>Base material</strong></dt><dd>{product.specs.material}</dd></>}
+                    <dt><strong>Alloy, surface finish and dimensions</strong></dt>
                     <dd>Not yet specified for this piece. <a href="/contact">Ask STELLARA</a> before ordering.</dd>
                   </dl>
                 </div>
@@ -580,7 +581,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               {openSection === 'care' && (
                 <div style={{ paddingBottom: '14px', color: '#555', fontSize: '0.92rem', lineHeight: '1.6' }}>
                   <ul style={{ paddingLeft: '20px', margin: 0 }}>
-                    <li>Avoid direct contact with perfumes, deodorants, water, and hairsprays.</li>
+                    <li>Your jewellery should keep its colour with everyday wear. Direct contact with perfume, hairspray or makeup setting spray can cause fading. Apply these products first and let them dry before putting on your jewellery.</li>
+                    <li>Keep water and deodorant off your jewellery.</li>
                     <li>Always put your jewellery on last when getting dressed.</li>
                     <li>Wipe gently with a soft dry cloth after each use before storing.</li>
                     <li>Store separately in an airtight box or pouch away from sunlight.</li>

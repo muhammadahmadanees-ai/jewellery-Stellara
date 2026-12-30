@@ -26,7 +26,7 @@ export function PolicyBody() {
           <p>By accessing our website or placing an order with STELLARA, you agree to the following Terms of Service. Please read them carefully.</p>
 
           <h2 id="about-our-products" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>About Our Products</h2>
-          <p>China Gold is the name STELLARA uses for artificial jewellery with a gold look. It is not solid gold. The name alone does not tell you the base metal or finish, so ask about the exact piece before you buy. Product colours may appear different depending on lighting and screen display.</p>
+          <p>STELLARA jewellery has a metal base. China Gold describes a gold look. It is not solid gold. Ask us about the specific alloy or finish if you have a metal sensitivity. Product colours may appear different depending on lighting and screen display.</p>
 
           <h2 id="pricing-payment" style={{ color: 'var(--primary-color)', marginTop: '1.5rem', marginBottom: '0.5rem' }}>Pricing & Payment</h2>
           <ul style={{ paddingLeft: '20px', marginBottom: '1rem' }}>
