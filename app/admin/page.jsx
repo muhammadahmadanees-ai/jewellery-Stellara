@@ -1,4 +1,5 @@
 "use client";
+import ReviewAdmin, {Invite} from "../../src/components/ReviewAdmin";
 import { uploadOriginal } from '../../src/lib/adminUpload';
 import { confirmationPaymentLabel } from '../../src/lib/paymentLabel';
 import { useState, useEffect, useMemo, useRef } from 'react';
@@ -2921,6 +2922,7 @@ STELLARA`;
 
         {activeTab === 'orders' && (
           <div id="tab-orders" className="tab-content active">
+            <ReviewAdmin />
             <div className="header-action">
               <h3>Manage Orders & Inquiries</h3>
             </div>
@@ -3068,6 +3070,7 @@ STELLARA`;
                             <option value="delivered">Delivered</option>
                             <option value="closed">Closed</option>
                           </select>
+                          {(order.groupedOrders || [order]).map(line => <Invite key={line.id} order={line} />)}
                           <button className="admin-btn admin-btn-view" style={{ width: 'auto', padding: '5px 10px', fontSize: '0.8rem', background: '#3b82f6', color: '#fff', marginRight: '5px' }} onClick={() => handlePrintParcelReceipt(order)}><i className="fas fa-box"></i> Parcel Receipt</button>
                           <button className="admin-btn admin-btn-view" style={{ width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }} onClick={() => handleOpenReply(order)}><i className="fas fa-reply"></i> Reply</button>
                           <button className="admin-btn admin-btn-delete" style={{ display: 'inline-block', width: 'auto', padding: '5px 10px', fontSize: '0.8rem' }} onClick={() => deleteOrder(order.id)}><i className="fas fa-trash"></i></button>

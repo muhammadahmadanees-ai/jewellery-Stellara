@@ -1,3 +1,4 @@
+import { imageUrls } from './productMedia.js';
 import pages from './catalogue.json' with { type: 'json' };
 import { cleanCollectionDescription } from './collectionDescription.js';
 import { cache } from 'react';
@@ -280,9 +281,7 @@ export function getProductSchema(product) {
   const price = effectivePrice(product);
   const stock = availability(product);
 
-  const images = product.images && product.images.length > 0 
-    ? product.images 
-    : [product.defaultImg || `${SITE_URL}/hero.png`];
+  const images = imageUrls(product,SITE_URL);
 
   const colorKeys = product.colors ? Object.keys(product.colors) : [];
   const primaryColor = colorKeys.length > 0 ? colorKeys[0] : null;
@@ -292,7 +291,7 @@ export function getProductSchema(product) {
     '@type': 'Product',
     '@id': `${productUrl}#product`,
     name: product.name,
-    image: images.map(img => new URL(img, SITE_URL).href),
+    image: images.length ? images : undefined,
     description:
       product.desc ||
       product.name,
@@ -328,6 +327,7 @@ export function getProductSchema(product) {
   schema.offers = {
     '@type': 'Offer',
     url: productUrl,
+    seller: { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: 'STELLARA' },
     priceCurrency: 'PKR',
     price: String(price),
     availability: stock === null ? undefined : stock === 'in_stock'

@@ -45,6 +45,10 @@ export default async function PunjabPage() {
       </>}
       <p>Ordering more than one piece together? Add the listed product prices and count the Rs. {deliveryPKR} delivery fee just once. Check your final total at checkout.</p>
     </section>
+    <section lang="ur-Latn-PK">
+      <h2>Punjab mein jewellery ki delivery kitne din mein hoti hai?</h2>
+      <p>Order confirm honay ke baad aam tor par 4–5 working days lagtay hain. Aik hi order mein do ya zyada cheezein mangwayen to delivery ke Rs. {deliveryPKR} sirf aik baar denay hotay hain.</p>
+    </section>
     <section aria-labelledby="punjab-delivery">
       <h2 id="punjab-delivery">Planning an order for a wedding or gift?</h2>
       <p>Whether you are ordering for Faisalabad, Multan, Rawalpindi or another city in Punjab, count 4–5 working days from order confirmation. Allow extra time for payment verification before an event.</p>

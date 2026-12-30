@@ -1,3 +1,4 @@
+import { imageUrls } from '../src/lib/productMedia';
 import { connection } from 'next/server';
 import { affordablePath, affordableProducts } from '../src/lib/merchandising';
 import guides from '../src/lib/guides.json';
@@ -30,6 +31,7 @@ export default async function sitemap() {
   // Dynamic product routes
   const productRoutes = products.map((prod) => ({
     url: `${SITE_URL}/products/${prod.slug}`,
+    images: imageUrls(prod,SITE_URL),
     lastModified: pages['/products/'+prod.slug]?.modified || undefined,
     changeFrequency: 'weekly',
     priority: 0.8,

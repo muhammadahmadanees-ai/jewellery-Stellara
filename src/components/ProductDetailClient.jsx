@@ -164,7 +164,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             {selectedImage ? (
               <StoreImage slot={1280} loading="eager" fetchPriority="high"
                 src={selectedImage}
-                alt={[product.name, Object.keys(product.colors || {}).find(c => product.colors[c] === selectedImage)].filter(Boolean).join(' in ')}
+                alt={[[product.name, product.collectionName].filter(Boolean).join(' · '), Object.keys(product.colors || {}).find(c => product.colors[c] === selectedImage)].filter(Boolean).join(' in ')}
                 style={{
                   width: '100%',
                   height: '100%',
