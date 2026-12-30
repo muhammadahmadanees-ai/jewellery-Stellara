@@ -4,21 +4,15 @@ import StoreImage from './StoreImage';
 const featured = ['golden-solstice-suite', 'the-silver-halo-studs'];
 const money = p => 'Rs. ' + (p.discountPrice || p.price).toLocaleString('en-PK');
 
-export default function Hero({ products, collections }) {
+export function StoreIntro({ products, title = 'Artificial Jewellery in Pakistan', children }) {
   const [suite, studs] = featured.map(slug => products.find(p => p.slug === slug));
   const lead = suite || products.find(p => p.defaultImg && p !== studs);
-  const groups = collections.filter(c => !c.parentId);
-  return <>
+  return (
     <section className="rg-intro rg-wrap">
       <div>
-        <h1 className="rg-label">Artificial Jewellery in Pakistan</h1>
+        <h1 className="rg-label">{title}</h1>
         <div className="rg-tagline">Stellar<br/>jewellery,<br/><em>starry nights.</em></div>
-        <p>Explore zircon earrings, China Gold pendants and matching sets. Gather your favourites in a jewellery box. We ship from Lahore across Pakistan.</p>
-        <div className="rg-row">
-          <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
-          <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
-        </div>
-        <p><Link href="/artificial-jewellery-lahore">Shopping from Lahore or Punjab?</Link> Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
+        {children}
       </div>
       <div className="rg-scene">
         <svg viewBox="0 0 100 100" aria-hidden="true">{Array.from({length:8},(_,i)=>
@@ -33,6 +27,20 @@ export default function Hero({ products, collections }) {
         </Link>}
       </div>
     </section>
+  );
+}
+
+export default function Hero({ products, collections }) {
+  const groups = collections.filter(c => !c.parentId);
+  return <>
+    <StoreIntro products={products}>
+        <p>Shop zircon earrings, China Gold pendants and matching sets from STELLARA Jewellery. We ship from Lahore across Pakistan.</p>
+        <div className="rg-row">
+          <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
+          <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
+        </div>
+        <p><Link href="/artificial-jewellery-lahore">Shop in Lahore</Link> or <Link href="/artificial-jewellery-punjab">compare prices across Punjab</Link>. Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
+    </StoreIntro>
     <section id="collections" className="rg-wrap rg-gardens">
       <h2 id="our-collections">{groups.length===3?'Three':'Our'} little <em>gardens</em></h2>
       <div className="rg-grid">{groups.map(c=>{

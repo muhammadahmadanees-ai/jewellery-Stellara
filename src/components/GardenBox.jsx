@@ -10,7 +10,7 @@ import SavePiece from './SavePiece';
 import {useBox,write} from "../lib/gardenBox";
 export function BoxButton({id}){
   const ids=useBox();
-  return ids.includes(id)?<Link className="save-piece" href="/#box">View box →</Link>:
+  return ids.includes(id)?<Link className="save-piece" href="/#box-contents">View box →</Link>:
     <button className="save-piece" type="button" onClick={e=>{e.stopPropagation();write([...ids,id])}}>+ My box</button>;
 }
 
@@ -23,7 +23,7 @@ export default function GardenBox({products,bestSellers}){
   const [choices,setChoices]=useState({});
   const selected=products.filter(p=>ids.includes(p.id));
   const featured=['ZE-01','ZPS-02','ZE-03','ZS-01','ZE-02','ZPS-04'].map(code=>products.find(p=>p.refcode===code));
-  const picks=[...new Set([...featured,...products].filter(Boolean))].slice(0,6);
+  const picks=[...new Set([...featured,...products].filter(Boolean))];
   const items=selected.map(p=>line(p,choices[p.id]));
   const ready=items.length===ids.length && items.length>0 && items.every(x=>x && canAdd(cart,x.product,x.size,1));
   function move(){
@@ -33,18 +33,18 @@ export default function GardenBox({products,bestSellers}){
   }
   return <section className="rg-gather" id="box"><div className="rg-wrap">
     <h2>Build your <em>jewellery box</em></h2>
-    <p>Drag a piece into your box or tap “+ My box”. Choose your options, then move everything to your bag.</p>
+    <p>Drag a piece into your box or tap “+ My box”. <a href="#box-contents">View your box</a> to choose options and move pieces to your bag.</p>
     <div className="rg-builder">
-      <div className="rg-grid">{picks.map(p=><article key={p.id} draggable onDragStart={e=>e.dataTransfer.setData('text/plain',p.slug)}>
+      <div className="rg-grid">{picks.map(p=><article key={p.id} draggable={p.stock !== 0} onDragStart={e=>e.dataTransfer.setData('text/plain',p.slug)}>
         <Link href={'/products/'+p.slug}>{p.defaultImg && <StoreImage src={p.defaultImg} alt=""/>}<h3>{p.name}</h3></Link>
         <b>{rs(price(p))}</b>
-        <div><SavePiece id={p.id}/> <BoxButton id={p.id}/></div>
+        <div><SavePiece id={p.id}/> {p.stock === 0 ? <span>Sold out</span> : <BoxButton id={p.id}/>}</div>
       </article>)}</div>
-      <aside className="rg-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{
+      <aside id="box-contents" style={{ scrollMarginTop: 160 }} className="rg-drop" onDragOver={e=>e.preventDefault()} onDrop={e=>{
         e.preventDefault();
         const slug=e.dataTransfer.getData('text/plain');
         const p=products.find(x=>x.slug===slug);
-        if(p && !ids.includes(p.id))write([...ids,p.id]);
+        if(p && p.stock !== 0 && !ids.includes(p.id))write([...ids,p.id]);
       }}>
         <h3><i className="fas fa-gift" aria-hidden="true"/> My jewellery box</h3>
         {ids.length!==selected.length && <p>A piece is no longer listed. Clear your box to start again.</p>}

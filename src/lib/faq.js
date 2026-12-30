@@ -16,11 +16,11 @@ export const faqs = [
   },
   {
     question: 'What is STELLARA jewellery made of?',
-    answer: 'China Gold is the name STELLARA uses for artificial jewellery with a gold look. It is not solid gold. The name alone does not tell you the base metal or finish, so ask about the exact piece before you buy.'
+    answer: 'STELLARA jewellery has a metal base. China Gold describes a gold look. It is not solid gold. Ask us about the specific alloy or finish if you have a metal sensitivity.'
   },
   {
-    question: 'How do I take care of my jewellery?',
-    answer: 'Avoid applying perfume, lotion, or any chemical sprays directly on the jewellery, as this can affect its shine and coating over time. Apply perfume first, then wear your jewellery.'
+    question: 'Will the colour fade with everyday wear?',
+    answer: 'Your jewellery should keep its colour with everyday wear. Direct contact with perfume, hairspray or makeup setting spray can cause fading. Apply these products first and let them dry before putting on your jewellery.'
   },
   {
     question: 'How should I clean and store my pieces?',

@@ -193,8 +193,8 @@ export function getOrganizationSchema() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: 'Stellara',
-    alternateName: 'Stellara Jewellery',
+    name: 'STELLARA',
+    alternateName: 'STELLARA Jewellery',
     foundingDate: '2026',
     founder: { '@type': 'Person', name: 'Muhammad Ahmad Anees' },
     areaServed: 'PK',
@@ -232,7 +232,8 @@ export function getWebSiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
-    name: 'Stellara',
+    name: 'STELLARA',
+    alternateName: 'STELLARA Jewellery',
     publisher: {
       '@id': `${SITE_URL}/#organization`,
     },
@@ -298,11 +299,13 @@ export function getProductSchema(product) {
     sku: product.refcode || product.id,
     brand: {
       '@type': 'Brand',
-      name: 'Stellara',
+      name: 'STELLARA',
     },
 
     category: product.slug === 'the-regal-marquise-drops' ? 'Earrings' : product.collectionName || 'Jewellery',
   };
+
+  if (product.specs?.material) schema.material = product.specs.material;
 
   if (primaryColor) {
     schema.color = primaryColor;
