@@ -18,8 +18,8 @@ export default async function LahorePage() {
     path="/artificial-jewellery-lahore"
     metadata={metadata}
     intro={`STELLARA Jewellery is an online-only store based in Lahore. Compare earrings, pendants with chains and matching sets.${priceNote} Delivery costs Rs. ${deliveryPKR} per order across Pakistan and takes 4–5 working days after confirmation.`}
-    products={picks}
-    productHeading={picks.length ? 'In-stock jewellery and prices' : 'Browse our collections'}
+    products={products}
+    productHeading="All jewellery and prices"
     productSectionId="shop-lahore"
     collectionLinks={[
       { href: '/collections/zircon-earrings', label: 'Shop earrings' },
@@ -29,7 +29,7 @@ export default async function LahorePage() {
   >
     <section aria-labelledby="delivery-punjab">
       <h2 id="delivery-punjab">Artificial jewellery delivery in Punjab</h2>
-      <p>Orders ship from Lahore to destinations across Punjab and the rest of Pakistan. Standard delivery is Rs. {deliveryPKR} per order and takes 4–5 working days after confirmation. Read the <Link href="/shipping-policy">shipping policy</Link> before ordering.</p>
+      <p>Orders ship from Lahore to destinations across Punjab and the rest of Pakistan. Standard delivery is Rs. {deliveryPKR} per order and takes 4–5 working days after confirmation. <Link href="/artificial-jewellery-punjab">Compare prices including delivery in Punjab</Link> or read the <Link href="/shipping-policy">shipping policy</Link> before ordering.</p>
     </section>
     <section aria-labelledby="buying-advice">
       <h2 id="buying-advice">What to check before buying</h2>
