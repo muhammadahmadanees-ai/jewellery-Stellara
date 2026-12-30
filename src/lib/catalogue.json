@@ -24,19 +24,22 @@
     "modified": "2026-12-27"
   },
   "/collections/zircon-earrings": {
-    "title": "Zircon Earrings in Pakistan | Studs & Drops | STELLARA",
-    "description": "Shop zircon earrings in Pakistan, from halo studs to butterfly drops and heart huggies. Compare shapes, colours and prices in rupees at STELLARA.",
-    "copy": "Compare halo studs, star studs, huggie hoops and drop earrings by shape and colour. China Gold describes the gold look, not the base metal; ask about fastening and measurements before choosing a design."
+    "title": "Zircon Earring Prices in Pakistan | Studs & Drops | STELLARA",
+    "description": "Compare prices for zircon studs, huggies and drop earrings in Pakistan. Shop pairs from STELLARA in Lahore, with delivery across Pakistan.",
+    "copy": "Choose close-fitting studs for a dupatta with a wide border, huggies for a small hoop or drops for movement. Prices are per pair. The Regal Marquise Drops are a stone-free China Gold option.",
+    "modified": "2026-12-30"
   },
   "/collections/zircon-pendants": {
-    "title": "Zircon Pendants with Chains in Pakistan | STELLARA",
-    "description": "Compare zircon pendants with chains at STELLARA Pakistan. Choose a round halo, a teardrop or a geometric arch and check current prices in rupees.",
-    "copy": "Explore halo, teardrop, sunburst and geometric pendants with chains. Compare the pendant shape with your neckline and ask about chain length and pendant dimensions before ordering."
+    "title": "Zircon Pendants with Chain in Pakistan | STELLARA",
+    "description": "Shop China Gold pendants with AAA-grade zircon and a chain. Compare halo, teardrop and geometric designs, prices and delivery across Pakistan.",
+    "copy": "Each pendant comes with a chain. Try a teardrop with a V-neck or a round halo above an embroidered neckline. For a coordinated pair of earrings, browse our matching sets.",
+    "modified": "2026-12-30"
   },
   "/collections/zircon-pendant-set": {
-    "title": "Zircon Pendant Sets in Pakistan | STELLARA Jewellery",
-    "description": "Shop matching zircon pendant and earring sets in Pakistan. Compare floral and oval designs and see which STELLARA suites include a matching ring.",
-    "copy": "Compare coordinated pendants and earrings by shape, colour and price. Some sets also include a ring; check the individual listing and confirm ring size before choosing."
+    "title": "Zircon Pendant Sets with Earrings in Pakistan | STELLARA",
+    "description": "Compare zircon pendant set prices in Pakistan. Each STELLARA set includes a chain and matching earrings. See which sets also include a flexible ring.",
+    "copy": "Every set includes a zircon pendant, a chain and matching earrings. Choose studs for a simpler look or drop earrings for movement. Prices are for the complete set.",
+    "modified": "2026-12-30"
   },
   "/products/the-empress-rhombus-drops": {
     "stone": "AAA-grade zircon",
@@ -183,12 +186,13 @@
   },
   "/products/midnight-eclipse-suite": {
     "stone": "AAA-grade zircon",
-    "title": "Midnight Eclipse Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Midnight Eclipse Suite at STELLARA Pakistan. Discover black oval pendant, earrings and ring. Check the current price in PKR and delivery details.",
-    "copy": "Black oval halo pendant with matching studs and a split-shank ring. Includes a pendant, chain, pair of earrings and ring. The zircon designs use AAA-grade zircon. This piece has a metal base.",
+    "title": "Midnight Eclipse – Zircon Pendant Set with Ring | STELLARA",
+    "description": "Shop the Midnight Eclipse Suite in Pakistan. This black oval halo pendant with matching studs comes with a chain and flexible ring. See the price in PKR.",
+    "copy": "The Midnight Eclipse Suite pairs a black oval halo pendant with matching studs. The box also includes a chain and a flexible ring. The design features AAA-grade zircon on a metal base.",
     "specs": {
-      "included": "a pendant, chain, pair of earrings and ring",
-      "material": "Metal"
+      "included": "a pendant, chain, pair of earrings and flexible ring",
+      "material": "Metal",
+      "ring": "Flexible"
     },
     "modified": "2026-12-30"
   },
@@ -205,12 +209,13 @@
   },
   "/products/golden-solstice-suite": {
     "stone": "AAA-grade zircon",
-    "title": "Golden Solstice Suite – Zircon Pendant Set | STELLARA",
-    "description": "Shop Golden Solstice Suite at STELLARA Pakistan. Discover amber-tone oval pendant, earrings and ring. Check the current price in PKR and delivery details.",
-    "copy": "Amber-tone oval halo pendant with matching two-tier drops and ring. Includes a pendant, chain, pair of earrings and ring. The zircon designs use AAA-grade zircon. This piece has a metal base.",
+    "title": "Golden Solstice – Zircon Pendant Set with Ring | STELLARA",
+    "description": "Shop the Golden Solstice Suite in Pakistan. This amber-tone oval pendant with two-tier drop earrings comes with a chain and flexible ring. See the price in PKR.",
+    "copy": "The Golden Solstice Suite pairs an amber-tone oval pendant with two-tier drop earrings. The box also includes a chain and a flexible ring. The design features AAA-grade zircon on a metal base.",
     "specs": {
-      "included": "a pendant, chain, pair of earrings and ring",
-      "material": "Metal"
+      "included": "a pendant, chain, pair of earrings and flexible ring",
+      "material": "Metal",
+      "ring": "Flexible"
     },
     "modified": "2026-12-30"
   },

@@ -24,3 +24,19 @@ test('confirmation emails match the recorded advance method and never assume COD
   assert.equal(confirmationPaymentLabel('Payment Method: Card Payment (Paid in Advance)'),'Advance payment (legacy order record)');
   assert.match(confirmationPaymentLabel('Notes: Cash on Delivery'),/not recorded/);
 });
+
+import { stockPriceRange } from '../src/lib/merchandising.js';
+import pages from '../src/lib/catalogue.json' with {type:'json'};
+
+test('price summaries only include available, valid sale and regular prices', () => {
+  const missing = [{...item,stock:0},{...item,stock:null},{...item,discountPrice:'invalid'},{...item,colorStock:{Red:0}}];
+  assert.equal(stockPriceRange(missing),null);
+  assert.equal(stockPriceRange([item,...missing]),'Rs. 1,900');
+  assert.equal(stockPriceRange([item,{...item,discountPrice:null}]),'Rs. 1,900–2,200');
+});
+
+test('only the confirmed pendant sets advertise flexible rings', () => {
+  const sets = Object.entries(pages).filter(([,p])=>p.specs?.ring==='Flexible');
+  assert.deepEqual(sets.map(([path])=>path).sort(),['/products/golden-solstice-suite','/products/midnight-eclipse-suite']);
+  for (const [,p] of sets) assert.match(p.specs.included,/flexible ring/);
+});

@@ -4,7 +4,7 @@ import { availability, effectivePrice, affordablePath, affordableProducts } from
 const collections = [
   ['zircon-earrings', 'Zircon earrings', 'Studs, huggies and drops', 'A pair of earrings'],
   ['zircon-pendants', 'Zircon pendants', 'Halo, teardrop and geometric designs', 'A pendant with a chain'],
-  ['zircon-pendant-set', 'Zircon pendant sets', 'Matching designs', 'Pendant and earrings. Some sets include a ring; check the listing.'],
+  ['zircon-pendant-set', 'Zircon pendant sets', 'Matching designs', 'Pendant, chain and earrings. Selected sets include a flexible ring.'],
 ];
 
 function startingPrice(products, slug) {
@@ -34,6 +34,7 @@ export default function JewelleryShoppingGuide({ products }) {
           ))}</tbody>
         </table>
       </div>
+      <p>Looking for a matching ring? <Link href="/collections/zircon-pendant-set#sets-with-ring">Compare zircon pendant sets with a flexible ring</Link>.</p>
       <p>Explore <Link href="/collections">all collections</Link> or read our <Link href="/guides/buying">buying guide</Link> and <Link href="/guides/china-gold-jewellery">China Gold guide</Link>.</p>
       {affordableProducts(products).length >= 4 && <p>Shopping on a budget? <Link href={affordablePath}>Browse jewellery under Rs. 2,000</Link>.</p>}
       <p>For everyday styling, read our <Link href="/guides/earrings">earring guide</Link>, <Link href="/guides/pendant-set">pendant set guide</Link> or <Link href="/guides/care">jewellery care guide</Link>.</p>

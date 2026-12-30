@@ -22,6 +22,7 @@ export default async function sitemap() {
   // Dynamic collection routes
   const collectionRoutes = collections.map((col) => ({
     url: `${SITE_URL}/collections/${col.slug}`,
+    lastModified: pages['/collections/' + col.slug]?.modified || undefined,
     changeFrequency: 'weekly',
     priority: 0.8,
   }));

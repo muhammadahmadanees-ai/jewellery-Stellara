@@ -13,3 +13,13 @@ export const affordablePath = '/artificial-jewellery-under-2000';
 export function affordableProducts(products) {
   return products.filter(p => availability(p) === 'in_stock' && effectivePrice(p) > 0 && effectivePrice(p) < 2000).sort((a,b) => effectivePrice(a)-effectivePrice(b));
 }
+
+export function stockPriceRange(products) {
+  const prices = products.filter(p => availability(p) === 'in_stock')
+    .map(effectivePrice).filter(n => Number.isFinite(n) && n > 0);
+  if (!prices.length) return null;
+  const low = Math.min(...prices);
+  const high = Math.max(...prices);
+  return 'Rs. ' + low.toLocaleString('en-PK') +
+    (high === low ? '' : '–' + high.toLocaleString('en-PK'));
+}
