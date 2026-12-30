@@ -14,6 +14,7 @@ export default async function LahorePage() {
   const prices = picks.map(effectivePrice);
   const priceNote = prices.length ? ` In-stock designs start at Rs. ${Math.min(...prices).toLocaleString('en-PK')}.` : '';
   return <CatalogueLanding
+    storefront
     title="Artificial Jewellery in Lahore"
     path="/artificial-jewellery-lahore"
     metadata={metadata}

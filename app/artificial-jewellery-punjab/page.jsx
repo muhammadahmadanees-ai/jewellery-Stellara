@@ -25,6 +25,7 @@ export default async function PunjabPage() {
   })).filter(row => row.piece);
 
   return <CatalogueLanding
+    storefront
     title="Artificial Jewellery in Punjab"
     path={path}
     metadata={metadata}
