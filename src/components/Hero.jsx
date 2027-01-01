@@ -34,12 +34,13 @@ export default function Hero({ products, collections }) {
   const groups = collections.filter(c => !c.parentId);
   return <>
     <StoreIntro products={products}>
-        <p>Shop zircon earrings, China Gold pendants and matching sets from STELLARA Jewellery. We ship from Lahore across Pakistan.</p>
+        <p>Shop artificial jewellery online: AAA Zircon studs and drops, China Gold pendants with chains, and matching pendant and earring sets. We ship from Lahore across Pakistan.</p>
         <div className="rg-row">
-          <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
-          <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
+          <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop zircon pendant sets →</Link>
+          <Link className="rg-outline" href="/collections/zircon-earrings">Shop zircon earrings</Link>
         </div>
-        <p><Link href="/artificial-jewellery-lahore">Shop in Lahore</Link> or <Link href="/artificial-jewellery-lahore#punjab-cost">compare prices across Punjab</Link>. Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
+        <p><Link href="/collections/zircon-pendants">Shop China Gold pendants with chains</Link> · <Link href="/artificial-jewellery-lahore">Artificial jewellery in Lahore</Link> · <Link href="/artificial-jewellery-lahore#punjab-cost">Compare delivered prices in Punjab</Link>.</p>
+        <p>Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
     </StoreIntro>
     <section id="collections" className="rg-wrap rg-gardens">
       <h2 id="our-collections">{groups.length===3?'Three':'Our'} little <em>gardens</em></h2>

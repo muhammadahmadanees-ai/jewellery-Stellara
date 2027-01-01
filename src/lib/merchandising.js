@@ -23,3 +23,15 @@ export function stockPriceRange(products) {
   return 'Rs. ' + low.toLocaleString('en-PK') +
     (high === low ? '' : '–' + high.toLocaleString('en-PK'));
 }
+
+// Commercial comparisons use the same available stock and effective price as product cards.
+export function inStockPricedProducts(products) {
+  return products.filter(p => availability(p) === 'in_stock' &&
+    Number.isFinite(effectivePrice(p)) && effectivePrice(p) > 0)
+    .sort((a, b) => effectivePrice(a) - effectivePrice(b));
+}
+
+export function collectionPriceComparison(products, slug) {
+  const available = inStockPricedProducts(products.filter(p => p.collectionSlug === slug));
+  return { range: stockPriceRange(available), example: available[0] ?? null };
+}

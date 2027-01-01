@@ -51,7 +51,7 @@ function ChinaGold({products}) {
   return <>
     <p>At STELLARA, China Gold describes artificial jewellery with a gold look. Our pieces have a metal base. If you have a sensitivity, check the exact alloy and finish with us before ordering.</p>
     <h2 id={slugify(chinaTopics[0])}>{chinaTopics[0]}</h2>
-    <p>To compare designs, browse <Link href="/collections/zircon-earrings">zircon earrings</Link>, <Link href="/collections/zircon-pendants">zircon pendants</Link> and <Link href="/collections/zircon-pendant-set">zircon pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
+    <p>To compare designs, browse <Link href="/collections/zircon-earrings">zircon earrings</Link>, <Link href="/collections/zircon-pendants">zircon pendants</Link> and <Link href="/collections/zircon-pendant-set">zircon pendant sets</Link>. For a China Gold necklace, the pendant collection is the place to compare chain-included designs with AAA Zircon. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
     {products.length>0 && <section aria-label="Gold-look designs">
       <h3>Gold-look designs currently listed</h3>
       <ul style={{paddingLeft:20}}>{products.map(p=><li key={p.id}><Link href={'/products/'+p.slug}>{p.name}</Link> — Rs. {effectivePrice(p).toLocaleString('en-PK')}</li>)}</ul>

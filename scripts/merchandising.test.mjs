@@ -40,3 +40,14 @@ test('only the confirmed pendant sets advertise flexible rings', () => {
   assert.deepEqual(sets.map(([path])=>path).sort(),['/products/golden-solstice-suite','/products/midnight-eclipse-suite']);
   for (const [,p] of sets) assert.match(p.specs.included,/flexible ring/);
 });
+
+import { collectionPriceComparison } from '../src/lib/merchandising.js';
+test('commercial price comparison selects the cheapest available design in the correct collection', () => {
+  const earrings = {...item, collectionSlug:'zircon-earrings', slug:'earrings-sale'};
+  const other = {...earrings, slug:'regular', price:2500, discountPrice:null};
+  const candidates = [other, {...earrings, stock:0, price:100, discountPrice:null},
+    {...earrings, collectionSlug:'zircon-pendants', discountPrice:500},
+    {...earrings, stock:null, discountPrice:50}, {...earrings, discountPrice:'invalid'}, earrings];
+  assert.deepEqual(collectionPriceComparison(candidates,'zircon-earrings'), {range:'Rs. 1,900–2,500',example:earrings});
+  assert.deepEqual(collectionPriceComparison(candidates,'zircon-pendant-set'), {range:null,example:null});
+});
