@@ -81,8 +81,8 @@ for (const url of urls) {
     }
     if (path === '/guides/care') {
       test(title === 'How to Care for Artificial Jewellery | STELLARA', 'care title');
-      const words = main.match(/<p>(.*?)<\/p>/)?.[1].trim().split(/\s+/).length;
-      test(words >= 40 && words <= 60, 'care opening length');
+      const opening = main.match(/<p>(.*?)<\/p>/)?.[1];
+      test(opening === guide?.intro, 'care opening content');
       for (const slug of ['zircon-earrings','zircon-pendants','zircon-pendant-set']) {
         test(main.includes('href="/collections/'+slug+'"'), 'missing '+slug);
       }
