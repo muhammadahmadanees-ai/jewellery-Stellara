@@ -63,7 +63,8 @@ export default async function ProductDetailPage({ params }) {
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {...getProductSchema(product),aggregateRating:reviews?.summary,video:video||undefined},
+      {...getProductSchema(product),aggregateRating:reviews?.summary,subjectOf:video ? {'@id': canonicalUrl + '#film'} : undefined},
+      ...(video ? [{...video, '@id': canonicalUrl + '#film', about: {'@id': canonicalUrl + '#product'}}] : []),
       getWebPageSchema({
         breadcrumbs,
         ...metadataFor('/products/' + product.slug, product.name),

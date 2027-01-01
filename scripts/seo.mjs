@@ -101,6 +101,8 @@ for (const url of urls) {
   if(path.startsWith('/products/')){
     const product=graph.find(x=>x['@type']==='Product');
     const offer=product?.offers;
+    const video = graph.find(x=>x['@type']==='VideoObject');
+    if (video) test(product.subjectOf?.['@id'] === video['@id'] && video.about?.['@id'] === product['@id'] && !product.video && main.includes('<video'), 'video schema relationship');
     const stone = pages[path]?.stone;
     if (stone) test(main.includes(stone) && product?.additionalProperty?.some(p => p.name === 'Stone' && p.value === stone), 'stone specification');
     if (path === '/products/the-regal-marquise-drops') test(product?.material === 'Metal' && !product?.additionalProperty?.some(p=>p.name==='Stone') && !/AAA (?:cubic zirconia|zircon)|AAA-grade zircon/i.test(product?.description || '') && main.includes('No stones'), 'stone exception');
