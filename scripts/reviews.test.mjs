@@ -34,3 +34,16 @@ test('image search includes distinct colour views and skips invalid sources',()=
  assert.deepEqual(imageUrls(p,'https://test.com'),['https://test.com/a.jpg','https://test.com/b.jpg']);
  assert.equal(productVideo(p,'https://test.com'),null);
 });
+
+test('pendant films have matching local video and poster assets', async () => {
+  const {access} = await import('node:fs/promises');
+  for (const name of ['eternal-halo', 'princess-arch']) {
+    const video = productVideo({slug:'the-' + name + '-pendant'}, 'https://example.org');
+    assert.equal(video.duration, 'PT10S');
+    for (const url of [video.contentUrl, video.thumbnailUrl]) {
+      assert.ok(new URL(url).pathname.startsWith('/films/' + name + '.'));
+      await access('public' + new URL(url).pathname);
+    }
+  }
+  assert.equal(productVideo({slug:'midnight-eclipse-suite'}, 'https://example.org'), null);
+});

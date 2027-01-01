@@ -13,12 +13,28 @@ export function imageUrls(product,origin) {
   return [...urls];
 }
 
-// Only configure publicly released clips with their actual publication dates.
-const films={};
-export function productVideo(product,origin) {
-  const film=films[product.slug];
-  if(!film?.file || !film.uploadDate || !imageUrls(product,origin).length) return null;
-  return {'@type':'VideoObject',name:product.name+' up close',description:film.description,
-    contentUrl:new URL('/films/'+film.file,origin).href,thumbnailUrl:imageUrls(product,origin)[0],
-    uploadDate:film.uploadDate,duration:'PT6S'};
+const films = new Map([
+  ['the-eternal-halo-pendant', {
+    file: 'eternal-halo',
+    description: 'A close look at the round halo and faceted centre in several colours against burgundy velvet.',
+  }],
+  ['the-princess-arch-pendant', {
+    file: 'princess-arch',
+    description: 'A pink arch of geometric stones with a hanging drop, shown from the front and side.',
+  }],
+]);
+
+export function productVideo(product, origin) {
+  const film = films.get(product.slug);
+  if (!film) return null;
+  const base = new URL('/films/' + film.file, origin).href;
+  return {
+    '@type': 'VideoObject',
+    name: product.name + ' up close',
+    description: film.description,
+    contentUrl: base + '.mp4',
+    thumbnailUrl: base + '.webp',
+    uploadDate: '2027-01-01T14:21:00+05:00',
+    duration: 'PT10S',
+  };
 }

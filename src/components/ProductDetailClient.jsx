@@ -16,7 +16,7 @@ import WhatsAppButton from './WhatsAppButton';
 import ScrollToTop from './ScrollToTop';
 import { recordRecentlyViewed } from '../lib/recentlyViewed';
 
-export default function ProductDetailClient({ product, relatedProducts = [] }) {
+export default function ProductDetailClient({ product, relatedProducts = [], children }) {
   const { addToCart, setIsCartOpen } = useCart();
 
   useEffect(() => {
@@ -229,6 +229,9 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               })}
             </div>
           )}
+          {children && <a href="#product-film" style={{alignSelf:'center',color:'#933955',padding:'10px 16px'}}>
+            <span aria-hidden="true">▶ </span>Watch this pendant up close · 10s
+          </a>}
         </div>
 
         {/* Right Column: Product Info & Actions */}
@@ -628,6 +631,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
           </div>
         </div>
       </div>
+
+      {children}
 
       {/* Related Products */}
       {relatedProducts && relatedProducts.length > 0 && (

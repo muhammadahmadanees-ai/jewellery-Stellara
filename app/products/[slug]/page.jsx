@@ -117,12 +117,19 @@ export default async function ProductDetailPage({ params }) {
             </ol>
           </nav>
 
-          <ProductDetailClient product={product} relatedProducts={relatedProducts} />
-          {video && <figure style={{margin:'32px auto',maxWidth:350}}>
-            <video controls playsInline muted preload="none" poster={video.thumbnailUrl}
-              aria-label={video.name} src={video.contentUrl} style={{width:'100%',aspectRatio:'9/16',borderRadius:18}}/>
-            <figcaption>{video.description}</figcaption>
-          </figure>}
+          <ProductDetailClient product={product} relatedProducts={relatedProducts}>
+            {video && (
+              <figure id="product-film" style={{textAlign:'center',margin:'2rem auto',maxWidth:480,scrollMarginTop:120}}>
+                <h2 style={{fontFamily:'var(--font-serif)',marginBottom:16}}>{video.name}</h2>
+                <video controls playsInline muted preload="none" poster={new URL(video.thumbnailUrl).pathname}
+                  width="540" height="960" aria-label={video.name} src={new URL(video.contentUrl).pathname}
+                  style={{width:'min(100%, 340px, 39vh)',height:'auto',borderRadius:18}}>
+                  <a href={new URL(video.contentUrl).pathname}>Watch the 10-second film</a>
+                </video>
+                <figcaption style={{marginTop:12,lineHeight:1.6}}>{video.description}</figcaption>
+              </figure>
+            )}
+          </ProductDetailClient>
           <ProductFeedback data={reviews} product={product}/>
         </div>
         <p style={{textAlign:'center', marginTop:32}}><Link href={product.collectionSlug === "zircon-earrings" ? "/guides/earrings" : "/guides/pendant-set"}>{product.collectionSlug === "zircon-earrings" ? "Choosing earrings for your outfit" : "Choosing a pendant and chain"}</Link> · <Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
