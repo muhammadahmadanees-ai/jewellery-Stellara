@@ -13,6 +13,7 @@ const get = path => fetch(base + path, {redirect:'manual', headers:{'user-agent'
 const xml = await (await get('/sitemap.xml')).text();
 const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 check(urls.length === new Set(urls).size, 'duplicate sitemap entries');
+check(!urls.includes(origin+'/artificial-jewellery-punjab'), 'redirect in sitemap');
 check(urls.includes(origin+'/about'), 'About page absent from sitemap');
 check(urls.includes(origin+'/guides/care'), 'Care guide absent from sitemap');
 for (const path in pages) check(urls.includes(origin+path), 'missing '+path);
@@ -45,6 +46,10 @@ for (const url of urls) {
   const main = markup.match(/<main\b[^>]*>[^]*?<\/main>/)?.[0] || '';
   test(main.includes('id="main-content"') && markup.includes('href="#main-content"'), 'skip link');
   test(/<\/header>[^]*<main\b[^]*<\/main>[^]*<footer\b/.test(markup) && !/<(?:header|footer)\b/.test(main), 'landmarks');
+  if (path === '/artificial-jewellery-lahore') test(main.includes('id="punjab-cost"') && main.includes('delivered'), 'Punjab delivered prices');
+  test(!markup.includes('Loading collections...'), 'server collection menu');
+  const drawer = markup.match(/<aside\b[^>]*aria-label="Browse jewellery"[^>]*>[\s\S]*?<\/aside>/)?.[0];
+  for (const slug of ['zircon-earrings','zircon-pendants','zircon-pendant-set']) test(drawer?.includes('href="/collections/'+slug+'"'), 'menu link '+slug);
   if (path === '/') {
     const heading = main.match(/<h1\b[^>]*>([^]*?)<\/h1>/)?.[1];
     test(heading?.replace(/<[^>]+>/g,'').trim() === 'Artificial Jewellery in Pakistan', 'H1 spacing');
@@ -76,8 +81,8 @@ for (const url of urls) {
     }
     if (path === '/guides/care') {
       test(title === 'How to Care for Artificial Jewellery | STELLARA', 'care title');
-      const words = main.match(/<p>(.*?)<\/p>/)?.[1].trim().split(/\s+/).length;
-      test(words >= 40 && words <= 60, 'care opening length');
+      const opening = main.match(/<p>(.*?)<\/p>/)?.[1];
+      test(opening === guide?.intro, 'care opening content');
       for (const slug of ['zircon-earrings','zircon-pendants','zircon-pendant-set']) {
         test(main.includes('href="/collections/'+slug+'"'), 'missing '+slug);
       }
@@ -87,16 +92,23 @@ for (const url of urls) {
     const copy = main.match(/<\/h1>\s*<p[^>]*>([^]*?)<\/p>/)?.[1]
       ?.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replaceAll('&quot;', '"');
     test(copy && copy === copy.trim() && !/^["“]|["”]$/u.test(copy), 'clean collection copy');
-    test(copy?.startsWith(description?.replace(/[.!?]$/, '')), 'visible collection description');
+    test(copy === pages[path]?.copy, 'visible collection description');
     const list=graph.find(x=>x['@type']==='ItemList');
-    test(list?.itemListElement.map(x=>x.url).join()===links.filter(l=>l.startsWith('/products/')).map(l=>origin+l).join(),'item order');
+    const gridStart = main.indexOf('id="products-container"');
+    const gridLinks = [...new Set([...main.slice(gridStart).matchAll(/<a\b[^>]*href="(\/products\/[^"]+)"/g)].map(m=>origin+m[1]))];
+    test(gridStart >= 0 && list?.itemListElement.map(x=>x.url).join()===gridLinks.join(),'item order');
   }
   if(path.startsWith('/products/')){
     const product=graph.find(x=>x['@type']==='Product');
     const offer=product?.offers;
+    const video = graph.find(x=>x['@type']==='VideoObject');
+    if (video) test(product.subjectOf?.['@id'] === video['@id'] && video.about?.['@id'] === product['@id'] && !product.video && main.includes('<video'), 'video schema relationship');
     const stone = pages[path]?.stone;
     if (stone) test(main.includes(stone) && product?.additionalProperty?.some(p => p.name === 'Stone' && p.value === stone), 'stone specification');
-    if (path === '/products/the-regal-marquise-drops') test(!product?.material && !main.includes('AAA-grade zircon'), 'stone exception');
+    if (path === '/products/the-regal-marquise-drops') test(product?.material === 'Metal' && !product?.additionalProperty?.some(p=>p.name==='Stone') && !/AAA (?:cubic zirconia|zircon)|AAA-grade zircon/i.test(product?.description || '') && main.includes('No stones'), 'stone exception');
+    const collectionCrumb=crumbs?.itemListElement?.find(x=>x.item?.includes?.('/collections/'));
+    const collectionPath=collectionCrumb?.item && new URL(collectionCrumb.item).pathname;
+    test(collectionPath && main.includes('href="'+collectionPath+'"'), 'collection backlink');
     test(offer?.url===url && offer.priceCurrency==='PKR' && Number(offer.price)>0 && html.includes(product.name),'offer');
     test(offer?.shippingDetails.shippingRate.value===deliveryPKR && offer.shippingDetails.shippingDestination.addressCountry==='PK' && !offer.hasMerchantReturnPolicy,'shipping');
     const alias=await get(path.replace('/products/','/product/')+'?utm_source=test');
@@ -111,6 +123,8 @@ for(const row of rows){
 for(const link of new Set(rows.flatMap(x=>x.links))) {
   if(!urls.includes(origin+link)) check((await get(link)).status===200,'link '+link);
 }
+const punjab = await get('/artificial-jewellery-punjab');
+check(punjab.status === 308 && new URL(punjab.headers.get('location'), origin).pathname === '/artificial-jewellery-lahore', 'Punjab permanent redirect');
 for(const path of ['/admin','/checkout']){
   const r=await get(path), html=await r.text();
   check(r.status===200 && /name="robots" content="noindex/.test(html) && !html.includes('rel="canonical"'),path);

@@ -16,7 +16,7 @@ const Footer = () => {
           <Link href="/#box">My jewellery box</Link>
           <Link href="/collections">Zircon jewellery collections</Link>
           <Link href="/artificial-jewellery-lahore">Jewellery delivery in Lahore</Link>
-          <Link href="/artificial-jewellery-punjab">Artificial jewellery in Punjab</Link>
+          <Link href="/artificial-jewellery-lahore#punjab-cost">Artificial jewellery in Punjab</Link>
           <Link href="/about">About</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Contact</Link>

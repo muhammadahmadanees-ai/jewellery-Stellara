@@ -8,9 +8,17 @@ import { deliveryPKR } from '../../src/lib/shipping';
 export const dynamic = 'force-dynamic';
 export const metadata = metadataFor('/artificial-jewellery-lahore');
 
+const categories = [
+  ['zircon-earrings', 'Earrings'],
+  ['zircon-pendants', 'Pendants with chains'],
+  ['zircon-pendant-set', 'Matching pendant sets'],
+];
+
 export default async function LahorePage() {
   const products = await getProducts(null, true);
   const picks = products.filter(p => p.defaultImg && availability(p) === 'in_stock' && Number.isFinite(effectivePrice(p)) && effectivePrice(p) > 0);
+  const available = products.filter(p => availability(p) === "in_stock" && Number.isFinite(effectivePrice(p)) && effectivePrice(p) > 0).sort((a, b) => effectivePrice(a) - effectivePrice(b));
+  const examples = categories.map(([slug, label]) => ({ label, piece: available.find(p => p.collectionSlug === slug) })).filter(row => row.piece);
   const prices = picks.map(effectivePrice);
   const priceNote = prices.length ? ` In-stock designs start at Rs. ${Math.min(...prices).toLocaleString('en-PK')}.` : '';
   return <CatalogueLanding
@@ -30,7 +38,17 @@ export default async function LahorePage() {
   >
     <section aria-labelledby="delivery-punjab">
       <h2 id="delivery-punjab">Artificial jewellery delivery in Punjab</h2>
-      <p>Orders ship from Lahore to destinations across Punjab and the rest of Pakistan. Standard delivery is Rs. {deliveryPKR} per order and takes 4–5 working days after confirmation. <Link href="/artificial-jewellery-punjab">Compare prices including delivery in Punjab</Link> or read the <Link href="/shipping-policy">shipping policy</Link> before ordering.</p>
+      <p>Orders ship from Lahore to destinations across Punjab and the rest of Pakistan. Standard delivery is Rs. {deliveryPKR} per order and takes 4–5 working days after confirmation. <Link href="#punjab-cost">Compare prices including delivery in Punjab</Link> or read the <Link href="/shipping-policy">shipping policy</Link> before ordering.</p>
+    </section>
+    <section aria-labelledby="punjab-cost">
+      <h2 id="punjab-cost" style={{ scrollMarginTop: 160 }}>How much will one piece cost with delivery in Punjab?</h2>
+      {examples.length > 0 && <>
+        <p>These are the lowest-priced in-stock designs in each available category. Each total includes delivery for a single-item order.</p>
+        <ul>{examples.map(({ label, piece }) => (
+          <li key={piece.slug}><strong>{label}</strong> · <Link href={'/products/' + piece.slug}>{piece.name}</Link> · Rs. {(effectivePrice(piece) + deliveryPKR).toLocaleString('en-PK')} delivered</li>
+        ))}</ul>
+      </>}
+      <p>Ordering more than one piece together? Add the listed product prices and count the Rs. {deliveryPKR} delivery fee just once. Check your final total at checkout.</p>
     </section>
     <section lang="ur-Latn-PK">
       <h2>Lahore mein artificial jewellery kahan se khareedein?</h2>

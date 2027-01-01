@@ -6,6 +6,7 @@ const nextConfig = {
   async redirects(){
     const routes={...aliases,...Object.fromEntries(pages.map(p=>[p,'/'+p]))};
     return [
+      {source:'/artificial-jewellery-punjab', destination:'/artificial-jewellery-lahore', permanent:true},
       {source:'/garden',destination:'/',permanent:false},
       ...Object.entries(routes).map(([path,destination])=>({source:'/garden/'+path,destination,permanent:false})),
       ...['products','collections','guides'].map(group=>({source:'/garden/'+group+'/:slug',destination:'/'+group+'/:slug',permanent:false})),

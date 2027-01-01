@@ -63,7 +63,8 @@ export default async function ProductDetailPage({ params }) {
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {...getProductSchema(product),aggregateRating:reviews?.summary,video:video||undefined},
+      {...getProductSchema(product),aggregateRating:reviews?.summary,subjectOf:video ? {'@id': canonicalUrl + '#film'} : undefined},
+      ...(video ? [{...video, '@id': canonicalUrl + '#film', about: {'@id': canonicalUrl + '#product'}}] : []),
       getWebPageSchema({
         breadcrumbs,
         ...metadataFor('/products/' + product.slug, product.name),
@@ -132,6 +133,11 @@ export default async function ProductDetailPage({ params }) {
           </ProductDetailClient>
           <ProductFeedback data={reviews} product={product}/>
         </div>
+        {product.collectionSlug && <p style={{textAlign:'center', marginTop:24}}><Link href={'/collections/' + product.collectionSlug}>{({
+          'zircon-earrings': 'Shop all zircon earrings',
+          'zircon-pendant-set': 'Shop all zircon pendant sets',
+          'zircon-pendants': 'Shop all zircon pendants',
+        })[product.collectionSlug] || 'Shop more ' + (product.collectionName || 'jewellery')}</Link></p>}
         <p style={{textAlign:'center', marginTop:32}}><Link href={product.collectionSlug === "zircon-earrings" ? "/guides/earrings" : "/guides/pendant-set"}>{product.collectionSlug === "zircon-earrings" ? "Choosing earrings for your outfit" : "Choosing a pendant and chain"}</Link> · <Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
       </main>
 

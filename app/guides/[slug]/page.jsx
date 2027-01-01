@@ -32,6 +32,13 @@ export async function generateMetadata({ params }) {
   return meta;
 }
 
+const collectionLabels = {
+  "/collections": "Browse jewellery collections",
+  "/collections/zircon-earrings": "Shop zircon earrings",
+  "/collections/zircon-pendants": "Shop zircon pendants",
+  "/collections/zircon-pendant-set": "Shop zircon pendant sets",
+};
+
 const chinaTopics = [
   'Shop China Gold jewellery in Pakistan',
   'How does it compare with solid gold?',
@@ -44,7 +51,7 @@ function ChinaGold({products}) {
   return <>
     <p>At STELLARA, China Gold describes artificial jewellery with a gold look. Our pieces have a metal base. If you have a sensitivity, check the exact alloy and finish with us before ordering.</p>
     <h2 id={slugify(chinaTopics[0])}>{chinaTopics[0]}</h2>
-    <p>To compare designs, browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants with chains</Link> and <Link href="/collections/zircon-pendant-set">matching pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
+    <p>To compare designs, browse <Link href="/collections/zircon-earrings">zircon earrings</Link>, <Link href="/collections/zircon-pendants">zircon pendants</Link> and <Link href="/collections/zircon-pendant-set">zircon pendant sets</Link>. Each listing shows the design, current price in Pakistani rupees and available options. If you are choosing by budget, include the delivery charge and ask about materials or measurements before ordering.</p>
     {products.length>0 && <section aria-label="Gold-look designs">
       <h3>Gold-look designs currently listed</h3>
       <ul style={{paddingLeft:20}}>{products.map(p=><li key={p.id}><Link href={'/products/'+p.slug}>{p.name}</Link> — Rs. {effectivePrice(p).toLocaleString('en-PK')}</li>)}</ul>
@@ -55,7 +62,7 @@ function ChinaGold({products}) {
     <p>When comparing China Gold with other artificial jewellery, look past the label. Ask what touches your skin, whether the posts and backs use the same material and what care the finish needs. A stone description such as zircon describes a different part of the piece.</p>
     <h2 id={slugify(chinaTopics[2])}>{chinaTopics[2]}</h2>
     <p>Start with what you already wear. Compare a favourite pair with <Link href="/products/the-silver-halo-studs">the Silver Halo Studs</Link> by asking for the diameter in millimetres. For more movement, browse <Link href="/collections/zircon-earrings">drop earrings</Link> and check their length against your collar.</p>
-    <p>For a pendant, measure a chain that sits comfortably above your neckline. Compare it with the chain supplied with <Link href="/collections/zircon-pendants">a single pendant</Link>. If you want matching earrings, open the <Link href="/collections/zircon-pendant-set">pendant sets</Link> and check the listed pieces. Ring inclusion varies by design.</p>
+    <p>For a pendant, measure a chain that sits comfortably above your neckline. Compare it with the chain supplied with <Link href="/collections/zircon-pendants">zircon pendants with chains</Link>. If you want matching earrings, open the <Link href="/collections/zircon-pendant-set">zircon pendant sets</Link> and check the listed pieces. Ring inclusion varies by design.</p>
     <h2 id={slugify(chinaTopics[3])}>{chinaTopics[3]}</h2>
     <p>The colour should hold up with everyday wear. Let perfume, hairspray and makeup setting spray dry before putting on jewellery. Direct contact can cause fading. See our <Link href="/guides/care">jewellery care guide</Link> for cleaning and storage tips.</p>
     <h2 id={slugify(chinaTopics[4])}>{chinaTopics[4]}</h2>
@@ -98,8 +105,8 @@ export default async function Page({ params }) {
     {g['Proposed path'] === '/guides/pendant-set' && <p><Link href="/collections/zircon-pendant-set#sets-with-ring">Compare prices for zircon pendant sets with a ring</Link></p>}
     {buying && affordableProducts(products).length>=4 && <p>Compare <Link href={affordablePath}>artificial jewellery under Rs. 2,000</Link> before adding delivery.</p>}
     {g['Proposed path'] === '/guides/care' ? (
-      <p>Browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants</Link> and <Link href="/collections/zircon-pendant-set">matching sets</Link>.</p>
-    ) : <p><Link href={g.Hub}>Explore the collection</Link> · <Link href={g.Product}>{g.Example}</Link></p>}
+      <p>Browse <Link href="/collections/zircon-earrings">zircon earrings</Link>, <Link href="/collections/zircon-pendants">zircon pendants</Link> and <Link href="/collections/zircon-pendant-set">zircon pendant sets</Link>.</p>
+    ) : <p><Link href={g.Hub}>{collectionLabels[g.Hub] || "Browse jewellery collections"}</Link> · <Link href={g.Product}>{g.Example}</Link></p>}
     <p><Link href="/shipping-policy">Delivery charges</Link> · <Link href="/refund-policy">Return conditions</Link> · <Link href="/contact">Ask about measurements</Link></p>
     {visible.filter(other => g.related.includes(other['Proposed path'])).map(other =>
       <p key={other.H1}><Link href={other['Proposed path']}>{other.H1}</Link></p>)}
