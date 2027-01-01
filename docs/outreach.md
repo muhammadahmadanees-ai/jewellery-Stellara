@@ -18,8 +18,8 @@ If this is suitable for your editorial calendar, I can provide authentic product
 
 Thank you for your time and guidance.
 
-Regards,  
-Muhammad Ahmad Anees  
+Regards,
+Muhammad Ahmad Anees
 STELLARA Jewellery
 
 ## 2. Lahore fashion micro-creator — gifted product introduction
@@ -38,8 +38,8 @@ You can browse our pieces here: https://www.jewellerystellara.com/collections. I
 
 Please disclose that the piece was gifted if you feature it. Any website link included because of gifting or payment should use rel="sponsored" (preferred) or rel="nofollow".
 
-Thank you,  
-Ahmad — STELLARA Jewellery  
+Thank you,
+Ahmad — STELLARA Jewellery
 @jewellerystellara
 
 ## 3. Follow-up (send only after reviewing the initial outreach)
