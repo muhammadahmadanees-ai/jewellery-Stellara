@@ -39,7 +39,7 @@ export default function Hero({ products, collections }) {
           <Link className="rg-primary" href="/collections/zircon-pendant-set">Shop pendant sets →</Link>
           <Link className="rg-outline" href="/collections/zircon-earrings">Shop earrings</Link>
         </div>
-        <p><Link href="/artificial-jewellery-lahore">Shop in Lahore</Link> or <Link href="/artificial-jewellery-punjab">compare prices across Punjab</Link>. Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
+        <p><Link href="/artificial-jewellery-lahore">Shop in Lahore</Link> or <Link href="/artificial-jewellery-lahore#punjab-cost">compare prices across Punjab</Link>. Pay in advance via SadaPay or bank transfer, then upload your receipt at checkout.</p>
     </StoreIntro>
     <section id="collections" className="rg-wrap rg-gardens">
       <h2 id="our-collections">{groups.length===3?'Three':'Our'} little <em>gardens</em></h2>
