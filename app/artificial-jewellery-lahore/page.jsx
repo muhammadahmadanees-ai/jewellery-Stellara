@@ -9,9 +9,9 @@ export const dynamic = 'force-dynamic';
 export const metadata = metadataFor('/artificial-jewellery-lahore');
 
 const categories = [
-  ['zircon-earrings', 'Earrings'],
-  ['zircon-pendants', 'Pendants with chains'],
-  ['zircon-pendant-set', 'Matching pendant sets'],
+  ['zircon-earrings', 'Zircon earrings'],
+  ['zircon-pendants', 'China Gold pendants with chains'],
+  ['zircon-pendant-set', 'Zircon pendant sets'],
 ];
 
 export default async function LahorePage() {
@@ -31,9 +31,9 @@ export default async function LahorePage() {
     productHeading="All jewellery and prices"
     productSectionId="shop-lahore"
     collectionLinks={[
-      { href: '/collections/zircon-earrings', label: 'Shop earrings' },
-      { href: '/collections/zircon-pendants', label: 'Shop pendants' },
-      { href: '/collections/zircon-pendant-set', label: 'Shop matching sets' },
+      { href: '/collections/zircon-earrings', label: 'Shop zircon earrings' },
+      { href: '/collections/zircon-pendants', label: 'Shop China Gold pendants' },
+      { href: '/collections/zircon-pendant-set', label: 'Shop zircon pendant sets' },
     ]}
   >
     <section aria-labelledby="delivery-punjab">
