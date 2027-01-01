@@ -51,6 +51,6 @@ Assalam o Alaikum [Name], just following up on my earlier message about STELLARA
 - Verify each contact and personalize messages; avoid bulk or repetitive submissions.
 - An independent editorial feature may choose whether and how to link. Never demand a followed link, exact-match keyword anchor, or positive review.
 - For gifts, payment, sponsorship or other consideration, disclose the relationship and ask for `rel="sponsored"` (preferred) or `rel="nofollow"` on any resulting website link. Social disclosures must also be visible.
-- Use accurate photos and the confirmed material description: AAA cubic zirconia (sold as AAA zircon) for stone-set designs; Regal Marquise Drops are stone-free. Do not imply solid gold.
+- Use accurate photos and the confirmed material description: AAA Zircon for stone-set designs; Regal Marquise Drops are stone-free. Do not imply solid gold.
 - Track recipient, date, consent/response, publication URL, link attribute and referral traffic. Do not count outreach or draft links as acquired backlinks.
 - Reference: [Google Search Central: Qualify outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links).
