@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint app src",
     "worker:media": "node --env-file-if-exists=.env.local scripts/worker.mjs",
-    "test": "node --test scripts/store.test.mjs scripts/media.test.mjs scripts/pipeline.test.mjs scripts/receipts.test.mjs scripts/merchandising.test.mjs scripts/audit-fixes.test.mjs",
+    "test": "node --test scripts/store.test.mjs scripts/media.test.mjs scripts/pipeline.test.mjs scripts/receipts.test.mjs scripts/merchandising.test.mjs scripts/audit-fixes.test.mjs scripts/reviews.test.mjs",
     "test:seo": "node scripts/seo.mjs",
     "media:hero": "node scripts/hero-media.mjs",
     "media:check": "node --env-file-if-exists=.env.local scripts/check-media.mjs",

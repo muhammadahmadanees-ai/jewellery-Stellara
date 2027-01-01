@@ -4,7 +4,7 @@ import { availability, effectivePrice, affordablePath, affordableProducts } from
 const collections = [
   ['zircon-earrings', 'Zircon earrings', 'Studs, huggies and drops', 'A pair of earrings'],
   ['zircon-pendants', 'Zircon pendants', 'Halo, teardrop and geometric designs', 'A pendant with a chain'],
-  ['zircon-pendant-set', 'Zircon pendant sets', 'Matching designs', 'Pendant and earrings. Some sets include a ring; check the listing.'],
+  ['zircon-pendant-set', 'Zircon pendant sets', 'Matching designs', 'Pendant, chain and earrings. Selected sets include a flexible ring.'],
 ];
 
 function startingPrice(products, slug) {
@@ -34,9 +34,14 @@ export default function JewelleryShoppingGuide({ products }) {
           ))}</tbody>
         </table>
       </div>
+      <p>Looking for a matching ring? <Link href="/collections/zircon-pendant-set#sets-with-ring">Compare zircon pendant sets with a flexible ring</Link>.</p>
       <p>Explore <Link href="/collections">all collections</Link> or read our <Link href="/guides/buying">buying guide</Link> and <Link href="/guides/china-gold-jewellery">China Gold guide</Link>.</p>
       {affordableProducts(products).length >= 4 && <p>Shopping on a budget? <Link href={affordablePath}>Browse jewellery under Rs. 2,000</Link>.</p>}
       <p>For everyday styling, read our <Link href="/guides/earrings">earring guide</Link>, <Link href="/guides/pendant-set">pendant set guide</Link> or <Link href="/guides/care">jewellery care guide</Link>.</p>
+      <section lang="ur-Latn-PK">
+        <h2>Pakistan mein artificial jewellery ki qeemat kya hai?</h2>
+        <p>Har design ki qeemat alag hai. Upar diye gaye table mein har collection ki shuruati qeemat dekhein. Sirf chain aur locket chahiye to <Link href="/collections/zircon-pendants">zircon pendants</Link> dekhein. Matching baaliyan bhi chahiye hon to <Link href="/collections/zircon-pendant-set">pendant set</Link> chunein.</p>
+      </section>
       <h2 id="how-to-order">How do I order from STELLARA?</h2>
       <ol style={{ paddingInlineStart: '1.4rem' }}>
         <li>Choose a piece, select any options and add it to your cart.</li>

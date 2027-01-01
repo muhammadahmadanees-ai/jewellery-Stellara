@@ -95,6 +95,7 @@ export default async function Page({ params }) {
     </nav>}
     {g['Proposed path'] === '/guides/china-gold-jewellery' ? <ChinaGold products={gold} /> :
       g.sections.map(s => <section key={s.title}><h2 id={slugify(s.title)}>{s.title}</h2><p>{s.text}</p></section>)}
+    {g['Proposed path'] === '/guides/pendant-set' && <p><Link href="/collections/zircon-pendant-set#sets-with-ring">Compare prices for zircon pendant sets with a ring</Link></p>}
     {buying && affordableProducts(products).length>=4 && <p>Compare <Link href={affordablePath}>artificial jewellery under Rs. 2,000</Link> before adding delivery.</p>}
     {g['Proposed path'] === '/guides/care' ? (
       <p>Browse <Link href="/collections/zircon-earrings">earrings</Link>, <Link href="/collections/zircon-pendants">pendants</Link> and <Link href="/collections/zircon-pendant-set">matching sets</Link>.</p>

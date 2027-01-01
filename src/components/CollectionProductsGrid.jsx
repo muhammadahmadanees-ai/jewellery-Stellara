@@ -226,6 +226,7 @@ export default function CollectionProductsGrid({ products = [], savedOnly=false 
                 >
                   {prod.name}{prod.slug === 'the-regal-marquise-drops' && ' · Stone-free'}
                 </Link>
+                {prod.specs?.ring === 'Flexible' && <strong style={{ color: 'var(--wine)', fontSize: '0.9rem' }}>Includes a flexible ring</strong>}
                 {prod.refcode && (
                   <span className="ref-code" style={{ fontSize: '0.75rem', color: '#888' }}>
                     {prod.refcode}

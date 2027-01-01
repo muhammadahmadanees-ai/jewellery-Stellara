@@ -20,7 +20,7 @@ export default PrivacyModal;
 export function PolicyBody() {
   return (
         <div style={{ fontSize: '0.95rem', lineHeight: '1.6', color: '#444' }}>
-          <p style={{ fontStyle: 'italic', color: '#777', marginBottom: '1.5rem' }}>Last updated: July 17, 2026</p>
+          <p style={{ fontStyle: 'italic', color: '#777', marginBottom: '1.5rem' }}>Last updated: December 30, 2026</p>
           
           <p>STELLARA (&quot;STELLARA,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains what information we collect, how we use it, and your rights, when you visit our website or place an order.</p>
 
@@ -29,6 +29,7 @@ export function PolicyBody() {
             <li><strong>Personal details:</strong> name, phone number, email address, and delivery address</li>
             <li><strong>Order details:</strong> items purchased, order value, and payment method selected</li>
             <li><strong>Payment information:</strong> advance transfer receipt submitted at checkout for verification; access is restricted to authorised staff</li>
+            <li><strong>Product reviews.</strong> We link feedback to a delivered order for verification. With your permission we publish your rating, comments, submission date and optional photo after moderation. We omit your name and order details. Contact us to request removal.</li>
             <li><strong>Technical data:</strong> IP address, browser type, and device information collected automatically when you browse our website</li>
           </ul>
 

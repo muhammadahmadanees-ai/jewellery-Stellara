@@ -32,9 +32,13 @@ export default async function LahorePage() {
       <h2 id="delivery-punjab">Artificial jewellery delivery in Punjab</h2>
       <p>Orders ship from Lahore to destinations across Punjab and the rest of Pakistan. Standard delivery is Rs. {deliveryPKR} per order and takes 4–5 working days after confirmation. <Link href="/artificial-jewellery-punjab">Compare prices including delivery in Punjab</Link> or read the <Link href="/shipping-policy">shipping policy</Link> before ordering.</p>
     </section>
+    <section lang="ur-Latn-PK">
+      <h2>Lahore mein artificial jewellery kahan se khareedein?</h2>
+      <p>STELLARA Lahore se online orders bhejta hai. Hamari walk-in dukaan nahi hai. Dupattay ke saath chhoti baaliyan pasand hain? <Link href="/collections/zircon-earrings">Zircon studs aur huggies</Link> ki tasveerein aur qeematein dekhein.</p>
+    </section>
     <section aria-labelledby="buying-advice">
       <h2 id="buying-advice">What to check before buying</h2>
-      <p>Choose studs or drops by comparing their size against your outfit. For pendants, measure a chain you already wear; for matching sets, confirm the pieces included and ring size if applicable. Our <Link href="/guides/earrings">earring styling guide</Link> and <Link href="/guides/pendant-set">pendant set guide</Link> explain how.</p>
+      <p>Choose studs or drops by comparing their size against your outfit. For pendants, measure a chain you already wear. If you want matching earrings and a ring, <Link href="/collections/zircon-pendant-set#sets-with-ring">compare sets with a flexible ring</Link>. Our <Link href="/guides/earrings">earring styling guide</Link> and <Link href="/guides/pendant-set">pendant set guide</Link> explain how.</p>
       {affordableProducts(products).length>=4 && <p><Link href={affordablePath}>Artificial jewellery under Rs. 2,000</Link></p>}
       <p>China Gold is a name for artificial jewellery with a gold look, not solid gold. Our pieces have a metal base. Learn how to compare finishes in the <Link href="/guides/china-gold-jewellery">China Gold buying guide</Link>.</p>
     </section>

@@ -1,3 +1,5 @@
+import { availability, stockPriceRange } from '../../../src/lib/merchandising';
+import { deliveryPKR } from '../../../src/lib/shipping';
 import StoreImage from '../../../src/components/StoreImage';
 import { metadataFor } from '../../../src/lib/seo';
 import { permanentRedirect } from 'next/navigation';
@@ -52,6 +54,9 @@ export default async function CollectionDetailPage({ params }) {
     getProducts(collection.id),
   ]);
 
+  const priceRange = stockPriceRange(products);
+  const isSet = slug === 'zircon-pendant-set';
+  const ringSets = isSet ? products.filter(p => p.specs?.ring === 'Flexible') : [];
   const otherCollections = allCollections.filter((c) => c.id !== collection.id);
 
   const canonicalUrl = `${SITE_URL}/collections/${collection.slug}`;
@@ -145,7 +150,7 @@ export default async function CollectionDetailPage({ params }) {
                   lineHeight: '1.2',
                 }}
               >
-                {collection.name} in Pakistan
+                {isSet ? 'Zircon Pendant Sets' : collection.name} in Pakistan
               </h1>
               <p
                 style={{
@@ -155,9 +160,25 @@ export default async function CollectionDetailPage({ params }) {
                   margin: 0,
                 }}
               >
-                {metadata.description} {collection.desc}
+                {collection.desc || metadata.description}
               </p>
-              <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#888', fontWeight: '500' }}>
+              {priceRange && <p style={{ marginTop: 12 }}>
+                <strong>In-stock prices · {priceRange}</strong> · <Link href="/shipping-policy">Delivery across Pakistan for Rs. {deliveryPKR} per order</Link>
+              </p>}
+              {slug === 'zircon-pendants' && <p><Link href="/collections/zircon-pendant-set">Shop pendant sets with matching earrings →</Link></p>}
+              {slug === 'zircon-earrings' && <p><Link href="/guides/earrings">How to choose earrings for a dupatta →</Link></p>}
+              {isSet && <section id="sets-with-ring" style={{ marginTop: 20, scrollMarginTop: 160 }}>
+                <h2 style={{ fontSize: '1.65rem', lineHeight: 1.2 }}>Which zircon pendant sets include a ring?</h2>
+                {ringSets.length ? <>
+                  <p>These sets include a flexible ring. <Link href="/contact">Ask about fit</Link> if you need a specific size.</p>
+                  <ul style={{ paddingInlineStart: 20 }}>
+                    {ringSets.map(p => <li key={p.id} style={{ paddingBlock: 5 }}>
+                      <Link href={'/products/' + p.slug}>{p.name}</Link> · {availability(p) === 'out_of_stock' ? 'Sold out' : stockPriceRange([p]) || 'Check availability'}
+                    </li>)}
+                  </ul>
+                </> : <p>There are currently no listed sets with a confirmed flexible ring.</p>}
+              </section>}
+              <div style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#665355', fontWeight: '500' }}>
                 Showing {products.length} design{products.length !== 1 ? 's' : ''}
               </div>
             </div>
@@ -275,7 +296,7 @@ export default async function CollectionDetailPage({ params }) {
           )}
         </div>
         <p style={{textAlign:'center', marginTop:24}}>
-          {slug === 'zircon-earrings' ? <Link href="/guides/earrings">Choosing earrings to wear with a dupatta</Link> :
+          {slug === 'zircon-earrings' ? <Link href="/collections/zircon-pendant-set">Compare earrings with matching pendants</Link> :
             <Link href="/guides/pendant-set">Measuring a chain and styling a pendant</Link>}
         </p>
         <p style={{textAlign:'center', marginTop:32}}><Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>

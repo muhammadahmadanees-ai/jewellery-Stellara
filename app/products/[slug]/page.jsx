@@ -1,3 +1,6 @@
+import {feedback} from '../../../src/lib/productFeedback';
+import ProductFeedback from '../../../src/components/ProductFeedback';
+import {productVideo} from '../../../src/lib/productMedia';
 import { metadataFor } from '../../../src/lib/seo';
 import { permanentRedirect } from 'next/navigation';
 import { notFound } from 'next/navigation';
@@ -35,7 +38,9 @@ export default async function ProductDetailPage({ params }) {
   if (slug !== product.slug) permanentRedirect('/products/' + product.slug);
 
   // Fetch other products in same collection for related items
-  const allCollectionProducts = (await getProducts(null, true)).filter(p => p.collectionId === product.collectionId);
+  const [catalogue,reviews]=await Promise.all([getProducts(null,true),feedback(product.id)]);
+  const video=productVideo(product,SITE_URL);
+  const allCollectionProducts = catalogue.filter(p => p.collectionId === product.collectionId);
   const position = allCollectionProducts.findIndex(p => p.id === product.id);
   const relatedProducts = position < 0 ? allCollectionProducts : [
     ...allCollectionProducts.slice(position + 1), ...allCollectionProducts.slice(0, position),
@@ -58,7 +63,7 @@ export default async function ProductDetailPage({ params }) {
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      getProductSchema(product),
+      {...getProductSchema(product),aggregateRating:reviews?.summary,video:video||undefined},
       getWebPageSchema({
         breadcrumbs,
         ...metadataFor('/products/' + product.slug, product.name),
@@ -112,7 +117,20 @@ export default async function ProductDetailPage({ params }) {
             </ol>
           </nav>
 
-          <ProductDetailClient product={product} relatedProducts={relatedProducts} />
+          <ProductDetailClient product={product} relatedProducts={relatedProducts}>
+            {video && (
+              <figure id="product-film" style={{textAlign:'center',margin:'2rem auto',maxWidth:480,scrollMarginTop:120}}>
+                <h2 style={{fontFamily:'var(--font-serif)',marginBottom:16}}>{video.name}</h2>
+                <video controls playsInline muted preload="none" poster={new URL(video.thumbnailUrl).pathname}
+                  width="540" height="960" aria-label={video.name} src={new URL(video.contentUrl).pathname}
+                  style={{width:'min(100%, 340px, 39vh)',height:'auto',borderRadius:18}}>
+                  <a href={new URL(video.contentUrl).pathname}>Watch the 10-second film</a>
+                </video>
+                <figcaption style={{marginTop:12,lineHeight:1.6}}>{video.description}</figcaption>
+              </figure>
+            )}
+          </ProductDetailClient>
+          <ProductFeedback data={reviews} product={product}/>
         </div>
         <p style={{textAlign:'center', marginTop:32}}><Link href={product.collectionSlug === "zircon-earrings" ? "/guides/earrings" : "/guides/pendant-set"}>{product.collectionSlug === "zircon-earrings" ? "Choosing earrings for your outfit" : "Choosing a pendant and chain"}</Link> · <Link href="/guides/china-gold-jewellery">What is China Gold?</Link> · <Link href="/shipping-policy">Delivery in Pakistan</Link> · <Link href="/refund-policy">Returns</Link></p>
       </main>

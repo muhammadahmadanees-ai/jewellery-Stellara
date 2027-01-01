@@ -16,7 +16,7 @@ import WhatsAppButton from './WhatsAppButton';
 import ScrollToTop from './ScrollToTop';
 import { recordRecentlyViewed } from '../lib/recentlyViewed';
 
-export default function ProductDetailClient({ product, relatedProducts = [] }) {
+export default function ProductDetailClient({ product, relatedProducts = [], children }) {
   const { addToCart, setIsCartOpen } = useCart();
 
   useEffect(() => {
@@ -164,7 +164,7 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
             {selectedImage ? (
               <StoreImage slot={1280} loading="eager" fetchPriority="high"
                 src={selectedImage}
-                alt={[product.name, Object.keys(product.colors || {}).find(c => product.colors[c] === selectedImage)].filter(Boolean).join(' in ')}
+                alt={[[product.name, product.collectionName].filter(Boolean).join(' · '), Object.keys(product.colors || {}).find(c => product.colors[c] === selectedImage)].filter(Boolean).join(' in ')}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -229,6 +229,9 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
               })}
             </div>
           )}
+          {children && <a href="#product-film" style={{alignSelf:'center',color:'#933955',padding:'10px 16px'}}>
+            <span aria-hidden="true">▶ </span>Watch this pendant up close · 10s
+          </a>}
         </div>
 
         {/* Right Column: Product Info & Actions */}
@@ -628,6 +631,8 @@ export default function ProductDetailClient({ product, relatedProducts = [] }) {
           </div>
         </div>
       </div>
+
+      {children}
 
       {/* Related Products */}
       {relatedProducts && relatedProducts.length > 0 && (
