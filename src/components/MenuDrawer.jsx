@@ -3,6 +3,7 @@ import {useDialog} from './useDialog';
 import StoreImage from './StoreImage';
 import { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
+import { slugify } from '../lib/slug';
 import { fetchCollectionsCached, fetchSearchIndex } from '../supabase';
 import RecentlyViewed from './RecentlyViewed';
 
@@ -34,14 +35,21 @@ import RecentlyViewed from './RecentlyViewed';
     return roots;
   };
 
-const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
-  const [treeRoots, setTreeRoots] = useState([]);
+// Known public collection routes are available even on static editorial pages.
+const publicCollections = [
+  {id:'zircon-earrings',slug:'zircon-earrings',name:'Zircon Earrings'},
+  {id:'zircon-pendants',slug:'zircon-pendants',name:'Zircon Pendants'},
+  {id:'zircon-pendant-set',slug:'zircon-pendant-set',name:'Zircon Pendant Sets'},
+];
+const expandedTree = roots => Object.fromEntries(roots.flatMap(r => [[r.id,true], ...r.children.map(c => [c.id,true])]));
+const MenuDrawer = ({ isOpen, onClose, onOpenProduct, initialCollections = publicCollections }) => {
+  const [treeRoots, setTreeRoots] = useState(() => buildTree(initialCollections));
   const [allProducts, setAllProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
   // Search state
   const [searchQuery, setSearchQuery] = useState('');
-  const [expandedNodes, setExpandedNodes] = useState({});
+  const [expandedNodes, setExpandedNodes] = useState(() => expandedTree(treeRoots));
 
   const drawerRef = useRef(null);
 
@@ -64,6 +72,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
           cols.push({
             id: rawData.id,
             name: data.name || data.title || 'Unnamed',
+            slug: slugify(data.name || data.title || 'unnamed'),
             desc: data.description || data.desc || data.detail || '',
             img: data.img || data.imageurl || data.imgurl || data.image || data.pic || '',
             parentId: data.parentid || '',
@@ -74,7 +83,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
 
 
         const roots = buildTree(cols);
-        setTreeRoots(roots);
+        if (roots.length) setTreeRoots(roots);
 
         // Auto-expand top levels
         const initialExpanded = {};
@@ -86,7 +95,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
             });
           }
         });
-        setExpandedNodes(initialExpanded);
+        if (roots.length) setExpandedNodes(initialExpanded);
 
         // 2. Fetch all products from all collections for search indexing (cached)
         const productsIndex = [];
@@ -160,29 +169,22 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
 
           return (
             <li key={node.id} className="drawer-tree-node">
-              <div 
-                role="button" tabIndex={0} onKeyDown={e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();e.currentTarget.click()}}}
-                className={`drawer-tree-node-header ${isCategory && isExpanded ? 'expanded' : ''}`}
-                onClick={() => {
-                  if (isCategory) {
-                    setExpandedNodes(prev => ({ ...prev, [node.id]: !prev[node.id] }));
-                  } else {
-                    onSelectCollection(node);
-                    onClose();
-                  }
-                }}
-              >
-                {isCategory ? (
-                  <span className="drawer-tree-toggle" onClick={(e) => { e.stopPropagation(); toggleExpand(node.id, e); }}>
-                    <i className={`fas ${isExpanded ? 'fa-minus' : 'fa-plus'} toggle-icon`}></i>
-                  </span>
-                ) : (
-                  <span className="drawer-tree-indent-dot"><i className="far fa-circle"></i></span>
-                )}
-                <i className={`fas ${isCategory ? (isExpanded ? 'fa-folder-open' : 'fa-folder') : 'fa-layer-group'} node-icon`}></i>
-                <span className="node-name">{node.name}</span>
-              </div>
-              
+              {isCategory ? (
+                <button type="button" className={`drawer-tree-node-header ${isExpanded ? 'expanded' : ''}`}
+                  aria-expanded={isExpanded} onClick={e => toggleExpand(node.id, e)}
+                  style={{width:'100%',border:0,background:isExpanded?undefined:'transparent',textAlign:'left'}}>
+                  <span className="drawer-tree-toggle" aria-hidden="true"><i className={`fas ${isExpanded ? 'fa-minus' : 'fa-plus'} toggle-icon`}></i></span>
+                  <i aria-hidden="true" className={`fas ${isExpanded ? 'fa-folder-open' : 'fa-folder'} node-icon`}></i>
+                  <span className="node-name">{node.name}</span>
+                </button>
+              ) : (
+                <Link className="drawer-tree-node-header" href={'/collections/' + (node.slug || slugify(node.name))}
+                  onClick={onClose}>
+                  <span className="drawer-tree-indent-dot" aria-hidden="true"><i className="far fa-circle"></i></span>
+                  <i className="fas fa-layer-group node-icon" aria-hidden="true"></i>
+                  <span className="node-name">{node.name}</span>
+                </Link>
+              )}
               {isCategory && hasChildren && (
                 <div className={`drawer-tree-subnodes-wrapper ${isExpanded ? 'expanded' : ''}`}>
                   <div className="drawer-tree-subnodes-inner">
@@ -233,7 +235,7 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
                 aria-label="Search by design, collection or code" className="drawer-search-input"
               />
               {searchQuery && (
-                <button className="search-clear-btn" onClick={() => setSearchQuery('')}>
+                <button className="search-clear-btn" aria-label="Clear search" onClick={() => setSearchQuery('')}>
                   &times;
                 </button>
               )}
@@ -359,16 +361,9 @@ const MenuDrawer = ({ isOpen, onClose, onSelectCollection, onOpenProduct }) => {
           {/* 3. Collapsible Category Tree */}
           <div className="drawer-section">
             <h4 className="drawer-section-title">Collections Catalog</h4>
-            {loading ? (
-              <div style={{ padding: '12px 0', color: '#888', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <i className="fas fa-circle-notch fa-spin"></i>
-                <span style={{ fontSize: '0.85rem' }}>Loading collections...</span>
-              </div>
-            ) : (
-              <div className="drawer-tree-container">
-                {renderTreeNodes(treeRoots)}
-              </div>
-            )}
+            <div className="drawer-tree-container">
+              {renderTreeNodes(treeRoots)}
+            </div>
           </div>
 
           <RecentlyViewed onOpenProduct={(prod) => {

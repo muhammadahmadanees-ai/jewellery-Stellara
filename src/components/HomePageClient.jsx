@@ -89,13 +89,6 @@ export default function HomePageClient({ initialCollections = [], products, best
     router.push(`/products/${slug}`);
   };
 
-  // Navigate to canonical collection route
-  const handleSelectCollection = (col) => {
-    if (!col) return;
-    const slug = col.slug || slugify(col.name) || col.id;
-    router.push(`/collections/${slug}`);
-  };
-
   return (
     <div className="home-page">
       <Navbar
@@ -107,7 +100,7 @@ export default function HomePageClient({ initialCollections = [], products, best
       <MenuDrawer
         isOpen={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
-        onSelectCollection={handleSelectCollection}
+        initialCollections={initialCollections}
         onOpenProduct={handleOpenProduct}
       />
 

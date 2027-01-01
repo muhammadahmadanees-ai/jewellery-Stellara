@@ -1,7 +1,7 @@
 "use client";
 import {useState,useCallback} from 'react';
 import {useRouter} from 'next/navigation';
-import dynamic from 'next/dynamic';
+import MenuDrawer from './MenuDrawer';
 import Link from 'next/link';
 import {slugify} from '../lib/slug';
 import {deliveryPKR} from '../lib/shipping';
@@ -18,8 +18,7 @@ const icons={
 function Icon({name}){
   return <svg className={'rg-'+name} aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round"><path d={icons[name]}/></svg>;
 }
-const Browse = dynamic(()=>import('./MenuDrawer'),{ssr:false});
-export default function Navbar({onToggleDrawer}) {
+export default function Navbar({onToggleDrawer, initialCollections}) {
   const [open,setOpen]=useState(false);
   const close=useCallback(()=>setOpen(false),[]);
   const router=useRouter();
@@ -37,15 +36,14 @@ export default function Navbar({onToggleDrawer}) {
         </nav>
         <Link href="/" className="rg-word">STELLARA<em>Stellar Jewellery, Starry Nights.</em></Link>
         <nav aria-label="Shopping tools">
-          <button aria-label="Search jewellery" onClick={()=>setOpen(true)}><Icon name="search"/></button>
+          <button aria-label="Search jewellery" onClick={onToggleDrawer || (()=>setOpen(true))}><Icon name="search"/></button>
           <Link aria-label="Saved pieces" href="/shop?saved=1"><Icon name="heart"/></Link>
           <Link aria-label="My box" href="/#box"><Icon name="gift"/><span>My box</span>{count>0 && <sup>{count}</sup>}</Link>
           <button aria-label="Shopping bag" onClick={()=>setIsCartOpen(true)}><Icon name="bag"/>{cartCount>0 && <sup>{cartCount}</sup>}</button>
         </nav>
       </div>
     </header>
-    {open && <Browse isOpen onClose={close}
-      onSelectCollection={c=>router.push('/collections/'+(c.slug||slugify(c.name)))}
+    {!onToggleDrawer && <MenuDrawer isOpen={open} onClose={close} initialCollections={initialCollections}
       onOpenProduct={p=>router.push('/products/'+(p.slug||slugify(p.name)))}/>}
   </>;
 }
