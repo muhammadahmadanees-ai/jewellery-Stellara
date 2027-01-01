@@ -56,6 +56,11 @@ export default async function CollectionDetailPage({ params }) {
 
   const priceRange = stockPriceRange(products);
   const isSet = slug === 'zircon-pendant-set';
+  const isEarrings = slug === 'zircon-earrings';
+  const exampleSlugs = isEarrings
+    ? ['the-silver-halo-studs', 'the-amour-heart-huggies', 'the-empress-rhombus-drops']
+    : isSet ? ['midnight-eclipse-suite', 'golden-solstice-suite', 'crimson-solaris-suite'] : [];
+  const examples = exampleSlugs.map(example => products.find(p => p.slug === example)).filter(Boolean);
   const ringSets = isSet ? products.filter(p => p.specs?.ring === 'Flexible') : [];
   const otherCollections = allCollections.filter((c) => c.id !== collection.id);
 
@@ -166,7 +171,14 @@ export default async function CollectionDetailPage({ params }) {
                 <strong>In-stock prices · {priceRange}</strong> · <Link href="/shipping-policy">Delivery across Pakistan for Rs. {deliveryPKR} per order</Link>
               </p>}
               {slug === 'zircon-pendants' && <p><Link href="/collections/zircon-pendant-set">Shop pendant sets with matching earrings →</Link></p>}
-              {slug === 'zircon-earrings' && <p><Link href="/guides/earrings">How to choose earrings for a dupatta →</Link></p>}
+              {(isEarrings || isSet) && <section style={{ marginTop: 20 }}>
+                <h2 style={{ fontSize: '1.65rem', lineHeight: 1.2 }}>{isEarrings ? 'Compare studs, huggies and drops' : 'Compare matching pendant and earring sets'}</h2>
+                <p>{isEarrings ? 'Choose close-fitting studs for a wide dupatta border, huggies for a small hoop or drops for movement. Each pair is sold together. Compare the photographs and ask us for exact dimensions before ordering.' : 'Choose a coordinated pendant and earrings for an embroidered outfit. Compare the included pieces for each design; a flexible ring is only included where explicitly listed.'}</p>
+                {examples.length > 0 && <ul style={{paddingInlineStart:20}}>
+                  {examples.map(p => <li key={p.slug}><Link href={'/products/' + p.slug}>{p.name}</Link> — {p.specs?.included || 'See design details'}{stockPriceRange([p]) ? ' · ' + stockPriceRange([p]) : ''}</li>)}
+                </ul>}
+                <p>{isEarrings ? <Link href="/guides/earrings">How to choose zircon earrings for a dupatta</Link> : <Link href="/guides/pendant-set">How to choose a zircon pendant set for your neckline</Link>} · <Link href="/guides/care">How to care for artificial jewellery</Link></p>
+              </section>}
               {isSet && <section id="sets-with-ring" style={{ marginTop: 20, scrollMarginTop: 160 }}>
                 <h2 style={{ fontSize: '1.65rem', lineHeight: 1.2 }}>Which zircon pendant sets include a ring?</h2>
                 {ringSets.length ? <>
